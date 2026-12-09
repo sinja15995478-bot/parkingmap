@@ -28,6 +28,9 @@ try {
         if ([string]::IsNullOrEmpty($rel)) { $rel = 'index.html' }
         $safeRel = $rel -replace '\.\.', ''
         $filePath = Join-Path $root ($safeRel -replace '/', '\')
+        if (Test-Path $filePath -PathType Container) {
+            $filePath = Join-Path $filePath 'index.html'
+        }
 
         if (Test-Path $filePath -PathType Leaf) {
             $ext = [System.IO.Path]::GetExtension($filePath).ToLowerInvariant()
