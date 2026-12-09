@@ -34,7 +34,7 @@ jobs:
         run: |
           git config user.name "parkingmap-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/products.json data/etfs.json data/deposits.json data/products-bundle.js scanner/last-scan-report.json calc/ guide/ sitemap.xml robots.txt about.html privacy.html terms.html deposit.html loan.html
+          git add data/products.json data/etfs.json data/deposits.json data/fx.json data/products-bundle.js scanner/last-scan-report.json calc/ fx/ guide/ sitemap.xml robots.txt about.html privacy.html terms.html deposit.html loan.html exchange.html
           if git diff --cached --quiet; then
             echo "No rate changes detected."
           else

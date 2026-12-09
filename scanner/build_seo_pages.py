@@ -273,6 +273,10 @@ def main() -> int:
         sitemap_entries.append(
             f"  <url><loc>{site_url}/loan.html</loc><lastmod>{date_ymd}</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>"
         )
+    if (ROOT / "exchange.html").exists():
+        sitemap_entries.append(
+            f"  <url><loc>{site_url}/exchange.html</loc><lastmod>{date_ymd}</lastmod><changefreq>daily</changefreq><priority>0.95</priority></url>"
+        )
 
     for item in cfg["amounts"]:
         amt = int(item["amount"])
@@ -500,6 +504,163 @@ def main() -> int:
         sitemap_entries.append(
             f"  <url><loc>{page_url}</loc><lastmod>{date_ymd}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>"
         )
+
+    fx_path = ROOT / "data" / "fx.json"
+    fx_dir = ROOT / "fx"
+    if fx_path.exists():
+        fx_dir.mkdir(parents=True, exist_ok=True)
+        fx_data = json.loads(fx_path.read_text(encoding="utf-8"))
+        by_code = {c["code"]: c for c in fx_data.get("currencies", [])}
+        seo_fx = [
+            ("USD", "usd", "달러", "달러 환율 계산기", "1달러·8달러·100달러·100만원", [1, 5, 8, 10, 20, 50, 100, 500, 1000, 5000, 10000]),
+            ("JPY", "jpy", "엔화", "엔화 환율 계산기", "100엔·1,000엔·1만엔·100만원", [100, 500, 1000, 3000, 5000, 10000, 30000, 50000, 100000, 300000]),
+            ("EUR", "eur", "유로", "유로 환율 계산기", "1유로·10유로·100유로·100만원", [1, 5, 10, 20, 50, 100, 500, 1000, 5000]),
+            ("CNY", "cny", "위안화", "위안화 환율 계산기", "1위안·100위안·1,000위안·100만원", [1, 10, 50, 100, 500, 1000, 5000, 10000]),
+        ]
+        k_samples = [10000, 50000, 100000, 300000, 500000, 1000000, 3000000, 5000000, 10000000]
+        for code, slug, short_name, title_kw, sample_txt, f_list in seo_fx:
+            cur = by_code.get(code)
+            if not cur:
+                continue
+            per_one = float(cur["krwPerUnit"]) / float(cur["unit"])
+            spread = float(cur["cashSpreadPct"]) / 100.0
+            buy_cash = float(cur["krwPerUnit"]) * (1.0 + spread)
+            buy_90 = float(cur["krwPerUnit"]) * (1.0 + spread * 0.1)
+            one_mil = 1_000_000.0 / per_one
+            one_mil_str = f"{round(one_mil):,}" if cur["unit"] >= 100 else f"{one_mil:,.2f}"
+            unit_str = f'{cur["unit"]} {cur["code"]}'
+            rate_fmt = f'{float(cur["krwPerUnit"]):,.2f}'
+            fx_url = f"{site_url}/fx/{slug}.html"
+
+            f_rows = "\n".join(
+                f'            <tr><td class="num" style="font-weight:700;">{cur["symbol"]}{fv:,} {cur["code"]}</td>'
+                f'<td class="td-right num" style="font-weight:800;color:var(--brand);">{fmt_won(fv * per_one)}</td>'
+                f'<td class="td-right num">{fmt_won(fv * per_one * (1.0 + spread * 0.1))}</td></tr>'
+                for fv in f_list
+            )
+            k_rows = "\n".join(
+                f'            <tr><td class="num" style="font-weight:700;">{fmt_kr_amt(kv)}</td>'
+                f'<td class="td-right num" style="font-weight:800;color:var(--profit);">{cur["symbol"]}{(f"{round(kv/per_one):,}" if cur["unit"] >= 100 else f"{kv/per_one:,.2f}")} {cur["code"]}</td></tr>'
+                for kv in k_samples
+            )
+            other_fx = "\n".join(
+                f'<a class="amount-link-pill{" active" if s == slug else ""}" href="{s}.html">{sn} 환율 환산표</a>'
+                for _, s, sn, _, _, _ in seo_fx
+            )
+            fx_html = f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title_kw} — 오늘 {sample_txt} 한국돈 얼마? ({date_dot}) | 파킹맵</title>
+  <meta name="description" content="{date_dot} 기준 {unit_str} = {rate_fmt}원! {short_name}({cur['code']}) ↔ 한국돈(KRW) 금액별 빠른 환산표(100만원 = {cur['symbol']}{one_mil_str} {cur['code']})와 트래블카드 100%·은행 90% 우대 환전가를 확인하세요." />
+  <link rel="canonical" href="{fx_url}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="{title_kw} ({unit_str} = {rate_fmt}원) — 빠른 환산표" />
+  <meta property="og:description" content="{sample_txt} 실시간 원화 환산표와 환전 우대율별 실제 결제 금액 비교" />
+  <meta property="og:url" content="{fx_url}" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={cfg.get('adsenseClient', '')}" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {{
+        "@type": "Question",
+        "name": "오늘 {unit_str} 은 한국돈으로 얼마인가요?",
+        "acceptedAnswer": {{
+          "@type": "Answer",
+          "text": "{date_dot} 기준 {unit_str} 매매기준율은 약 {rate_fmt}원이며, 은행 90% 우대 환전 시 약 {buy_90:,.2f}원, 일반 현찰 살 때 약 {buy_cash:,.2f}원입니다."
+        }}
+      }},
+      {{
+        "@type": "Question",
+        "name": "한국돈 100만 원은 {short_name}({cur['code']})로 얼마인가요?",
+        "acceptedAnswer": {{
+          "@type": "Answer",
+          "text": "{date_dot} 매매기준율({rate_fmt}원) 기준 한국돈 100만 원은 약 {cur['symbol']}{one_mil_str} {cur['code']} 입니다."
+        }}
+      }}
+    ]
+  }}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../" class="brand"><span class="brand-mark">P</span><span>파킹맵</span></a>
+      <nav class="header-nav">
+        <a href="../">파킹통장</a>
+        <a href="../deposit.html">예금 · 적금</a>
+        <a href="../loan.html">대출 계산기</a>
+        <a href="../exchange.html" style="color:var(--brand);">환율 계산기</a>
+        <a href="../guide/">심층 가이드</a>
+      </nav>
+      <div class="header-actions">
+        <a href="../exchange.html?cur={cur['code']}" class="btn-primary" style="padding:8px 14px;font-size:0.84rem;">직접 금액 계산하기</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container seo-page">
+    <nav class="breadcrumb" aria-label="경로">
+      <a href="../">홈</a> <span>›</span> <a href="../exchange.html">환율 계산기</a> <span>›</span> <strong>{short_name} ({cur['code']})</strong>
+    </nav>
+
+    <section class="card seo-hero-card">
+      <div class="hero-eyebrow">{date_dot} 자동 스캔 · 실시간 매매기준율 &amp; 환전 우대율</div>
+      <h1 class="seo-h1">{cur['flag']} {title_kw} — {unit_str} = {rate_fmt}원</h1>
+      <p class="seo-summary">오늘 매매기준율 기준 <strong>{unit_str} = {rate_fmt}원</strong>이며, 한국돈 <strong>100만 원은 약 {cur['symbol']}{one_mil_str} {cur['code']}</strong>입니다.</p>
+      <div class="seo-kpi-grid">
+        <div class="kpi-mini"><div class="kpi-mini-label">매매기준율 ({unit_str})</div><div class="kpi-mini-val num" style="color:var(--brand);font-size:1.3rem;">{rate_fmt}원</div></div>
+        <div class="kpi-mini"><div class="kpi-mini-label">90% 우대 살 때</div><div class="kpi-mini-val num" style="color:var(--profit);font-size:1.3rem;">{buy_90:,.2f}원</div></div>
+        <div class="kpi-mini"><div class="kpi-mini-label">현찰 살 때 (추정)</div><div class="kpi-mini-val num" style="font-size:1.3rem;">{buy_cash:,.2f}원</div></div>
+        <div class="kpi-mini"><div class="kpi-mini-label">100만 원 → {cur['code']}</div><div class="kpi-mini-val num" style="font-size:1.3rem;">{cur['symbol']}{one_mil_str}</div></div>
+      </div>
+      <div class="seo-cta-row">
+        <a href="../exchange.html?cur={cur['code']}" class="btn-primary">원하는 {short_name} 금액 직접 계산하기 →</a>
+        <a href="../exchange.html?cur={cur['code']}&amp;krw=1000000" class="btn-outline">100만 원 환전 수수료 비교</a>
+      </div>
+    </section>
+
+    <section class="card seo-section-card">
+      <h2 class="card-title">1. {short_name}({cur['code']}) → 한국돈(KRW) 금액별 환산표</h2>
+      <div class="table-wrap"><table class="rate-table"><thead><tr><th>{short_name} 금액</th><th class="td-right">매매기준율 (100% 우대)</th><th class="td-right">90% 환율 우대 살 때</th></tr></thead><tbody>
+{f_rows}
+      </tbody></table></div>
+    </section>
+
+    <section class="card seo-section-card">
+      <h2 class="card-title">2. 한국돈(KRW) → {short_name}({cur['code']}) 금액별 환산표</h2>
+      <div class="table-wrap"><table class="rate-table"><thead><tr><th>한국돈 금액</th><th class="td-right">환산 {short_name} (매매기준율)</th></tr></thead><tbody>
+{k_rows}
+      </tbody></table></div>
+    </section>
+
+    <section class="card seo-section-card">
+      <h2 class="card-title">다른 주요 통화 환산표 보기</h2>
+      <div class="amount-links-grid">{other_fx}</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-disclaimer"><strong>안내:</strong> 본 환산표는 {date_dot} 기준 국제 시장 환율을 바탕으로 계산된 참고용 정보입니다. 실제 은행·카드사 결제 금액은 고시 회차 및 우대율에 따라 달라질 수 있습니다.</div>
+      <div class="footer-bottom">
+        <span>© {year_str} ParkingMap · 파킹통장·예적금·대출·환율 계산기</span>
+        <div class="footer-links"><a href="../">홈</a><a href="../exchange.html">환율 계산기</a><a href="../about.html">소개·계산기준</a><a href="../privacy.html">개인정보처리방침</a><a href="../terms.html">이용약관</a></div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+"""
+            (fx_dir / f"{slug}.html").write_text(fx_html, encoding="utf-8")
+            sitemap_entries.append(
+                f"  <url><loc>{fx_url}</loc><lastmod>{date_ymd}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>"
+            )
 
     guide_dir = ROOT / "guide"
     if guide_dir.exists():

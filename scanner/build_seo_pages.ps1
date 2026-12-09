@@ -307,6 +307,9 @@ if (Test-Path (Join-Path $root 'deposit.html')) {
 if (Test-Path (Join-Path $root 'loan.html')) {
     $sitemapEntries.Add("  <url><loc>$siteUrl/loan.html</loc><lastmod>$dateYmd</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>")
 }
+if (Test-Path (Join-Path $root 'exchange.html')) {
+    $sitemapEntries.Add("  <url><loc>$siteUrl/exchange.html</loc><lastmod>$dateYmd</lastmod><changefreq>daily</changefreq><priority>0.95</priority></url>")
+}
 
 foreach ($item in $cfg.amounts) {
     $amt        = [long]$item.amount
@@ -618,6 +621,191 @@ $otherLinksHtml
     $outPath = Join-Path $calcDir "$slug.html"
     [System.IO.File]::WriteAllText($outPath, $html, $utf8NoBom)
     $sitemapEntries.Add("  <url><loc>$pageUrl</loc><lastmod>$dateYmd</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>")
+}
+
+# 주요 통화별 SEO 환산표 4종 (/fx/usd.html, jpy.html, eur.html, cny.html) 자동 생성
+$fxJsonPath = Join-Path $root 'data\fx.json'
+$fxDir = Join-Path $root 'fx'
+if (Test-Path $fxJsonPath) {
+    if (-not (Test-Path $fxDir)) { New-Item -ItemType Directory -Path $fxDir | Out-Null }
+    $fxData = ([System.IO.File]::ReadAllText($fxJsonPath, [System.Text.Encoding]::UTF8)) | ConvertFrom-Json
+    $seoFxTargets = @(
+        @{ code='USD'; slug='usd'; shortName='달러'; titleKw='달러 환율 계산기'; sampleText='1달러·8달러·100달러·100만원'; fList=@(1,5,8,10,20,50,100,500,1000,5000,10000) },
+        @{ code='JPY'; slug='jpy'; shortName='엔화'; titleKw='엔화 환율 계산기'; sampleText='100엔·1,000엔·1만엔·100만원'; fList=@(100,500,1000,3000,5000,10000,30000,50000,100000,300000) },
+        @{ code='EUR'; slug='eur'; shortName='유로'; titleKw='유로 환율 계산기'; sampleText='1유로·10유로·100유로·100만원'; fList=@(1,5,10,20,50,100,500,1000,5000) },
+        @{ code='CNY'; slug='cny'; shortName='위안화'; titleKw='위안화 환율 계산기'; sampleText='1위안·100위안·1,000위안·100만원'; fList=@(1,10,50,100,500,1000,5000,10000) }
+    )
+    $kSamples = @(10000,50000,100000,300000,500000,1000000,3000000,5000000,10000000)
+
+    foreach ($ft in $seoFxTargets) {
+        $cur = $fxData.currencies | Where-Object { $_.code -eq $ft.code } | Select-Object -First 1
+        if (-not $cur) { continue }
+        $perOne = [double]$cur.krwPerUnit / [double]$cur.unit
+        $buyCash = [double]$cur.krwPerUnit * (1.0 + [double]$cur.cashSpreadPct / 100.0)
+        $sellCash = [double]$cur.krwPerUnit * (1.0 - [double]$cur.cashSpreadPct / 100.0)
+        $buy90 = [double]$cur.krwPerUnit * (1.0 + ([double]$cur.cashSpreadPct / 100.0) * 0.1)
+        $oneMilForeign = 1000000.0 / $perOne
+        $oneMilStr = if ($cur.unit -ge 100) { ([math]::Round($oneMilForeign)).ToString('N0') } else { $oneMilForeign.ToString('N2') }
+
+        $fRows = ""
+        foreach ($fv in $ft.fList) {
+            $kw = FmtWon ($fv * $perOne)
+            $kw90 = FmtWon ($fv * $perOne * (1.0 + ([double]$cur.cashSpreadPct / 100.0) * 0.1))
+            $fRows += "            <tr><td class=`"num`" style=`"font-weight:700;`">$($cur.symbol)$($fv.ToString('N0')) $($cur.code)</td><td class=`"td-right num`" style=`"font-weight:800;color:var(--brand);`">$kw</td><td class=`"td-right num`">$kw90</td></tr>`n"
+        }
+
+        $kRows = ""
+        foreach ($kv in $kSamples) {
+            $fvVal = $kv / $perOne
+            $fvFmt = if ($cur.unit -ge 100) { ([math]::Round($fvVal)).ToString('N0') } else { $fvVal.ToString('N2') }
+            $kRows += "            <tr><td class=`"num`" style=`"font-weight:700;`">$(FmtKrAmt $kv)</td><td class=`"td-right num`" style=`"font-weight:800;color:var(--profit);`">$($cur.symbol)$fvFmt $($cur.code)</td></tr>`n"
+        }
+
+        $otherFxLinks = ""
+        foreach ($o in $seoFxTargets) {
+            $act = if ($o.slug -eq $ft.slug) { ' active' } else { '' }
+            $otherFxLinks += "<a class=`"amount-link-pill$act`" href=`"$($o.slug).html`">$($o.shortName) 환율 환산표</a>`n"
+        }
+
+        $fxPageUrl = "$siteUrl/fx/$($ft.slug).html"
+        $unitStr = "$($cur.unit) $($cur.code)"
+        $rateFmt = ([double]$cur.krwPerUnit).ToString('N2')
+        $fxHtml = @"
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>$($ft.titleKw) — 오늘 $($ft.sampleText) 한국돈 얼마? ($dateDot) | 파킹맵</title>
+  <meta name="description" content="$dateDot 기준 $unitStr = ${rateFmt}원! $($ft.shortName)($($cur.code)) ↔ 한국돈(KRW) 금액별 빠른 환산표(100만원 = $($cur.symbol)$oneMilStr $($cur.code))와 트래블카드 100%·은행 90% 우대 환전가를 확인하세요." />
+  <link rel="canonical" href="$fxPageUrl" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="$($ft.titleKw) ($unitStr = ${rateFmt}원) — 빠른 환산표" />
+  <meta property="og:description" content="$($ft.sampleText) 실시간 원화 환산표와 환전 우대율별 실제 결제 금액 비교" />
+  <meta property="og:url" content="$fxPageUrl" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=$($cfg.adsenseClient)" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "오늘 $unitStr 은 한국돈으로 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "$dateDot 기준 $unitStr 매매기준율은 약 ${rateFmt}원이며, 은행 90% 우대 환전 시 약 $($buy90.ToString('N2'))원, 일반 현찰 살 때 약 $($buyCash.ToString('N2'))원입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "한국돈 100만 원은 $($ft.shortName)($($cur.code))로 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "$dateDot 매매기준율(${rateFmt}원) 기준 한국돈 100만 원은 약 $($cur.symbol)$oneMilStr $($cur.code) 입니다."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../" class="brand"><span class="brand-mark">P</span><span>파킹맵</span></a>
+      <nav class="header-nav">
+        <a href="../">파킹통장</a>
+        <a href="../deposit.html">예금 · 적금</a>
+        <a href="../loan.html">대출 계산기</a>
+        <a href="../exchange.html" style="color:var(--brand);">환율 계산기</a>
+        <a href="../guide/">심층 가이드</a>
+      </nav>
+      <div class="header-actions">
+        <a href="../exchange.html?cur=$($cur.code)" class="btn-primary" style="padding:8px 14px;font-size:0.84rem;">직접 금액 계산하기</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container seo-page">
+    <nav class="breadcrumb" aria-label="경로">
+      <a href="../">홈</a> <span>›</span> <a href="../exchange.html">환율 계산기</a> <span>›</span> <strong>$($ft.shortName) ($($cur.code))</strong>
+    </nav>
+
+    <section class="card seo-hero-card">
+      <div class="hero-eyebrow">$dateDot 자동 스캔 · 실시간 매매기준율 &amp; 환전 우대율</div>
+      <h1 class="seo-h1">$($cur.flag) $($ft.titleKw) — $unitStr = ${rateFmt}원</h1>
+      <p class="seo-summary">
+        오늘 매매기준율 기준 <strong>$unitStr = ${rateFmt}원</strong>이며, 한국돈 <strong>100만 원은 약 $($cur.symbol)$oneMilStr $($cur.code)</strong>입니다.
+      </p>
+
+      <div class="seo-kpi-grid">
+        <div class="kpi-mini"><div class="kpi-mini-label">매매기준율 ($unitStr)</div><div class="kpi-mini-val num" style="color:var(--brand);font-size:1.3rem;">${rateFmt}원</div></div>
+        <div class="kpi-mini"><div class="kpi-mini-label">90% 우대 살 때</div><div class="kpi-mini-val num" style="color:var(--profit);font-size:1.3rem;">$($buy90.ToString('N2'))원</div></div>
+        <div class="kpi-mini"><div class="kpi-mini-label">현찰 살 때 (추정)</div><div class="kpi-mini-val num" style="font-size:1.3rem;">$($buyCash.ToString('N2'))원</div></div>
+        <div class="kpi-mini"><div class="kpi-mini-label">100만 원 → $($cur.code)</div><div class="kpi-mini-val num" style="font-size:1.3rem;">$($cur.symbol)$oneMilStr</div></div>
+      </div>
+
+      <div class="seo-cta-row">
+        <a href="../exchange.html?cur=$($cur.code)" class="btn-primary">원하는 $($ft.shortName) 금액 직접 계산하기 →</a>
+        <a href="../exchange.html?cur=$($cur.code)&amp;krw=1000000" class="btn-outline">100만 원 환전 수수료 비교</a>
+      </div>
+    </section>
+
+    <section class="card seo-section-card">
+      <h2 class="card-title">1. $($ft.shortName)($($cur.code)) → 한국돈(KRW) 금액별 환산표</h2>
+      <div class="table-wrap">
+        <table class="rate-table">
+          <thead><tr><th>$($ft.shortName) 금액</th><th class="td-right">매매기준율 (100% 우대)</th><th class="td-right">90% 환율 우대 살 때</th></tr></thead>
+          <tbody>
+$fRows
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card seo-section-card">
+      <h2 class="card-title">2. 한국돈(KRW) → $($ft.shortName)($($cur.code)) 금액별 환산표</h2>
+      <div class="table-wrap">
+        <table class="rate-table">
+          <thead><tr><th>한국돈 금액</th><th class="td-right">환산 $($ft.shortName) (매매기준율)</th></tr></thead>
+          <tbody>
+$kRows
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card seo-section-card">
+      <h2 class="card-title">다른 주요 통화 환산표 보기</h2>
+      <div class="amount-links-grid">
+$otherFxLinks
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-disclaimer"><strong>안내:</strong> 본 환산표는 $dateDot 기준 국제 시장 환율을 바탕으로 계산된 참고용 정보입니다. 실제 은행·카드사 결제 금액은 고시 회차 및 우대율에 따라 달라질 수 있습니다.</div>
+      <div class="footer-bottom">
+        <span>© $yearStr ParkingMap · 파킹통장·예적금·대출·환율 계산기</span>
+        <div class="footer-links">
+          <a href="../">홈</a>
+          <a href="../exchange.html">환율 계산기</a>
+          <a href="../about.html">소개·계산기준</a>
+          <a href="../privacy.html">개인정보처리방침</a>
+          <a href="../terms.html">이용약관</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+"@
+        [System.IO.File]::WriteAllText((Join-Path $fxDir "$($ft.slug).html"), $fxHtml, $utf8NoBom)
+        $sitemapEntries.Add("  <url><loc>$fxPageUrl</loc><lastmod>$dateYmd</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>")
+    }
 }
 
 # 심층 가이드 페이지 canonical 최신화 + sitemap 등록

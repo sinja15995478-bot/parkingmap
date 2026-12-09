@@ -1,6 +1,6 @@
 {
     "meta":  {
-                 "updatedAt":  "2026-12-09T15:27:47+09:00",
+                 "updatedAt":  "2026-12-10T00:55:53+09:00",
                  "source":  "naver-finance-etf-api",
                  "note":  "네이버 금융 실시간 ETF API의 3개월 기준가(NAV) 수익률을 연 복리 환산한 참고 수치입니다. ETF 기준가 수익률에는 운용 총보수(TER)가 이미 차감 반영되어 있으며, 실제 수익은 시장 금리 변동에 따라 달라집니다.",
                  "isaTaxFreeNormal":  2000000,
@@ -23,7 +23,7 @@
                      "riskNote":  "초단기 국공채·CP·전단채 분산 운용 (국내 최대 머니마켓 ETF)",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=488770",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-09T15:27:47+09:00"
+                     "lastScannedAt":  "2026-12-10T00:55:53+09:00"
                  },
                  {
                      "ticker":  "0043B0",
@@ -40,7 +40,7 @@
                      "riskNote":  "저보수 액티브 초단기채·CP 포트폴리오로 CD/KOFR 대비 초과수익 추구",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=0043B0",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-09T15:27:47+09:00"
+                     "lastScannedAt":  "2026-12-10T00:55:53+09:00"
                  },
                  {
                      "ticker":  "455890",
@@ -57,7 +57,7 @@
                      "riskNote":  "국내 1세대 머니마켓 액티브 ETF, 유동성 우수",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=455890",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-09T15:27:47+09:00"
+                     "lastScannedAt":  "2026-12-10T00:55:53+09:00"
                  },
                  {
                      "ticker":  "487340",
@@ -74,7 +74,7 @@
                      "riskNote":  "단기채·CP 적극 편입으로 높은 단기 수익률 추구",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=487340",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-09T15:27:47+09:00"
+                     "lastScannedAt":  "2026-12-10T00:55:53+09:00"
                  },
                  {
                      "ticker":  "459580",
@@ -91,7 +91,7 @@
                      "riskNote":  "CD 91일물 금리를 매일 복리 반영 · 초대형 유동성 (주당 단가 약 107만 원)",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=459580",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-09T15:27:47+09:00"
+                     "lastScannedAt":  "2026-12-10T00:55:53+09:00"
                  },
                  {
                      "ticker":  "357870",
@@ -108,7 +108,7 @@
                      "riskNote":  "CD 91일물 추종 · 1주 약 5.8만 원으로 소액 분할 매수에 유리",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=357870",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-09T15:27:47+09:00"
+                     "lastScannedAt":  "2026-12-10T00:55:53+09:00"
                  },
                  {
                      "ticker":  "477080",
@@ -125,7 +125,7 @@
                      "riskNote":  "CD 91일물 금리 추종 · 1주 약 10.8만 원",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=477080",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-09T15:27:47+09:00"
+                     "lastScannedAt":  "2026-12-10T00:55:53+09:00"
                  },
                  {
                      "ticker":  "423160",
@@ -142,7 +142,7 @@
                      "riskNote":  "한국 무위험지표금리(국채·통안증권 익일물 RP) 추종 · 초저변동성",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=423160",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-09T15:27:47+09:00"
+                     "lastScannedAt":  "2026-12-10T00:55:53+09:00"
                  },
                  {
                      "ticker":  "449170",
@@ -159,7 +159,7 @@
                      "riskNote":  "KOFR 익일물 금리 매일 복리 반영 · 총보수 연 0.03%",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=449170",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-09T15:27:47+09:00"
+                     "lastScannedAt":  "2026-12-10T00:55:53+09:00"
                  }
              ]
 }

@@ -3,7 +3,7 @@
 window.__PARKING_DATA__ = {
     "meta":  {
                  "version":  "2026.12.09",
-                 "updatedAt":  "2026-12-09T15:27:47+09:00",
+                 "updatedAt":  "2026-12-10T00:55:53+09:00",
                  "source":  "curated-and-scanned",
                  "depositProtectionLimit":  100000000,
                  "depositProtectionNote":  "2025년 9월 1일부터 은행·저축은행·상호금융 예금자보호한도가 1인당 금융사별 원리금 합산 1억 원으로 상향 적용되었습니다.",
@@ -14,9 +14,9 @@ window.__PARKING_DATA__ = {
                  "livePromos":  [
                                     {
                                         "title":  "광주은행 매일이자Wa파킹통장",
-                                        "rateText":  "연 2.50 ~7.00%",
+                                        "rateText":  "연 2.50 ~ 7.00%",
                                         "description":  "세전,이벤트우대금리포함,30만원이하최고금리",
-                                        "scannedAt":  "2026-12-09T15:27:47+09:00"
+                                        "scannedAt":  "2026-12-10T00:55:53+09:00"
                                     }
                                 ]
              },
@@ -488,7 +488,7 @@ window.__PARKING_DATA__ = {
                          "officialUrl":  "https://www.kbanknow.com",
                          "badgeColor":  "#0F1E6E",
                          "scanMode":  "live",
-                         "lastScannedAt":  "2026-12-09T15:27:47+09:00"
+                         "lastScannedAt":  "2026-12-10T00:55:53+09:00"
                      },
                      {
                          "id":  "kakaobank-safebox",
@@ -530,7 +530,7 @@ window.__PARKING_DATA__ = {
                          "officialUrl":  "https://www.kakaobank.com",
                          "badgeColor":  "#E5C300",
                          "scanMode":  "live",
-                         "lastScannedAt":  "2026-12-09T15:27:47+09:00"
+                         "lastScannedAt":  "2026-12-10T00:55:53+09:00"
                      },
                      {
                          "id":  "tossbank-account",
@@ -1086,7 +1086,7 @@ window.__PARKING_DATA__ = {
 };
 window.__PARKING_ETFS__ = {
     "meta":  {
-                 "updatedAt":  "2026-12-09T15:27:47+09:00",
+                 "updatedAt":  "2026-12-10T00:55:53+09:00",
                  "source":  "naver-finance-etf-api",
                  "note":  "네이버 금융 실시간 ETF API의 3개월 기준가(NAV) 수익률을 연 복리 환산한 참고 수치입니다. ETF 기준가 수익률에는 운용 총보수(TER)가 이미 차감 반영되어 있으며, 실제 수익은 시장 금리 변동에 따라 달라집니다.",
                  "isaTaxFreeNormal":  2000000,
@@ -1109,7 +1109,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "초단기 국공채·CP·전단채 분산 운용 (국내 최대 머니마켓 ETF)",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=488770",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-09T15:27:47+09:00"
+                     "lastScannedAt":  "2026-12-10T00:55:53+09:00"
                  },
                  {
                      "ticker":  "0043B0",
@@ -1126,7 +1126,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "저보수 액티브 초단기채·CP 포트폴리오로 CD/KOFR 대비 초과수익 추구",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=0043B0",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-09T15:27:47+09:00"
+                     "lastScannedAt":  "2026-12-10T00:55:53+09:00"
                  },
                  {
                      "ticker":  "455890",
@@ -1143,7 +1143,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "국내 1세대 머니마켓 액티브 ETF, 유동성 우수",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=455890",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-09T15:27:47+09:00"
+                     "lastScannedAt":  "2026-12-10T00:55:53+09:00"
                  },
                  {
                      "ticker":  "487340",
@@ -1160,7 +1160,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "단기채·CP 적극 편입으로 높은 단기 수익률 추구",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=487340",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-09T15:27:47+09:00"
+                     "lastScannedAt":  "2026-12-10T00:55:53+09:00"
                  },
                  {
                      "ticker":  "459580",
@@ -1177,7 +1177,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "CD 91일물 금리를 매일 복리 반영 · 초대형 유동성 (주당 단가 약 107만 원)",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=459580",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-09T15:27:47+09:00"
+                     "lastScannedAt":  "2026-12-10T00:55:53+09:00"
                  },
                  {
                      "ticker":  "357870",
@@ -1194,7 +1194,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "CD 91일물 추종 · 1주 약 5.8만 원으로 소액 분할 매수에 유리",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=357870",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-09T15:27:47+09:00"
+                     "lastScannedAt":  "2026-12-10T00:55:53+09:00"
                  },
                  {
                      "ticker":  "477080",
@@ -1211,7 +1211,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "CD 91일물 금리 추종 · 1주 약 10.8만 원",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=477080",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-09T15:27:47+09:00"
+                     "lastScannedAt":  "2026-12-10T00:55:53+09:00"
                  },
                  {
                      "ticker":  "423160",
@@ -1228,7 +1228,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "한국 무위험지표금리(국채·통안증권 익일물 RP) 추종 · 초저변동성",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=423160",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-09T15:27:47+09:00"
+                     "lastScannedAt":  "2026-12-10T00:55:53+09:00"
                  },
                  {
                      "ticker":  "449170",
@@ -1245,13 +1245,13 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "KOFR 익일물 금리 매일 복리 반영 · 총보수 연 0.03%",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=449170",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-09T15:27:47+09:00"
+                     "lastScannedAt":  "2026-12-10T00:55:53+09:00"
                  }
              ]
 };
 window.__PARKING_DEPOSITS__ = {
     "meta":  {
-                 "updatedAt":  "2026-12-09T15:27:47+09:00",
+                 "updatedAt":  "2026-12-10T00:55:53+09:00",
                  "source":  "curated-and-live-scanned",
                  "note":  "주요 1금융권·인터넷은행·저축은행 정기예금 12종 및 적금 10종의 기간별(6/12/24/36개월) 세전 금리 데이터입니다. 카카오뱅크·케이뱅크 공개 상품은 매일 실시간 스캔되며, FINLIFE_API_KEY 설정 시 금융감독원 공식 API와도 연동됩니다."
              },
@@ -1289,7 +1289,7 @@ window.__PARKING_DEPOSITS__ = {
                          "officialUrl":  "https://www.kakaobank.com/products/deposit",
                          "badgeColor":  "#E5C300",
                          "scanMode":  "live",
-                         "lastScannedAt":  "2026-12-09T15:27:47+09:00"
+                         "lastScannedAt":  "2026-12-10T00:55:53+09:00"
                      },
                      {
                          "id":  "kbank-codek-deposit",
@@ -1700,7 +1700,7 @@ window.__PARKING_DEPOSITS__ = {
                         "officialUrl":  "https://www.kbanknow.com/ib20/mnu/FPMDPT050000",
                         "badgeColor":  "#0F1E6E",
                         "scanMode":  "live",
-                        "lastScannedAt":  "2026-12-09T15:27:47+09:00"
+                        "lastScannedAt":  "2026-12-10T00:55:53+09:00"
                     },
                     {
                         "id":  "kakaobank-26weeks",
@@ -1735,7 +1735,7 @@ window.__PARKING_DEPOSITS__ = {
                         "officialUrl":  "https://www.kakaobank.com/products/26weeks",
                         "badgeColor":  "#E5C300",
                         "scanMode":  "live",
-                        "lastScannedAt":  "2026-12-09T15:27:47+09:00"
+                        "lastScannedAt":  "2026-12-10T00:55:53+09:00"
                     },
                     {
                         "id":  "tossbank-free-saving",
@@ -2010,4 +2010,126 @@ window.__PARKING_DEPOSITS__ = {
                         "scanMode":  "curated"
                     }
                 ]
+};
+window.__PARKING_FX__ = {
+    "meta":  {
+                 "updatedAt":  "2026-12-10T00:55:53+09:00",
+                 "source":  "open.er-api.com",
+                 "note":  "국제 시장 기준 환율(매매기준율 근사치)을 매일 2회(08:30·16:30 KST) 자동 스캔하며, 계산기에서 실시간 새로고침을 지원합니다. 실제 은행·카드사 결제 환율은 고시 회차 및 우대율에 따라 소폭 차이가 날 수 있습니다.",
+                 "sourceUpdatedUtc":  "Wed, 09 Dec 2026 00:02:32 +0000"
+             },
+    "currencies":  [
+                       {
+                           "code":  "USD",
+                           "name":  "미국 달러",
+                           "flag":  "🇺🇸",
+                           "symbol":  "$",
+                           "unit":  1,
+                           "krwPerUnit":  1318.9,
+                           "cashSpreadPct":  1.75,
+                           "slug":  "usd"
+                       },
+                       {
+                           "code":  "JPY",
+                           "name":  "일본 엔 (100)",
+                           "flag":  "🇯🇵",
+                           "symbol":  "¥",
+                           "unit":  100,
+                           "krwPerUnit":  820.92,
+                           "cashSpreadPct":  1.75,
+                           "slug":  "jpy"
+                       },
+                       {
+                           "code":  "EUR",
+                           "name":  "유럽 유로",
+                           "flag":  "🇪🇺",
+                           "symbol":  "€",
+                           "unit":  1,
+                           "krwPerUnit":  1432.52,
+                           "cashSpreadPct":  1.99,
+                           "slug":  "eur"
+                       },
+                       {
+                           "code":  "CNY",
+                           "name":  "중국 위안",
+                           "flag":  "🇨🇳",
+                           "symbol":  "¥",
+                           "unit":  1,
+                           "krwPerUnit":  197.29,
+                           "cashSpreadPct":  5.00,
+                           "slug":  "cny"
+                       },
+                       {
+                           "code":  "GBP",
+                           "name":  "영국 파운드",
+                           "flag":  "🇬🇧",
+                           "symbol":  "£",
+                           "unit":  1,
+                           "krwPerUnit":  1715.3,
+                           "cashSpreadPct":  1.97
+                       },
+                       {
+                           "code":  "AUD",
+                           "name":  "호주 달러",
+                           "flag":  "🇦🇺",
+                           "symbol":  "A$",
+                           "unit":  1,
+                           "krwPerUnit":  867.09,
+                           "cashSpreadPct":  1.97
+                       },
+                       {
+                           "code":  "CAD",
+                           "name":  "캐나다 달러",
+                           "flag":  "🇨🇦",
+                           "symbol":  "C$",
+                           "unit":  1,
+                           "krwPerUnit":  925.5,
+                           "cashSpreadPct":  1.97
+                       },
+                       {
+                           "code":  "SGD",
+                           "name":  "싱가포르 달러",
+                           "flag":  "🇸🇬",
+                           "symbol":  "S$",
+                           "unit":  1,
+                           "krwPerUnit":  1019.93,
+                           "cashSpreadPct":  1.99
+                       },
+                       {
+                           "code":  "HKD",
+                           "name":  "홍콩 달러",
+                           "flag":  "🇭🇰",
+                           "symbol":  "HK$",
+                           "unit":  1,
+                           "krwPerUnit":  168.41,
+                           "cashSpreadPct":  1.97
+                       },
+                       {
+                           "code":  "TWD",
+                           "name":  "대만 달러",
+                           "flag":  "🇹🇼",
+                           "symbol":  "NT$",
+                           "unit":  1,
+                           "krwPerUnit":  40.01,
+                           "cashSpreadPct":  6.00
+                       },
+                       {
+                           "code":  "THB",
+                           "name":  "태국 바트",
+                           "flag":  "🇹🇭",
+                           "symbol":  "฿",
+                           "unit":  1,
+                           "krwPerUnit":  38.96,
+                           "cashSpreadPct":  5.00
+                       },
+                       {
+                           "code":  "VND",
+                           "name":  "베트남 동 (100)",
+                           "flag":  "🇻🇳",
+                           "symbol":  "₫",
+                           "unit":  100,
+                           "krwPerUnit":  5.07,
+                           "cashSpreadPct":  11.80
+                       }
+                   ]
 };
