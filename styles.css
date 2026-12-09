@@ -505,6 +505,11 @@ select {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-width: 0;
+}
+
+.result-column table.rate-table {
+  min-width: 620px;
 }
 
 .kpi-card {
