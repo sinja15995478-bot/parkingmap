@@ -304,6 +304,9 @@ $sitemapEntries.Add("  <url><loc>$siteUrl/</loc><lastmod>$dateYmd</lastmod><chan
 if (Test-Path (Join-Path $root 'deposit.html')) {
     $sitemapEntries.Add("  <url><loc>$siteUrl/deposit.html</loc><lastmod>$dateYmd</lastmod><changefreq>daily</changefreq><priority>0.95</priority></url>")
 }
+if (Test-Path (Join-Path $root 'loan.html')) {
+    $sitemapEntries.Add("  <url><loc>$siteUrl/loan.html</loc><lastmod>$dateYmd</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>")
+}
 
 foreach ($item in $cfg.amounts) {
     $amt        = [long]$item.amount

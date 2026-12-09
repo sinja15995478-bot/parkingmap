@@ -269,6 +269,10 @@ def main() -> int:
         sitemap_entries.append(
             f"  <url><loc>{site_url}/deposit.html</loc><lastmod>{date_ymd}</lastmod><changefreq>daily</changefreq><priority>0.95</priority></url>"
         )
+    if (ROOT / "loan.html").exists():
+        sitemap_entries.append(
+            f"  <url><loc>{site_url}/loan.html</loc><lastmod>{date_ymd}</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>"
+        )
 
     for item in cfg["amounts"]:
         amt = int(item["amount"])
