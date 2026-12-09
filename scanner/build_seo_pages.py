@@ -352,7 +352,7 @@ def main() -> int:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{label} 파킹통장 한달 이자 얼마? ({year_str} 최신 세후 실수령·최적 쪼개기·ETF 비교) | 파킹맵</title>
+  <title>{label} 파킹통장 계산기 — 한달 이자 얼마? ({year_str} 세후 실수령·쪼개기·ETF 비교) | 파킹맵</title>
   <meta name="description" content="{label} 을 파킹통장에 넣으면 세후 한달 이자는 약 {monthly_str} (연 {annual_str}, 실효 연 {eff_str}%)입니다. {date_dot} 최신 기준 최적 {len(best['items'])}개 통장 쪼개기 조합, 단일 통장 TOP 10, ISA 파킹형 ETF 비교를 확인하세요." />
   <link rel="canonical" href="{page_url}" />
   <meta property="og:type" content="article" />
@@ -409,7 +409,7 @@ def main() -> int:
 
     <section class="card seo-hero-card">
       <div class="hero-eyebrow">{date_dot} 최신 스캔 · 이자소득세 15.4% · 예금자보호 1억 반영</div>
-      <h1 class="seo-h1">{label} 파킹통장 한달 이자 얼마일까?</h1>
+      <h1 class="seo-h1">{label} 파킹통장 계산기 — 한달 이자 얼마일까?</h1>
       <p class="seo-summary">
         {label} 을 구간별 최고 효율의 <strong>{len(best['items'])}개 통장으로 쪼개 넣으면</strong> 세후 월 <strong class="num" style="color:var(--brand);">{monthly_str}</strong> (연 <strong class="num">{annual_str}</strong>, 하루 약 <strong class="num">{daily_str}</strong>)을 받을 수 있습니다.
       </p>
