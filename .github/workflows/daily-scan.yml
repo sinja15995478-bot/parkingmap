@@ -1,0 +1,41 @@
+name: Daily Parking Rate Scan
+
+on:
+  schedule:
+    # 매일 한국시간(KST) 오전 08:30 실행 (UTC 23:30)
+    - cron: "30 23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan-and-update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run automated parking rate scanner
+        env:
+          FINLIFE_API_KEY: ${{ secrets.FINLIFE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python scanner/scan_rates.py
+
+      - name: Commit updated rates if changed
+        run: |
+          git config user.name "parkingmap-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/products.json data/products-bundle.js scanner/last-scan-report.json
+          if git diff --cached --quiet; then
+            echo "No rate changes detected."
+          else
+            git commit -m "chore(rates): daily automated parking rate scan"
+            git push
+          fi
