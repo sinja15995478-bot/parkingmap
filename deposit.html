@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 정기예금 · 적금 이자 계산기 &amp; 상품별 실수령 랭킹 | 파킹맵(ParkingMap)</title>
+  <meta name="description" content="내 예치금·월 납입액을 입력하면 1금융권·인터넷은행·저축은행 정기예금과 적금의 만기 세후 실수령 이자를 실시간 계산해 순위별로 비교합니다. 정기예금 vs 파킹통장 비교와 적금 표면금리 함정까지 한 번에 확인하세요." />
+  <meta name="keywords" content="정기예금 이자 계산기, 적금 이자 계산기, 2026 정기예금 금리 높은곳, 적금 금리 순위, 세금우대 1.4%, 정기예금 파킹통장 비교, 적금 표면금리" />
+  <link rel="canonical" href="https://parkmamoney.com/deposit.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2026 정기예금 · 적금 이자 계산기 &amp; 상품별 세후 실수령 순위 | 파킹맵" />
+  <meta property="og:description" content="금액만 입력하면 은행·저축은행 정기예금 12종과 적금 10종의 만기 세후 실수령액을 즉시 계산해 비교합니다." />
+  <meta property="og:url" content="https://parkmamoney.com/deposit.html" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7088772635159557" crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "파킹맵 정기예금 · 적금 이자 계산기",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "description": "정기예금(거치식)과 적금(적립식)의 세후 만기 이자, 상품별 실수령 순위, 파킹통장 대비 수익 차이를 계산하는 시뮬레이터",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "연 10% 적금에 월 30만 원씩 1년 넣으면 이자가 36만 원인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아닙니다. 적금은 매달 나눠서 넣기 때문에 첫 달 원금은 12개월, 마지막 달 원금은 1개월만 이자가 붙습니다. 총 납입원금 360만 원에 연 10% 단리 적용 시 세전 이자는 19만 5,000원, 15.4% 세금 공제 후 세후 실수령 이자는 약 16만 4,970원으로 정기예금 약 연 5.4%와 비슷한 수준입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "상호금융 세금우대 1.4% 저율과세는 무엇인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "농협·수협·신협·산림조합·새마을금고 조합원(준조합원)은 전 상호금융 합산 원금 3,000만 원 한도 내에서 이자소득세 14%가 면제되고 농어촌특별세 1.4%만 부과됩니다."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand">
+        <span class="brand-mark">P</span>
+        <span>파킹맵</span>
+      </a>
+      <nav class="header-nav" aria-label="주요 메뉴">
+        <a href="./">파킹통장 시뮬레이터</a>
+        <a href="./?tab=etf">파킹형 ETF 비교</a>
+        <a href="deposit.html" style="color:var(--brand);">예금 · 적금 계산기</a>
+        <a href="guide/">심층 가이드</a>
+        <a href="about.html">소개</a>
+      </nav>
+      <div class="header-actions">
+        <span class="freshness-pill">
+          <span class="freshness-dot"></span>
+          <span id="depFreshnessText">최신 스캔 로딩 중...</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-section">
+      <div class="hero-head">
+        <div>
+          <div class="hero-eyebrow">2026 정기예금 · 적금 세후 만기 이자 비교</div>
+          <h1 class="hero-title">내 돈을 예금·적금에 넣으면<br />만기에 세후 얼마가 꽂힐까?</h1>
+          <p class="hero-subtitle">표면 금리 숫자에 속지 마세요. <strong>정기예금 vs 파킹통장 정면 비교</strong>와 <strong>적금 월 납입한도·실효 수익률</strong>을 실시간 계산해 드립니다.</p>
+        </div>
+        <div class="hero-meta-badges">
+          <div class="meta-chip">예금자보호 <strong>금융사별 1억 원</strong></div>
+          <div class="meta-chip">과세 옵션 <strong>15.4% · 1.4% · 0%</strong></div>
+          <div class="meta-chip">비교 상품 <strong id="depMetaCount">-</strong></div>
+        </div>
+      </div>
+
+      <!-- 정기예금 vs 적금 탭 -->
+      <div class="mode-tabs-bar" role="tablist" aria-label="예금·적금 선택">
+        <button type="button" class="mode-tab-btn active" role="tab" aria-selected="true" data-dep-tab="deposit">
+          <span>🏦 정기예금 (목돈 굴리기)</span>
+          <span class="mode-tab-count" id="tabDepositCount">12</span>
+        </button>
+        <button type="button" class="mode-tab-btn" role="tab" aria-selected="false" data-dep-tab="saving">
+          <span>🐷 적금 (매달 모으기)</span>
+          <span class="mode-tab-count" id="tabSavingCount">10</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- [탭 1] 정기예금 뷰 -->
+    <section id="depositPane">
+      <div class="simulator-grid">
+        <aside class="card control-panel" aria-label="정기예금 설정">
+          <div class="panel-label">
+            <span>예치할 목돈 (원금)</span>
+            <span class="num" style="color:var(--text-muted);font-weight:600;">최대 10억 원</span>
+          </div>
+          <div class="amount-input-box">
+            <input type="text" id="depAmountInput" class="num" inputmode="numeric" value="30,000,000" aria-label="예치 원금" />
+            <span class="amount-unit">원</span>
+          </div>
+          <div class="amount-korean-readout num" id="depAmountReadout">3,000만원</div>
+
+          <input type="range" id="depAmountSlider" class="range-slider" min="0" max="300000000" step="1000000" value="30000000" aria-label="예치 원금 슬라이더" />
+          <div class="slider-ticks num">
+            <span>0원</span>
+            <span>1억</span>
+            <span>2억</span>
+            <span>3억</span>
+          </div>
+
+          <div class="quick-add-row">
+            <button type="button" class="quick-btn" data-dep-set="10000000">1,000만</button>
+            <button type="button" class="quick-btn" data-dep-set="30000000">3,000만</button>
+            <button type="button" class="quick-btn" data-dep-set="50000000">5,000만</button>
+            <button type="button" class="quick-btn" data-dep-set="100000000">1억</button>
+            <button type="button" class="quick-btn" data-dep-add="10000000">+1,000만</button>
+            <button type="button" class="quick-btn reset-btn" data-dep-set="10000000">초기화</button>
+          </div>
+
+          <div class="control-group">
+            <div class="panel-label"><span>가입 기간</span></div>
+            <div class="segmented" style="grid-template-columns:repeat(4,1fr);">
+              <button type="button" class="seg-btn" data-dep-term="6">6개월</button>
+              <button type="button" class="seg-btn active" data-dep-term="12">12개월</button>
+              <button type="button" class="seg-btn" data-dep-term="24">24개월</button>
+              <button type="button" class="seg-btn" data-dep-term="36">36개월</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="panel-label"><span>금리 기준 · 이자 방식</span></div>
+            <div class="segmented two-col" style="margin-bottom:8px;">
+              <button type="button" class="seg-btn active" data-dep-ratemode="max">우대 포함 (최고)</button>
+              <button type="button" class="seg-btn" data-dep-ratemode="base">조건 없음 (기본)</button>
+            </div>
+            <div class="segmented two-col">
+              <button type="button" class="seg-btn active" data-dep-comp="simple">단리 (일반)</button>
+              <button type="button" class="seg-btn" data-dep-comp="monthly">월복리</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="panel-label"><span>세금 유형</span></div>
+            <div class="segmented" style="grid-template-columns:repeat(3,1fr);">
+              <button type="button" class="seg-btn active" data-dep-tax="0.154">일반 15.4%</button>
+              <button type="button" class="seg-btn" data-dep-tax="0.014">세금우대 1.4%</button>
+              <button type="button" class="seg-btn" data-dep-tax="0">비과세 0%</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="panel-label"><span>금융권 필터</span></div>
+            <div class="chip-grid" id="depCatChips">
+              <button type="button" class="filter-chip active" data-dep-cat="all">전체</button>
+              <button type="button" class="filter-chip" data-dep-cat="internet_bank">인터넷은행</button>
+              <button type="button" class="filter-chip" data-dep-cat="tier1_bank">1금융권</button>
+              <button type="button" class="filter-chip" data-dep-cat="savings_bank">저축은행</button>
+            </div>
+          </div>
+        </aside>
+
+        <div class="result-column">
+          <!-- 정기예금 KPI 카드 -->
+          <div class="card kpi-card">
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-label" id="depTopTitle">정기예금 1위 만기 세후 실수령 이자</div>
+                <div class="kpi-big-value num" id="depTopNet">0원</div>
+                <div class="gain-badge" id="depVsParkingBadge">파킹통장 최적 조합과 비교 중...</div>
+              </div>
+              <div class="kpi-rate-box">
+                <div style="font-size:0.75rem;font-weight:700;color:var(--text-secondary);">1위 적용 금리</div>
+                <div class="rate-val num" id="depTopRate">0.00%</div>
+                <div class="rate-sub num" id="depTopBankName">-</div>
+              </div>
+            </div>
+
+            <div class="kpi-sub-grid">
+              <div class="kpi-mini">
+                <div class="kpi-mini-label">만기 총 수령액</div>
+                <div class="kpi-mini-val num" id="depTotalPayout">0원</div>
+              </div>
+              <div class="kpi-mini">
+                <div class="kpi-mini-label">월 환산 세후 이자</div>
+                <div class="kpi-mini-val num" id="depMonthlyAvg">0원</div>
+              </div>
+              <div class="kpi-mini">
+                <div class="kpi-mini-label">공제 이자소득세</div>
+                <div class="kpi-mini-val num" id="depTaxVal">0원</div>
+              </div>
+              <div class="kpi-mini">
+                <div class="kpi-mini-label">파킹통장 3분할 동일기간</div>
+                <div class="kpi-mini-val num" id="depParkingRef" style="color:var(--brand);">0원</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 정기예금 상품별 실수령 랭킹 테이블 -->
+          <div class="card directory-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">정기예금 상품별 만기 세후 실수령 순위</h2>
+                <div class="card-subtitle" id="depTableSub">입력하신 원금과 기간 기준으로 세후 만기 이자를 실시간 정렬했습니다.</div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="rate-table">
+                <thead>
+                  <tr>
+                    <th style="width:44px;">순위</th>
+                    <th>금융사 / 상품명</th>
+                    <th>구분 · 조건</th>
+                    <th class="td-right">최고 / 기본</th>
+                    <th class="td-right">만기 세후 이자</th>
+                    <th class="td-right">만기 총 수령액</th>
+                  </tr>
+                </thead>
+                <tbody id="depTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- [탭 2] 적금 뷰 -->
+    <section id="savingPane" style="display:none;">
+      <div class="simulator-grid">
+        <aside class="card control-panel" aria-label="적금 설정">
+          <div class="panel-label">
+            <span>매월 납입할 금액</span>
+            <span class="num" style="color:var(--text-muted);font-weight:600;">최대 1,000만 원</span>
+          </div>
+          <div class="amount-input-box">
+            <input type="text" id="savMonthlyInput" class="num" inputmode="numeric" value="500,000" aria-label="월 납입액" />
+            <span class="amount-unit">원 / 월</span>
+          </div>
+          <div class="amount-korean-readout num" id="savTotalPrincipalReadout">총 납입원금 600만원 (12개월)</div>
+
+          <input type="range" id="savMonthlySlider" class="range-slider" min="100000" max="3000000" step="100000" value="500000" aria-label="월 납입액 슬라이더" />
+          <div class="slider-ticks num">
+            <span>10만</span>
+            <span>100만</span>
+            <span>200만</span>
+            <span>300만</span>
+          </div>
+
+          <div class="quick-add-row">
+            <button type="button" class="quick-btn" data-sav-set="200000">월 20만</button>
+            <button type="button" class="quick-btn" data-sav-set="300000">월 30만</button>
+            <button type="button" class="quick-btn" data-sav-set="500000">월 50만</button>
+            <button type="button" class="quick-btn" data-sav-set="1000000">월 100만</button>
+            <button type="button" class="quick-btn" data-sav-set="2000000">월 200만</button>
+            <button type="button" class="quick-btn reset-btn" data-sav-set="500000">초기화</button>
+          </div>
+
+          <div class="control-group">
+            <div class="panel-label"><span>적금 기간</span></div>
+            <div class="segmented" style="grid-template-columns:repeat(4,1fr);">
+              <button type="button" class="seg-btn" data-sav-term="6">6개월</button>
+              <button type="button" class="seg-btn active" data-sav-term="12">12개월</button>
+              <button type="button" class="seg-btn" data-sav-term="24">24개월</button>
+              <button type="button" class="seg-btn" data-sav-term="36">36개월</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="panel-label"><span>금리 기준 · 이자 방식</span></div>
+            <div class="segmented two-col" style="margin-bottom:8px;">
+              <button type="button" class="seg-btn active" data-sav-ratemode="max">우대 포함 (최고)</button>
+              <button type="button" class="seg-btn" data-sav-ratemode="base">조건 없음 (기본)</button>
+            </div>
+            <div class="segmented two-col">
+              <button type="button" class="seg-btn active" data-sav-comp="simple">단리 (일반)</button>
+              <button type="button" class="seg-btn" data-sav-comp="monthly">월복리</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="panel-label"><span>세금 유형</span></div>
+            <div class="segmented" style="grid-template-columns:repeat(3,1fr);">
+              <button type="button" class="seg-btn active" data-sav-tax="0.154">일반 15.4%</button>
+              <button type="button" class="seg-btn" data-sav-tax="0.014">세금우대 1.4%</button>
+              <button type="button" class="seg-btn" data-sav-tax="0">비과세 0%</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="panel-label"><span>직접 금리 계산해 보기 (%)</span></div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <input type="number" id="savCustomRateInput" class="search-input num" style="width:100%;" min="0" max="30" step="0.1" value="5.0" />
+              <span style="font-weight:700;color:var(--text-secondary);">%</span>
+            </div>
+          </div>
+        </aside>
+
+        <div class="result-column">
+          <!-- 적금 KPI & 표면금리 함정 카드 -->
+          <div class="card kpi-card">
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-label" id="savCustomTitle">연 5.00% 적금 만기 세후 실수령 이자</div>
+                <div class="kpi-big-value num" id="savCustomNet">0원</div>
+                <div class="gain-badge neutral" id="savTrapBadge">표면금리 함정 계산 중...</div>
+              </div>
+              <div class="kpi-rate-box">
+                <div style="font-size:0.75rem;font-weight:700;color:var(--text-secondary);">원금 대비 실효 수익률</div>
+                <div class="rate-val num" id="savRealYieldPct">0.00%</div>
+                <div class="rate-sub num" id="savEquivDepSub">예금 환산 약 연 0.00%</div>
+              </div>
+            </div>
+
+            <div class="kpi-sub-grid">
+              <div class="kpi-mini">
+                <div class="kpi-mini-label">총 납입 원금</div>
+                <div class="kpi-mini-val num" id="savTotalPrincipal">0원</div>
+              </div>
+              <div class="kpi-mini">
+                <div class="kpi-mini-label">만기 총 수령액</div>
+                <div class="kpi-mini-val num" id="savTotalPayout">0원</div>
+              </div>
+              <div class="kpi-mini">
+                <div class="kpi-mini-label">세전 이자</div>
+                <div class="kpi-mini-val num" id="savGrossVal">0원</div>
+              </div>
+              <div class="kpi-mini">
+                <div class="kpi-mini-label">공제 이자소득세</div>
+                <div class="kpi-mini-val num" id="savTaxVal">0원</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="alert-banner info" id="savTrapExplain">
+            <span>적금은 매달 나눠서 입금하므로 첫 달 납입금만 전체 기간 이자가 붙습니다. 아래 상품별 순위는 <strong>각 적금의 월 납입한도(예: 월 30만 원 제한)</strong>까지 반영한 실제 만기 실수령 이자순입니다.</span>
+          </div>
+
+          <!-- 적금 상품별 실수령 랭킹 테이블 -->
+          <div class="card directory-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">적금 상품별 실제 만기 세후 실수령 순위</h2>
+                <div class="card-subtitle" id="savTableSub">월 납입한도를 초과하는 상품은 한도까지만 계산해 실제 손에 쥐는 이자를 정확히 보여드립니다.</div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="rate-table">
+                <thead>
+                  <tr>
+                    <th style="width:44px;">순위</th>
+                    <th>금융사 / 상품명</th>
+                    <th class="td-right">월 납입한도</th>
+                    <th class="td-right">최고 / 기본</th>
+                    <th class="td-right">실제 만기 세후 이자</th>
+                    <th class="td-right">만기 수령액</th>
+                  </tr>
+                </thead>
+                <tbody id="savTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section-block" id="faq">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">예금 · 적금 이자 계산 자주 묻는 질문</h2>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>왜 연 10% 적금인데 이자가 원금의 10%가 안 나오나요?</summary>
+          <p>적금은 한 번에 목돈을 넣는 정기예금과 달리 매달 나눠서 넣기 때문입니다. 12개월 적금 기준 첫 달 입금액은 12개월치 이자가 붙지만, 마지막 12번째 달 입금액은 1개월치 이자만 붙어 평균 예치기간이 약 절반(6.5개월)이 됩니다. 그래서 12개월 적금의 실제 세전 이자는 같은 금액 정기예금의 약 54% 수준입니다.</p>
+        </details>
+        <details class="faq-item" open>
+          <summary>정기예금과 파킹통장 중 어디가 유리한가요?</summary>
+          <p>정기예금은 6~12개월 자금을 묶어두는 대가로 파킹통장보다 보통 연 0.5~1.0%p 높은 확정 금리를 제공합니다. 반면 중도해지 시 약정 금리의 절반 이하로 이자가 줄어들므로, 6개월 이내에 쓸 가능성이 있는 돈은 <a href="./" style="color:var(--brand);text-decoration:underline;">파킹통장 최적 쪼개기</a>에 두고 확실히 1년 이상 안 쓸 목돈만 정기예금으로 묶는 것이 정석입니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>세금우대 1.4% (저율과세)는 누가 받을 수 있나요?</summary>
+          <p>만 19세 이상 거주자(또는 조합원·준조합원)가 농협·수협·신협·산림조합·새마을금고 등 상호금융권에 가입할 때 전 기관 합산 <strong>원금 3,000만 원 한도</strong> 내에서 이자소득세(14%)가 면제되고 농어촌특별세 <strong>1.4%</strong>만 공제됩니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>단리와 월복리 정기예금은 얼마나 차이 나나요?</summary>
+          <p>연 4.0% 금리에 3,000만 원을 12개월 예치할 때 단리 세전 이자는 120만 원, 월복리는 약 122만 2,248원으로 세전 약 2만 2천 원(세후 약 1만 8,800원) 차이가 납니다. 기간이 24~36개월로 길어질수록 복리 격차가 커집니다.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-disclaimer">
+        <strong>정보 제공 및 면책 안내:</strong> 본 페이지의 예금·적금 금리와 만기 이자 계산 결과는 공개된 공시 자료를 바탕으로 한 참고용 모의 추정치입니다. 실제 적용 금리, 우대조건, 월 납입한도, 중도해지 이율은 각 금융사 공식 앱 및 상품설명서에서 최종 확인하시기 바랍니다.
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 ParkingMap · 파킹통장·예적금·CMA·ETF 시뮬레이터</span>
+        <div class="footer-links">
+          <a href="./">파킹통장</a>
+          <a href="deposit.html">예금·적금</a>
+          <a href="guide/">심층 가이드</a>
+          <a href="about.html">소개·계산기준</a>
+          <a href="privacy.html">개인정보처리방침</a>
+          <a href="terms.html">이용약관</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/products-bundle.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/deposit.js"></script>
+</body>
+</html>

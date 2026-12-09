@@ -301,6 +301,9 @@ function Get-BracketGuide([long]$amt) {
 $topEtf = $etfData.etfs | Sort-Object -Property annualizedYieldPct -Descending | Select-Object -First 1
 $sitemapEntries = New-Object System.Collections.Generic.List[string]
 $sitemapEntries.Add("  <url><loc>$siteUrl/</loc><lastmod>$dateYmd</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>")
+if (Test-Path (Join-Path $root 'deposit.html')) {
+    $sitemapEntries.Add("  <url><loc>$siteUrl/deposit.html</loc><lastmod>$dateYmd</lastmod><changefreq>daily</changefreq><priority>0.95</priority></url>")
+}
 
 foreach ($item in $cfg.amounts) {
     $amt        = [long]$item.amount
