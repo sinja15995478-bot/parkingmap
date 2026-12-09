@@ -3,6 +3,7 @@
 .gitignore
 .assetsignore
 wrangler.jsonc
+site.config.json
 scanner
 serve.ps1
 README.md

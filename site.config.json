@@ -1,0 +1,16 @@
+{
+  "siteName": "파킹맵 (ParkingMap)",
+  "siteUrl": "https://parkingmap.parklab.workers.dev",
+  "contactEmail": "contact@parkingmap.example",
+  "note": "추후 개인 .com/.kr 도메인 연결 시 siteUrl만 변경하고 scanner/build_seo_pages.ps1(또는 .py)를 실행하면 모든 canonical, OG, sitemap.xml, robots.txt가 일괄 업데이트됩니다.",
+  "amounts": [
+    { "slug": "500man",  "amount": 5000000,   "label": "500만 원",   "shortLabel": "500만원",   "k": 3 },
+    { "slug": "1000man", "amount": 10000000,  "label": "1,000만 원", "shortLabel": "1,000만원", "k": 3 },
+    { "slug": "2000man", "amount": 20000000,  "label": "2,000만 원", "shortLabel": "2,000만원", "k": 3 },
+    { "slug": "3000man", "amount": 30000000,  "label": "3,000만 원", "shortLabel": "3,000만원", "k": 3 },
+    { "slug": "5000man", "amount": 50000000,  "label": "5,000만 원", "shortLabel": "5,000만원", "k": 3 },
+    { "slug": "1eok",    "amount": 100000000, "label": "1억 원",     "shortLabel": "1억원",     "k": 4 },
+    { "slug": "2eok",    "amount": 200000000, "label": "2억 원",     "shortLabel": "2억원",     "k": 4 },
+    { "slug": "3eok",    "amount": 300000000, "label": "3억 원",     "shortLabel": "3억원",     "k": 5 }
+  ]
+}
