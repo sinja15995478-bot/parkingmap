@@ -1,6 +1,6 @@
 {
   "siteName": "파킹맵 (ParkingMap)",
-  "siteUrl": "https://parkingmap.parklab.workers.dev",
+  "siteUrl": "https://parkmamoney.com",
   "contactEmail": "contact@parkingmap.example",
   "note": "추후 개인 .com/.kr 도메인 연결 시 siteUrl만 변경하고 scanner/build_seo_pages.ps1(또는 .py)를 실행하면 모든 canonical, OG, sitemap.xml, robots.txt가 일괄 업데이트됩니다.",
   "amounts": [

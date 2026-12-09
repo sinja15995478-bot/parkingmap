@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://parkingmap.parklab.workers.dev/sitemap.xml
+Sitemap: https://parkmamoney.com/sitemap.xml
