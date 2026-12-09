@@ -851,6 +851,7 @@ select {
   border-radius: 6px;
   font-size: 0.72rem;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .badge-protected {
@@ -871,6 +872,242 @@ select {
 .badge-nocond {
   background: #f1f3f5;
   color: #495057;
+}
+
+.badge-live {
+  background: #ebfbee;
+  color: #2b8a3e;
+  border: 1px solid #b2f2bb;
+}
+
+.badge-etf-mmf {
+  background: #fff4e6;
+  color: #d9480f;
+}
+
+.badge-etf-cd {
+  background: #e7f5ff;
+  color: #1971c2;
+}
+
+.badge-etf-kofr {
+  background: #f3f0ff;
+  color: #6741d9;
+}
+
+/* Primary View Mode Tabs (파킹통장 vs 파킹형 ETF) */
+.mode-tabs-bar {
+  display: inline-flex;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 14px;
+  background: #eaf0f8;
+  border: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+
+.mode-tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.16s ease;
+}
+
+.mode-tab-btn:hover {
+  color: var(--text-primary);
+}
+
+.mode-tab-btn.active {
+  background: var(--surface);
+  color: var(--brand);
+  box-shadow: 0 2px 10px rgba(16, 24, 40, 0.08);
+}
+
+.mode-tab-count {
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.promo-ticker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #eef6ff 0%, #f5f9ff 100%);
+  border: 1px solid var(--brand-border);
+  font-size: 0.84rem;
+  margin-bottom: 18px;
+}
+
+.promo-tag {
+  background: var(--brand);
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+/* ETF View */
+.etf-view {
+  display: none;
+}
+
+.etf-view.active {
+  display: block;
+}
+
+.bank-view.hidden {
+  display: none;
+}
+
+.etf-top-bar {
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.etf-amount-inline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.etf-amount-inline input {
+  width: 190px;
+  padding: 9px 12px;
+  border: 2px solid var(--brand);
+  border-radius: 11px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.etf-vs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.vs-card {
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vs-card.highlight {
+  border: 2px solid var(--profit);
+  background: linear-gradient(180deg, #ffffff 0%, #f2fdf9 100%);
+  box-shadow: 0 8px 24px rgba(12, 166, 120, 0.10);
+}
+
+.vs-card-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vs-card-name {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.vs-card-annual {
+  font-size: 1.65rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-top: 4px;
+}
+
+.vs-card.highlight .vs-card-annual {
+  color: #087f5b;
+}
+
+.vs-card-meta {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.etf-diff-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.diff-mini-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 15px 16px;
+}
+
+.diff-mini-card h4 {
+  margin: 0 0 6px;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.diff-mini-card p {
+  margin: 0;
+  font-size: 0.81rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+@media (max-width: 980px) {
+  .etf-vs-grid {
+    grid-template-columns: 1fr;
+  }
+  .etf-diff-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .mode-tabs-bar {
+    display: flex;
+    width: 100%;
+  }
+  .mode-tab-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 9px 10px;
+    font-size: 0.84rem;
+  }
+  .etf-diff-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Deposit Protection Summary */
@@ -1161,6 +1398,7 @@ table.rate-table tbody tr:hover {
 
 .td-right {
   text-align: right;
+  white-space: nowrap;
 }
 
 .rank-num {

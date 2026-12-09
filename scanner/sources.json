@@ -1,53 +1,50 @@
 {
-  "description": "파킹통장·CMA 자동 스캔 대상 소스 정의. enabled를 true로 켜면 스캐너가 해당 페이지의 공개 금리 문구를 점검하고 변동 감지 시 리포트를 생성합니다.",
+  "description": "파킹맵 실시간 크롤러 소스 정의 (검증된 은행 공개 공시 페이지 + 네이버 금융 ETF 실시간 API + 네이버페이 특판 배너)",
   "fssBenchmark": {
     "enabled": true,
     "endpoint": "https://finlife.fss.or.kr/finlifeapi/depositProductsSearch.json",
     "groups": ["020000", "030300"],
     "envKey": "FINLIFE_API_KEY"
   },
+  "naverEtfApi": {
+    "enabled": true,
+    "endpoint": "https://finance.naver.com/api/sise/etfItemList.nhn",
+    "note": "API 키 없이 국내 상장 파킹형 ETF(CD·KOFR·머니마켓)의 실시간 현재가, NAV, 순자산, 3개월 수익률을 수집합니다."
+  },
+  "naverPayPromo": {
+    "enabled": true,
+    "url": "https://new-m.pay.naver.com/savings/list/parking",
+    "note": "네이버페이 파킹통장 리스트의 __NEXT_DATA__에서 실시간 특판 프로모션 정보를 추출합니다."
+  },
   "llmExtractor": {
     "enabled": false,
     "provider": "gemini",
     "model": "gemini-2.5-flash",
-    "envKey": "GEMINI_API_KEY",
-    "note": "GEMINI_API_KEY를 설정하고 enabled를 true로 바꾸면 HTML 텍스트에서 구간별 금리표(baseTiers/maxTiers)를 자동 파싱합니다."
+    "envKey": "GEMINI_API_KEY"
   },
   "targets": [
     {
-      "productId": "kbank-plusbox",
-      "name": "케이뱅크 플러스박스",
-      "url": "https://www.kbanknow.com/ib20/mnu/FPMDPT130100",
-      "enabled": false,
-      "mode": "regex",
-      "ratePattern": "연\\s*([0-9]+\\.[0-9]+)\\s*%",
-      "notes": "SPA 렌더링 페이지의 경우 Playwright 또는 LLM 모드 사용 권장"
-    },
-    {
       "productId": "kakaobank-safebox",
       "name": "카카오뱅크 세이프박스",
+      "adapter": "kakaobank_safebox",
       "url": "https://www.kakaobank.com/products/safeboxes",
-      "enabled": true,
-      "mode": "regex",
-      "ratePattern": "연\\s*([0-9]+\\.[0-9]+)\\s*%",
-      "targetField": "flat"
+      "enabled": true
+    },
+    {
+      "productId": "kbank-plusbox",
+      "name": "케이뱅크 플러스박스",
+      "adapter": "kbank_plusbox",
+      "url": "https://www.kbanknow.com/ib20/mnu/FPMDPT130100",
+      "enabled": true
     },
     {
       "productId": "tossbank-account",
       "name": "토스뱅크 통장",
+      "adapter": "regex_flat",
       "url": "https://www.tossbank.com/product-service/savings/account",
-      "enabled": true,
-      "mode": "regex",
       "ratePattern": "연\\s*([0-9]+\\.[0-9]+)\\s*%",
-      "targetField": "flat"
-    },
-    {
-      "productId": "sbi-cider",
-      "name": "SBI저축은행 사이다입출금통장",
-      "url": "https://www.ciderbank.com",
-      "enabled": false,
-      "mode": "llm",
-      "notes": "공시 페이지 텍스트를 LLM 파서로 추출 권장"
+      "enabled": true,
+      "note": "SPA 동적 렌더링으로 정규식 미매칭 시 기존 공시값 안전 유지"
     }
   ]
 }

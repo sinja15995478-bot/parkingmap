@@ -562,6 +562,62 @@
     return `${minStr} 초과 ~ ${formatKoreanAmount(tier.max)} 이하`;
   }
 
+  /**
+   * 파킹형 ETF 수익 계산 (일반계좌 15.4% vs ISA 일반형 200만 비과세 + 9.9% vs ISA 서민형 400만 비과세 + 9.9%)
+   * 참고: 네이버 금융 3개월 기준가 수익률에는 운용 총보수(TER)가 이미 차감 반영되어 있음
+   */
+  function calculateEtfYield(etf, deposit, options) {
+    const opts = Object.assign(
+      { accountType: 'isa_normal', taxRateStandard: 0.154 },
+      options || {}
+    );
+    const safeDeposit = Math.max(0, Math.floor(deposit || 0));
+    const annRate = Number(etf.annualizedYieldPct || 0);
+    const annualGross = Math.round(safeDeposit * (annRate / 100));
+
+    const generalTax = Math.floor(annualGross * opts.taxRateStandard);
+    const generalAnnualNet = Math.max(0, annualGross - generalTax);
+
+    let taxFreeLimit = 0;
+    let appliedTax = generalTax;
+    if (opts.accountType === 'isa_normal') {
+      taxFreeLimit = 2000000;
+      appliedTax = Math.floor(Math.max(0, annualGross - taxFreeLimit) * 0.099);
+    } else if (opts.accountType === 'isa_low') {
+      taxFreeLimit = 4000000;
+      appliedTax = Math.floor(Math.max(0, annualGross - taxFreeLimit) * 0.099);
+    }
+
+    const annualNet = Math.max(0, annualGross - appliedTax);
+    const monthlyNet = Math.round(annualNet / 12);
+    const dailyNet = Math.round(annualNet / 365);
+    const taxSavedVsGeneral = Math.max(0, generalTax - appliedTax);
+    const buyableShares = etf.nowVal > 0 ? Math.floor(safeDeposit / etf.nowVal) : 0;
+
+    return {
+      deposit: safeDeposit,
+      annualGross,
+      generalTax,
+      generalAnnualNet,
+      appliedTax,
+      annualNet,
+      monthlyNet,
+      dailyNet,
+      taxSavedVsGeneral,
+      buyableShares
+    };
+  }
+
+  function formatAumKorean(aumEok) {
+    const v = Math.round(aumEok || 0);
+    if (v >= 10000) {
+      const jo = Math.floor(v / 10000);
+      const eok = v % 10000;
+      return eok > 0 ? `${jo}조 ${eok.toLocaleString('ko-KR')}억` : `${jo}조`;
+    }
+    return `${v.toLocaleString('ko-KR')}억`;
+  }
+
   global.ParkingEngine = {
     DEFAULT_PROTECTION_LIMIT,
     COMPREHENSIVE_TAX_THRESHOLD,
@@ -569,9 +625,11 @@
     getHeadlineMaxRate,
     calculateAccountYield,
     calculateFlatRateYield,
+    calculateEtfYield,
     optimizeSplit,
     getLifestyleEquivalents,
     formatKoreanAmount,
+    formatAumKorean,
     formatWon,
     formatTierRange
   };

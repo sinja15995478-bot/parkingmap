@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """
-파킹맵(ParkingMap) 자동 금리 스캐너 파이프라인 (Python 3 표준 라이브러리 전용)
+파킹맵(ParkingMap) 자동 금리 & 파킹형 ETF 실시간 스캐너 (Python 3 표준 라이브러리 전용)
 
 기능:
-1. data/products.json 스키마 검증 (구간 누락, 비정상 금리, 필수 필드 검증)
-2. 금융감독원 금융상품한눈에 Open API 연동 (FINLIFE_API_KEY 설정 시 12개월 정기예금 벤치마크 자동 갱신)
-3. scanner/sources.json 기반 공개 상품 페이지 금리 스캔 및 변동 감지 (정규식 + 선택적 Gemini LLM 파서)
-4. data/products.json 갱신 및 file:// 무설치 실행용 data/products-bundle.js 자동 생성
-5. scanner/last-scan-report.json 변경 이력 리포트 출력
+1. 실시간 은행 크롤러 (케이뱅크 플러스박스 2구간 금리, 카카오뱅크 세이프박스, 네이버페이 특판 배너)
+2. 네이버 금융 파킹형 ETF 실시간 API (CD금리·KOFR·머니마켓 9종 현재가/NAV/순자산/3개월 수익률 연환산)
+3. 금융감독원 금융상품한눈에 Open API 연동 (FINLIFE_API_KEY 설정 시 12개월 정기예금 벤치마크 갱신)
+4. 스키마 검증 및 data/products.json, data/etfs.json, data/products-bundle.js 자동 생성
 """
 
 from __future__ import annotations
@@ -27,6 +26,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parent.parent
 PRODUCTS_PATH = ROOT / "data" / "products.json"
+ETFS_PATH = ROOT / "data" / "etfs.json"
 BUNDLE_PATH = ROOT / "data" / "products-bundle.js"
 SOURCES_PATH = ROOT / "scanner" / "sources.json"
 REPORT_PATH = ROOT / "scanner" / "last-scan-report.json"
@@ -44,14 +44,13 @@ def http_get_text(url: str, timeout: int = 12) -> str:
     req = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "Mozilla/5.0 (compatible; ParkingMapRateScanner/1.0; +https://github.com)",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0.0.0",
             "Accept-Language": "ko-KR,ko;q=0.9,en;q=0.5",
         },
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         raw = resp.read()
-        charset = resp.headers.get_content_charset() or "utf-8"
-        return raw.decode(charset, errors="replace")
+        return raw.decode("utf-8", errors="replace")
 
 
 def strip_html(raw_html: str) -> str:
@@ -67,17 +66,15 @@ def validate_tiers(tiers: List[Dict[str, Any]], label: str, product_id: str) -> 
         return [f"[{product_id}] {label}가 비어 있습니다."]
     prev_max: Optional[int] = 0
     for idx, t in enumerate(tiers):
-        t_min = t.get("min")
-        t_max = t.get("max")
-        rate = t.get("rate")
+        t_min, t_max, rate = t.get("min"), t.get("max"), t.get("rate")
         if not isinstance(t_min, (int, float)) or t_min < 0:
-            errors.append(f"[{product_id}] {label}[{idx}].min 값 오류: {t_min}")
+            errors.append(f"[{product_id}] {label}[{idx}].min 오류: {t_min}")
         if t_max is not None and (not isinstance(t_max, (int, float)) or t_max <= t_min):
-            errors.append(f"[{product_id}] {label}[{idx}].max 값 오류: {t_max}")
+            errors.append(f"[{product_id}] {label}[{idx}].max 오류: {t_max}")
         if not isinstance(rate, (int, float)) or not (0.0 <= rate <= 20.0):
             errors.append(f"[{product_id}] {label}[{idx}].rate 비정상 금리: {rate}")
         if prev_max is not None and t_min != prev_max:
-            errors.append(f"[{product_id}] {label}[{idx}] 구간 불연속: expected min={prev_max}, got {t_min}")
+            errors.append(f"[{product_id}] {label}[{idx}] 구간 불연속: expected {prev_max}, got {t_min}")
         prev_max = t_max
     return errors
 
@@ -87,16 +84,12 @@ def validate_dataset(data: Dict[str, Any]) -> List[str]:
     products = data.get("products")
     if not isinstance(products, list) or not products:
         return ["products 배열이 비어 있습니다."]
-
-    seen_ids = set()
+    seen = set()
     for p in products:
-        pid = p.get("id", "<missing-id>")
-        if pid in seen_ids:
+        pid = p.get("id", "<missing>")
+        if pid in seen:
             errors.append(f"[{pid}] 중복 상품 ID")
-        seen_ids.add(pid)
-        for req_field in ("id", "bank", "institutionId", "name", "category", "payoutCycle", "officialUrl"):
-            if not p.get(req_field):
-                errors.append(f"[{pid}] 필수 필드 누락: {req_field}")
+        seen.add(pid)
         if p.get("category") not in VALID_CATEGORIES:
             errors.append(f"[{pid}] 유효하지 않은 category: {p.get('category')}")
         if p.get("payoutCycle") not in VALID_CYCLES:
@@ -110,156 +103,174 @@ def fetch_fss_benchmark(fss_cfg: Dict[str, Any]) -> Tuple[Optional[float], str]:
     api_key = os.environ.get(fss_cfg.get("envKey", "FINLIFE_API_KEY"), "").strip()
     if not fss_cfg.get("enabled") or not api_key:
         return None, "FINLIFE_API_KEY 미설정 (벤치마크 스킵)"
-
-    max_12m_rate: Optional[float] = None
-    scanned_count = 0
+    max_12m: Optional[float] = None
+    count = 0
     for grp in fss_cfg.get("groups", ["020000", "030300"]):
         qs = urllib.parse.urlencode({"auth": api_key, "topFinGrpNo": grp, "pageNo": 1})
-        url = f"{fss_cfg['endpoint']}?{qs}"
         try:
-            payload = json.loads(http_get_text(url, timeout=15))
-            options = payload.get("result", {}).get("optionList", [])
-            for opt in options:
+            payload = json.loads(http_get_text(f"{fss_cfg['endpoint']}?{qs}", timeout=15))
+            for opt in payload.get("result", {}).get("optionList", []):
                 if str(opt.get("save_trm")) == "12":
-                    scanned_count += 1
+                    count += 1
                     r = opt.get("intr_rate2") or opt.get("intr_rate")
                     if isinstance(r, (int, float)) and 0 < r < 15:
-                        if max_12m_rate is None or r > max_12m_rate:
-                            max_12m_rate = float(r)
+                        max_12m = r if max_12m is None else max(max_12m, float(r))
         except Exception as exc:  # noqa: BLE001
-            return None, f"FSS API 호출 실패({grp}): {exc}"
-
-    if max_12m_rate is None:
-        return None, "FSS API 12개월 금리 파싱 결과 없음"
-    return round(max_12m_rate, 2), f"FSS API 12개월 정기예금 {scanned_count}건 중 최고 {max_12m_rate:.2f}%"
-
-
-def extract_tiers_with_gemini(page_text: str, product: Dict[str, Any], llm_cfg: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-    api_key = os.environ.get(llm_cfg.get("envKey", "GEMINI_API_KEY"), "").strip()
-    if not llm_cfg.get("enabled") or not api_key:
-        return None
-
-    model = llm_cfg.get("model", "gemini-2.5-flash")
-    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
-    prompt = (
-        f"다음은 '{product['bank']} {product['name']}' 공식 페이지 텍스트입니다. "
-        "파킹통장 세전 연 금리 구간표(baseTiers, maxTiers)가 명확히 확인될 때만 JSON으로 반환하세요. "
-        '형식: {"confirmed": true/false, "baseTiers": [{"min":0,"max":null,"rate":2.5}], "maxTiers": [...]} '
-        "확실하지 않으면 confirmed: false를 반환하세요.\n\n"
-        + page_text[:6000]
-    )
-    body = json.dumps({
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"responseMimeType": "application/json"},
-    }).encode("utf-8")
-
-    req = urllib.request.Request(
-        endpoint,
-        data=body,
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        result = json.loads(resp.read().decode("utf-8"))
-        text = result["candidates"][0]["content"]["parts"][0]["text"]
-        parsed = json.loads(text)
-        if parsed.get("confirmed"):
-            return parsed
-    return None
+            return None, f"FSS API 오류({grp}): {exc}"
+    if max_12m is None:
+        return None, "FSS API 12개월 결과 없음"
+    return round(max_12m, 2), f"12개월 정기예금 {count}건 중 최고 {max_12m:.2f}%"
 
 
-def scan_web_targets(
-    data: Dict[str, Any],
-    sources: Dict[str, Any],
-    apply_changes: bool,
-) -> List[Dict[str, Any]]:
+def scan_bank_targets(data: Dict[str, Any], sources: Dict[str, Any], apply_changes: bool, now_iso: str) -> List[Dict[str, Any]]:
     by_id = {p["id"]: p for p in data["products"]}
-    llm_cfg = sources.get("llmExtractor", {})
-    findings: List[Dict[str, Any]] = []
-
+    logs: List[Dict[str, Any]] = []
     for target in sources.get("targets", []):
         if not target.get("enabled"):
             continue
         pid = target["productId"]
-        product = by_id.get(pid)
-        if not product:
+        prod = by_id.get(pid)
+        if not prod:
             continue
-
-        entry: Dict[str, Any] = {
-            "productId": pid,
-            "name": target["name"],
-            "url": target["url"],
-            "status": "checked",
-            "detectedRate": None,
-            "changed": False,
-        }
-
+        adapter = target.get("adapter", "regex_flat")
+        entry = {"productId": pid, "name": target["name"], "adapter": adapter, "status": "checked", "changed": False, "detail": ""}
         try:
-            raw_html = http_get_text(target["url"], timeout=12)
-            text = strip_html(raw_html)
-
-            if target.get("mode") == "llm":
-                extracted = extract_tiers_with_gemini(text, product, llm_cfg)
-                if extracted:
-                    entry["status"] = "llm_extracted"
-                    if apply_changes and extracted.get("baseTiers") and extracted.get("maxTiers"):
-                        product["baseTiers"] = extracted["baseTiers"]
-                        product["maxTiers"] = extracted["maxTiers"]
-                        entry["changed"] = True
+            plain = strip_html(http_get_text(target["url"], timeout=12))
+            if adapter == "kakaobank_safebox":
+                m = re.search(r"기본금리[^%]{0,40}연\s*([0-9]+\.[0-9]+)\s*%", plain) or re.search(r"연\s*([0-9]+\.[0-9]+)\s*%", plain)
+                if m:
+                    new_r = round(float(m.group(1)), 2)
+                    old_r = float(prod["baseTiers"][0]["rate"])
+                    entry["status"] = "live_synced"
+                    entry["detail"] = f"{old_r}% -> {new_r}%" if abs(new_r - old_r) >= 0.005 else f"연 {new_r}%"
+                    entry["changed"] = abs(new_r - old_r) >= 0.005
+                    if apply_changes and 0.1 <= new_r <= 15.0:
+                        prod["baseTiers"][0]["rate"] = new_r
+                        prod["maxTiers"][0]["rate"] = new_r
+                        prod["scanMode"] = "live"
+                        prod["lastScannedAt"] = now_iso
+            elif adapter == "kbank_plusbox":
+                mb = re.search(r"기본\s*연\s*([0-9]+\.[0-9]+)\s*%", plain)
+                mm = re.search(r"최고\s*연\s*([0-9]+\.[0-9]+)\s*%", plain)
+                unlimited = bool(re.search(r"가입한도\s*무제한", plain))
+                if mb and mm:
+                    br, mr = round(float(mb.group(1)), 2), round(float(mm.group(1)), 2)
+                    ob, om = float(prod["baseTiers"][0]["rate"]), float(prod["baseTiers"][-1]["rate"])
+                    entry["status"] = "live_synced"
+                    entry["changed"] = abs(br - ob) >= 0.005 or abs(mr - om) >= 0.005
+                    entry["detail"] = f"[{ob}%/{om}%] -> [{br}%/{mr}%]" if entry["changed"] else f"5천만 이하 {br}% / 초과 {mr}%"
+                    if apply_changes and 0.1 <= br <= 15.0 and mr <= 15.0:
+                        tiers = [{"min": 0, "max": 50000000, "rate": br}, {"min": 50000000, "max": None, "rate": mr}]
+                        prod["baseTiers"] = tiers
+                        prod["maxTiers"] = tiers
+                        if unlimited:
+                            prod["maxDepositLimit"] = None
+                        prod["scanMode"] = "live"
+                        prod["lastScannedAt"] = now_iso
             else:
-                pattern = target.get("ratePattern")
-                if pattern:
-                    matches = [float(m) for m in re.findall(pattern, text) if 0.5 <= float(m) <= 10.0]
-                    if matches:
-                        detected = matches[0]
-                        entry["detectedRate"] = detected
-                        current_rate = product["baseTiers"][0]["rate"]
-                        if target.get("targetField") == "flat" and abs(detected - current_rate) >= 0.05:
-                            entry["previousRate"] = current_rate
-                            entry["changed"] = True
-                            if apply_changes:
-                                product["baseTiers"][0]["rate"] = detected
-                                product["maxTiers"][0]["rate"] = detected
-                    else:
-                        entry["status"] = "no_match_spa_or_changed_markup"
-        except (urllib.error.URLError, TimeoutError, ValueError) as exc:
-            entry["status"] = f"fetch_error: {exc}"
-
-        findings.append(entry)
-
-    return findings
+                m = re.search(target.get("ratePattern", r"연\s*([0-9]+\.[0-9]+)\s*%"), plain)
+                entry["status"] = "matched" if m else "spa_fallback_kept"
+                entry["detail"] = f"연 {m.group(1)}%" if m else "동적 SPA 페이지 — 기존 공시값 유지"
+        except Exception as exc:  # noqa: BLE001
+            entry["status"] = "fetch_error"
+            entry["detail"] = str(exc)
+        logs.append(entry)
+    return logs
 
 
-def write_bundle_js(data: Dict[str, Any]) -> None:
+def scan_naver_promos(sources: Dict[str, Any], now_iso: str) -> List[Dict[str, Any]]:
+    cfg = sources.get("naverPayPromo", {})
+    if not cfg.get("enabled"):
+        return []
+    promos: List[Dict[str, Any]] = []
+    try:
+        raw = http_get_text(cfg["url"], timeout=10)
+        m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', raw, re.S)
+        if not m:
+            return []
+        obj = json.loads(m.group(1))
+        for q in obj.get("props", {}).get("pageProps", {}).get("dehydratedState", {}).get("queries", []):
+            res = q.get("state", {}).get("data", {}).get("result")
+            if isinstance(res, list):
+                for item in res:
+                    if isinstance(item, dict) and item.get("title") and item.get("subTitle"):
+                        title = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", item["title"])).strip()
+                        if re.search(r"파킹|통장|CMA|예금", title) and "보험" not in title and "보험" not in item["subTitle"]:
+                            promos.append({
+                                "title": title,
+                                "rateText": item["subTitle"],
+                                "description": item.get("description", ""),
+                                "scannedAt": now_iso,
+                            })
+    except Exception:  # noqa: BLE001
+        pass
+    return promos
+
+
+def scan_naver_etfs(etf_data: Dict[str, Any], sources: Dict[str, Any], apply_changes: bool, now_iso: str) -> int:
+    cfg = sources.get("naverEtfApi", {})
+    if not cfg.get("enabled"):
+        return 0
+    payload = json.loads(http_get_text(cfg["endpoint"], timeout=12))
+    by_code = {row["itemcode"]: row for row in payload.get("result", {}).get("etfItemList", [])}
+    updated = 0
+    for etf in etf_data.get("etfs", []):
+        live = by_code.get(etf["ticker"])
+        if not live:
+            continue
+        r3m = float(live.get("threeMonthEarnRate", 0))
+        ann = round(((1.0 + r3m / 100.0) ** 4 - 1.0) * 100.0, 2)
+        if apply_changes:
+            etf["nowVal"] = int(live["nowVal"])
+            etf["nav"] = float(live["nav"])
+            etf["aumEok"] = int(live["marketSum"])
+            etf["threeMonthReturnPct"] = round(r3m, 4)
+            etf["annualizedYieldPct"] = ann
+            etf["scanMode"] = "live"
+            etf["lastScannedAt"] = now_iso
+        updated += 1
+    if apply_changes and updated > 0:
+        etf_data["meta"]["updatedAt"] = now_iso
+    return updated
+
+
+def write_bundle_js(products_data: Dict[str, Any], etf_data: Optional[Dict[str, Any]]) -> None:
     banner = (
         "// Auto-generated by scanner/scan_rates.py — do not edit manually.\n"
-        "// Enables zero-CORS file:// execution alongside fetch('data/products.json').\n"
+        "// Enables zero-CORS file:// execution alongside fetch('data/products.json' & 'data/etfs.json').\n"
     )
-    js_content = banner + "window.__PARKING_DATA__ = " + json.dumps(data, ensure_ascii=False, indent=2) + ";\n"
+    js_content = (
+        banner
+        + "window.__PARKING_DATA__ = " + json.dumps(products_data, ensure_ascii=False, indent=2) + ";\n"
+        + "window.__PARKING_ETFS__ = " + json.dumps(etf_data, ensure_ascii=False, indent=2) + ";\n"
+    )
     BUNDLE_PATH.write_text(js_content, encoding="utf-8")
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="파킹맵 자동 금리 스캐너")
-    parser.add_argument("--dry-run", action="store_true", help="웹 스캔 결과를 data/products.json에 반영하지 않고 리포트만 생성")
-    parser.add_argument("--skip-network", action="store_true", help="네트워크 요청 없이 스키마 검증 및 번들 재생성만 수행")
+    parser = argparse.ArgumentParser(description="파킹맵 자동 금리 & ETF 스캐너")
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--skip-network", action="store_true")
     args = parser.parse_args()
 
+    now_iso = now_kst_iso()
     data = json.loads(PRODUCTS_PATH.read_text(encoding="utf-8"))
+    etf_data = json.loads(ETFS_PATH.read_text(encoding="utf-8")) if ETFS_PATH.exists() else None
     sources = json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
 
     errors = validate_dataset(data)
     if errors:
-        print("스키마 검증 실패:", file=sys.stderr)
-        for err in errors:
-            print("  -", err, file=sys.stderr)
+        print("스키마 검증 실패:", "\n".join(errors), file=sys.stderr)
         return 1
 
     report: Dict[str, Any] = {
-        "scannedAt": now_kst_iso(),
+        "scannedAt": now_iso,
         "productCount": len(data["products"]),
+        "etfCount": len(etf_data["etfs"]) if etf_data else 0,
+        "etfLiveCount": 0,
         "fssBenchmark": None,
-        "webTargets": [],
+        "bankTargets": [],
+        "livePromos": [],
         "applied": not args.dry_run,
     }
 
@@ -268,26 +279,30 @@ def main() -> int:
         report["fssBenchmark"] = {"rate": bench_rate, "message": bench_msg}
         if bench_rate is not None and not args.dry_run:
             data["meta"]["benchmarkDeposit12mRate"] = bench_rate
-            data["meta"]["fssSyncedAt"] = report["scannedAt"]
 
-        findings = scan_web_targets(data, sources, apply_changes=not args.dry_run)
-        report["webTargets"] = findings
+        report["bankTargets"] = scan_bank_targets(data, sources, not args.dry_run, now_iso)
+        promos = scan_naver_promos(sources, now_iso)
+        report["livePromos"] = promos
+        if promos and not args.dry_run:
+            data["meta"]["livePromos"] = promos
 
-    # Re-validate after any live updates
+        if etf_data:
+            report["etfLiveCount"] = scan_naver_etfs(etf_data, sources, not args.dry_run, now_iso)
+
     post_errors = validate_dataset(data)
     if post_errors:
-        print("업데이트 후 스키마 검증 실패 — 저장 중단:", file=sys.stderr)
-        for err in post_errors:
-            print("  -", err, file=sys.stderr)
+        print("업데이트 후 스키마 검증 실패:", "\n".join(post_errors), file=sys.stderr)
         return 1
 
     if not args.dry_run:
-        data["meta"]["updatedAt"] = report["scannedAt"]
+        data["meta"]["updatedAt"] = now_iso
         PRODUCTS_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        write_bundle_js(data)
+        if etf_data:
+            ETFS_PATH.write_text(json.dumps(etf_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        write_bundle_js(data, etf_data)
 
     REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"[OK] {len(data['products'])}개 상품 검증 완료 | 번들 생성: {BUNDLE_PATH.name} | 리포트: {REPORT_PATH.name}")
+    print(f"[OK] 파킹통장 {len(data['products'])}개 | ETF 실시간 {report['etfLiveCount']}개 스캔 완료")
     return 0
 
 

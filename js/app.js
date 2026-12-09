@@ -13,6 +13,9 @@
   const state = {
     meta: null,
     products: [],
+    etfMeta: null,
+    etfs: [],
+    activeTab: 'bank', // 'bank' | 'etf'
     amount: 30000000,
     maxAccounts: 3,
     useMaxRate: true,
@@ -30,7 +33,11 @@
     dirOnlyDaily: false,
     dirOnlyProtected: false,
     dirSearch: '',
-    dirSort: 'my_yield'
+    dirSort: 'my_yield',
+    // 파킹형 ETF 탭 상태
+    etfAccountType: 'isa_normal', // 'general' | 'isa_normal' | 'isa_low'
+    etfTypeFilter: 'all',
+    etfSort: 'yield'
   };
 
   const dom = {};
@@ -51,7 +58,10 @@
       'dirCatTabs', 'dirOnlyNoCond', 'dirOnlyDaily', 'dirOnlyProtected',
       'dirSearch', 'dirSort', 'rateTableBody', 'dirAmountBanner',
       'detailModal', 'modalCloseBtn', 'modalBank', 'modalTitle', 'modalBody',
-      'toastEl'
+      'toastEl',
+      'tabBankCount', 'tabEtfCount', 'livePromoTicker', 'bankView', 'etfView',
+      'etfAmountInput', 'etfAmountReadout', 'etfVsGrid', 'etfTypeTabs',
+      'etfSort', 'etfTableBody', 'etfNetColHeader', 'etfTableSubtitle'
     ];
     ids.forEach((id) => {
       dom[id] = document.getElementById(id);
@@ -104,6 +114,7 @@
       const valid = cats.split(',').filter((c) => ['internet_bank', 'tier1_bank', 'savings_bank', 'cma'].includes(c));
       if (valid.length > 0) state.allowedCategories = new Set(valid);
     }
+    if (qs.get('tab') === 'etf') state.activeTab = 'etf';
   }
 
   function buildShareUrl() {
@@ -115,6 +126,7 @@
     url.searchParams.set('prot', state.respectProtectionCap ? '1' : '0');
     url.searchParams.set('nosmall', state.excludeSmallPromo ? '1' : '0');
     url.searchParams.set('cats', Array.from(state.allowedCategories).join(','));
+    url.searchParams.set('tab', state.activeTab);
     return url.toString();
   }
 
@@ -122,6 +134,24 @@
     dom.amountInput.value = state.amount.toLocaleString('ko-KR');
     dom.amountKoreanReadout.textContent = E.formatKoreanAmount(state.amount);
     dom.amountSlider.value = String(Math.min(300000000, Math.max(0, state.amount)));
+    if (dom.etfAmountInput) {
+      dom.etfAmountInput.value = state.amount.toLocaleString('ko-KR');
+      dom.etfAmountReadout.textContent = E.formatKoreanAmount(state.amount);
+    }
+
+    document.querySelectorAll('[data-mode-tab]').forEach((btn) => {
+      const active = btn.dataset.modeTab === state.activeTab;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    if (dom.bankView && dom.etfView) {
+      dom.bankView.classList.toggle('hidden', state.activeTab !== 'bank');
+      dom.etfView.classList.toggle('active', state.activeTab === 'etf');
+    }
+
+    document.querySelectorAll('[data-isa-mode]').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.isaMode === state.etfAccountType);
+    });
 
     document.querySelectorAll('[data-max-accounts]').forEach((btn) => {
       btn.classList.toggle('active', Number(btn.dataset.maxAccounts) === state.maxAccounts);
@@ -164,6 +194,135 @@
     renderProtectionSummary(optResult, protectionLimit);
     renderSwitchCalculator(optResult, taxRate);
     renderDirectoryTable(taxRate);
+    renderEtfTab(optResult);
+  }
+
+  function renderLivePromos() {
+    const promos = (state.meta && state.meta.livePromos) || [];
+    if (!dom.livePromoTicker || promos.length === 0) return;
+    const p = promos[0];
+    dom.livePromoTicker.style.display = 'flex';
+    dom.livePromoTicker.innerHTML = `
+      <span class="promo-tag">실시간 특판 감지</span>
+      <strong>${escapeHtml(p.title)}</strong>
+      <span class="num" style="color:var(--brand);font-weight:800;">${escapeHtml(p.rateText)}</span>
+      <span style="color:var(--text-secondary);font-size:0.8rem;">${escapeHtml(p.description || '')}</span>
+    `;
+  }
+
+  function renderEtfTab(bankOptResult) {
+    if (!dom.etfTableBody || !state.etfs || state.etfs.length === 0) return;
+
+    const stdTax = state.meta ? state.meta.taxRateStandard : 0.154;
+    const accountLabel =
+      state.etfAccountType === 'isa_normal'
+        ? 'ISA 일반형(200만 비과세)'
+        : state.etfAccountType === 'isa_low'
+          ? 'ISA 서민형(400만 비과세)'
+          : '일반계좌(15.4%)';
+
+    dom.etfNetColHeader.textContent = `${state.etfAccountType === 'general' ? '일반' : 'ISA'} 세후 월 / 연 수익`;
+
+    // 1. 3자 정면 대결 카드 (파킹통장 최적 vs ETF 1위 일반계좌 vs ETF 1위 ISA)
+    const sortedByYield = state.etfs.slice().sort((a, b) => b.annualizedYieldPct - a.annualizedYieldPct);
+    const topEtf = sortedByYield[0];
+    const etfGen = E.calculateEtfYield(topEtf, state.amount, { accountType: 'general', taxRateStandard: stdTax });
+    const etfIsa = E.calculateEtfYield(topEtf, state.amount, {
+      accountType: state.etfAccountType === 'general' ? 'isa_normal' : state.etfAccountType,
+      taxRateStandard: stdTax
+    });
+    const bankNet = bankOptResult ? bankOptResult.totalAnnualNet : 0;
+    const bankMonthly = bankOptResult ? bankOptResult.totalMonthlyNet : 0;
+    const diffIsaVsBank = etfIsa.annualNet - bankNet;
+    const isaTitleLabel = state.etfAccountType === 'isa_low' ? 'ISA 서민형' : 'ISA 일반형';
+
+    dom.etfVsGrid.innerHTML = `
+      <div class="vs-card">
+        <div class="vs-card-eyebrow">
+          <span>🏦 파킹통장 최적 ${bankOptResult ? bankOptResult.allocations.length : 0}개 조합</span>
+          <span class="badge badge-protected">예금자보호</span>
+        </div>
+        <div class="vs-card-name">실효 연 ${(bankOptResult ? bankOptResult.effectiveRate : 0).toFixed(2)}% · 일반과세 15.4%</div>
+        <div class="vs-card-annual num">연 ${E.formatWon(bankNet)}</div>
+        <div class="vs-card-meta num">월 ${E.formatWon(bankMonthly)} · 세금 ${E.formatWon(bankOptResult ? bankOptResult.totalAnnualTax : 0)}</div>
+      </div>
+
+      <div class="vs-card">
+        <div class="vs-card-eyebrow">
+          <span>📈 파킹형 ETF 1위 · 일반계좌</span>
+          <span class="badge badge-live">실시간</span>
+        </div>
+        <div class="vs-card-name">${escapeHtml(topEtf.name)} (연 ${topEtf.annualizedYieldPct.toFixed(2)}%)</div>
+        <div class="vs-card-annual num">연 ${E.formatWon(etfGen.annualNet)}</div>
+        <div class="vs-card-meta num">월 ${E.formatWon(etfGen.monthlyNet)} · 배당세 ${E.formatWon(etfGen.appliedTax)}</div>
+      </div>
+
+      <div class="vs-card highlight">
+        <div class="vs-card-eyebrow">
+          <span>💎 ETF 1위 · ${isaTitleLabel}</span>
+          <span class="badge badge-daily">절세 +${E.formatWon(etfIsa.taxSavedVsGeneral)}</span>
+        </div>
+        <div class="vs-card-name">${escapeHtml(topEtf.name)} · 약 ${etfIsa.buyableShares.toLocaleString('ko-KR')}주</div>
+        <div class="vs-card-annual num">연 ${E.formatWon(etfIsa.annualNet)}</div>
+        <div class="vs-card-meta num">
+          월 ${E.formatWon(etfIsa.monthlyNet)} · 세금 ${E.formatWon(etfIsa.appliedTax)}
+          ${diffIsaVsBank > 0 ? ` · <strong style="color:#087f5b;">파킹통장보다 연 +${E.formatWon(diffIsaVsBank)}</strong>` : ''}
+        </div>
+      </div>
+    `;
+
+    // 2. ETF 테이블 필터 & 정렬
+    const rows = state.etfs
+      .filter((e) => state.etfTypeFilter === 'all' || e.type === state.etfTypeFilter)
+      .map((e) => ({
+        etf: e,
+        calc: E.calculateEtfYield(e, state.amount, { accountType: state.etfAccountType, taxRateStandard: stdTax })
+      }));
+
+    rows.sort((a, b) => {
+      if (state.etfSort === 'aum') return b.etf.aumEok - a.etf.aumEok;
+      if (state.etfSort === 'ter') return a.etf.ter - b.etf.ter || b.etf.annualizedYieldPct - a.etf.annualizedYieldPct;
+      return b.etf.annualizedYieldPct - a.etf.annualizedYieldPct || b.etf.aumEok - a.etf.aumEok;
+    });
+
+    if (state.etfMeta && state.etfMeta.updatedAt) {
+      dom.etfTableSubtitle.textContent = `네이버 금융 실시간 API 스캔 (${state.etfMeta.updatedAt.slice(0, 16).replace('T', ' ')}) · ${accountLabel} 기준 · 총보수(TER)는 기준가 수익률에 이미 반영되어 있습니다.`;
+    }
+
+    dom.etfTableBody.innerHTML = rows
+      .map((item, idx) => {
+        const e = item.etf;
+        const c = item.calc;
+        const typeCls = e.type === 'mmf' ? 'badge-etf-mmf' : e.type === 'cd' ? 'badge-etf-cd' : 'badge-etf-kofr';
+        return `
+          <tr onclick="window.open('${escapeHtml(e.officialUrl)}','_blank','noopener')">
+            <td><span class="rank-num ${idx < 3 ? 'top3' : ''} num">${idx + 1}</span></td>
+            <td>
+              <div style="font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span>${escapeHtml(e.name)}</span>
+                <span class="badge badge-live">실시간</span>
+              </div>
+              <div style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(e.ticker)} · ${escapeHtml(e.issuer)} · ${escapeHtml(e.riskNote)}</div>
+            </td>
+            <td><span class="badge ${typeCls}">${escapeHtml(e.typeLabel)}</span></td>
+            <td class="td-right num">
+              <div style="font-weight:700;">${E.formatWon(e.nowVal)}</div>
+              <div class="rate-base">약 ${c.buyableShares.toLocaleString('ko-KR')}주</div>
+            </td>
+            <td class="td-right num" style="font-weight:700;">${E.formatAumKorean(e.aumEok)}</td>
+            <td class="td-right num">${e.ter.toFixed(2)}%</td>
+            <td class="td-right num">
+              <div class="rate-strong">연 ${e.annualizedYieldPct.toFixed(2)}%</div>
+              <div class="rate-base">3개월 +${e.threeMonthReturnPct.toFixed(2)}%</div>
+            </td>
+            <td class="td-right num">
+              <div class="my-yield-main">월 ${E.formatWon(c.monthlyNet)}</div>
+              <div class="my-yield-sub">연 ${E.formatWon(c.annualNet)} (세금 ${E.formatWon(c.appliedTax)})</div>
+            </td>
+          </tr>
+        `;
+      })
+      .join('');
   }
 
   function renderKpi(res) {
@@ -272,6 +431,7 @@
                   <div class="alloc-name">
                     <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${color};"></span>
                     <span>${escapeHtml(p.bank)} ${escapeHtml(p.name)}</span>
+                    ${p.scanMode === 'live' ? '<span class="badge badge-live">실시간</span>' : ''}
                     ${p.depositProtected ? '<span class="badge badge-protected">예금자보호</span>' : '<span class="badge badge-cma">CMA</span>'}
                     ${p.dailyCompound ? '<span class="badge badge-daily">일복리</span>' : ''}
                   </div>
@@ -469,6 +629,7 @@
             <td>
               <div style="display:flex;gap:4px;flex-wrap:wrap;">
                 <span class="badge ${p.depositProtected ? 'badge-protected' : 'badge-cma'}">${escapeHtml(p.categoryLabel)}</span>
+                ${p.scanMode === 'live' ? '<span class="badge badge-live">실시간</span>' : ''}
                 ${p.noConditionBase ? '<span class="badge badge-nocond">조건없음</span>' : ''}
                 ${p.dailyCompound ? '<span class="badge badge-daily">일복리</span>' : ''}
               </div>
@@ -560,6 +721,72 @@
   }
 
   function bindEvents() {
+    // 모드 전환 탭 (파킹통장 vs 파킹형 ETF)
+    document.querySelectorAll('[data-mode-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.activeTab = btn.dataset.modeTab;
+        syncControlsFromState();
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll('[data-switch-tab]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const targetTab = link.dataset.switchTab;
+        if (targetTab && state.activeTab !== targetTab) {
+          state.activeTab = targetTab;
+          syncControlsFromState();
+          renderAll();
+        }
+      });
+    });
+
+    // ETF 탭 금액 입력 & 프리셋 & ISA 유형 & 필터
+    if (dom.etfAmountInput) {
+      dom.etfAmountInput.addEventListener('input', (e) => {
+        const digits = e.target.value.replace(/[^0-9]/g, '');
+        const val = Math.min(MAX_AMOUNT, parseInt(digits || '0', 10));
+        state.amount = val;
+        syncControlsFromState();
+        renderAll();
+      });
+    }
+
+    document.querySelectorAll('[data-etf-set]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.amount = parseInt(btn.dataset.etfSet, 10);
+        syncControlsFromState();
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll('[data-isa-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.etfAccountType = btn.dataset.isaMode;
+        syncControlsFromState();
+        renderAll();
+      });
+    });
+
+    if (dom.etfTypeTabs) {
+      dom.etfTypeTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-etf-type]');
+        if (!btn) return;
+        state.etfTypeFilter = btn.dataset.etfType;
+        dom.etfTypeTabs.querySelectorAll('[data-etf-type]').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+        });
+        renderAll();
+      });
+    }
+
+    if (dom.etfSort) {
+      dom.etfSort.addEventListener('change', (e) => {
+        state.etfSort = e.target.value;
+        renderAll();
+      });
+    }
+
     // 금액 직접 입력
     dom.amountInput.addEventListener('input', (e) => {
       const digits = e.target.value.replace(/[^0-9]/g, '');
@@ -568,6 +795,10 @@
       e.target.value = val.toLocaleString('ko-KR');
       dom.amountKoreanReadout.textContent = E.formatKoreanAmount(val);
       dom.amountSlider.value = String(Math.min(300000000, Math.max(0, val)));
+      if (dom.etfAmountInput) {
+        dom.etfAmountInput.value = val.toLocaleString('ko-KR');
+        dom.etfAmountReadout.textContent = E.formatKoreanAmount(val);
+      }
       renderAll();
     });
 
@@ -576,6 +807,10 @@
       state.amount = parseInt(e.target.value, 10);
       dom.amountInput.value = state.amount.toLocaleString('ko-KR');
       dom.amountKoreanReadout.textContent = E.formatKoreanAmount(state.amount);
+      if (dom.etfAmountInput) {
+        dom.etfAmountInput.value = state.amount.toLocaleString('ko-KR');
+        dom.etfAmountReadout.textContent = E.formatKoreanAmount(state.amount);
+      }
       renderAll();
     });
 
@@ -734,16 +969,24 @@
   }
 
   async function loadDataset() {
+    let productsData = null;
+    let etfData = null;
     if (window.location.protocol !== 'file:') {
       try {
-        const resp = await fetch('data/products.json', { cache: 'no-cache' });
-        if (resp.ok) return await resp.json();
+        const [r1, r2] = await Promise.all([
+          fetch('data/products.json', { cache: 'no-cache' }),
+          fetch('data/etfs.json', { cache: 'no-cache' })
+        ]);
+        if (r1.ok) productsData = await r1.json();
+        if (r2.ok) etfData = await r2.json();
       } catch (_err) {
         // Fallback to bundle
       }
     }
-    if (window.__PARKING_DATA__) return window.__PARKING_DATA__;
-    throw new Error('파킹통장 데이터를 불러올 수 없습니다.');
+    if (!productsData && window.__PARKING_DATA__) productsData = window.__PARKING_DATA__;
+    if (!etfData && window.__PARKING_ETFS__) etfData = window.__PARKING_ETFS__;
+    if (!productsData) throw new Error('파킹통장 데이터를 불러올 수 없습니다.');
+    return { productsData, etfData };
   }
 
   async function init() {
@@ -751,15 +994,20 @@
     parseQueryParams();
 
     try {
-      const dataset = await loadDataset();
-      state.meta = dataset.meta;
-      state.products = dataset.products;
+      const { productsData, etfData } = await loadDataset();
+      state.meta = productsData.meta;
+      state.products = productsData.products;
+      state.etfMeta = etfData ? etfData.meta : null;
+      state.etfs = etfData ? etfData.etfs : [];
 
-      const updatedDate = (dataset.meta.updatedAt || '').slice(0, 10).replace(/-/g, '.');
-      dom.freshnessText.textContent = `${updatedDate} 스캔 · ${dataset.products.length}개 상품`;
-      dom.metaProductCount.textContent = `${dataset.products.length}개`;
-      dom.footerUpdatedAt.textContent = `데이터 기준일: ${dataset.meta.updatedAt || dataset.meta.version}`;
+      const updatedDate = (productsData.meta.updatedAt || '').slice(0, 10).replace(/-/g, '.');
+      dom.freshnessText.textContent = `${updatedDate} 스캔 · 통장 ${state.products.length} · ETF ${state.etfs.length}`;
+      dom.metaProductCount.textContent = `통장 ${state.products.length} · ETF ${state.etfs.length}`;
+      dom.footerUpdatedAt.textContent = `데이터 기준일: ${productsData.meta.updatedAt || productsData.meta.version}`;
+      if (dom.tabBankCount) dom.tabBankCount.textContent = String(state.products.length);
+      if (dom.tabEtfCount) dom.tabEtfCount.textContent = String(state.etfs.length);
 
+      renderLivePromos();
       bindEvents();
       syncControlsFromState();
       renderAll();

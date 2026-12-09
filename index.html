@@ -75,10 +75,11 @@
         <span>파킹맵</span>
       </a>
       <nav class="header-nav" aria-label="주요 메뉴">
-        <a href="#simulator">최적 쪼개기</a>
-        <a href="#switcher">갈아타기 계산</a>
-        <a href="#directory">전체 금리표</a>
-        <a href="#faq">자주 묻는 질문</a>
+        <a href="#simulator" data-switch-tab="bank">파킹통장 시뮬레이터</a>
+        <a href="#etfSection" data-switch-tab="etf">파킹형 ETF 비교</a>
+        <a href="#switcher" data-switch-tab="bank">갈아타기 계산</a>
+        <a href="#directory" data-switch-tab="bank">전체 금리표</a>
+        <a href="#faq">FAQ</a>
       </nav>
       <div class="header-actions">
         <span class="freshness-pill" id="freshnessPill">
@@ -92,7 +93,7 @@
 
   <main id="top" class="container">
     <!-- 히어로 헤더 -->
-    <section class="hero-section" id="simulator">
+    <section class="hero-section">
       <div class="hero-head">
         <div>
           <div class="hero-eyebrow">2026 파킹통장 · CMA 구간금리 자동 분석</div>
@@ -106,6 +107,25 @@
         </div>
       </div>
 
+      <!-- 상단 모드 전환 탭 (파킹통장 vs 파킹형 ETF) -->
+      <div class="mode-tabs-bar" role="tablist" aria-label="상품 비교 모드">
+        <button type="button" class="mode-tab-btn active" role="tab" aria-selected="true" data-mode-tab="bank">
+          <span>🏦 파킹통장 · CMA 시뮬레이터</span>
+          <span class="mode-tab-count" id="tabBankCount">22</span>
+        </button>
+        <button type="button" class="mode-tab-btn" role="tab" aria-selected="false" data-mode-tab="etf">
+          <span>📈 파킹형 ETF (CD · KOFR · 머니마켓)</span>
+          <span class="mode-tab-count" id="tabEtfCount">9</span>
+        </button>
+      </div>
+
+      <!-- 실시간 감지 특판 스트립 -->
+      <div class="promo-ticker" id="livePromoTicker" style="display:none;"></div>
+    </section>
+
+    <!-- [탭 1] 파킹통장·CMA 뷰 -->
+    <div class="bank-view" id="bankView">
+      <section id="simulator">
       <!-- 메인 2단 시뮬레이터 -->
       <div class="simulator-grid">
         <!-- 좌측 컨트롤 패널 -->
@@ -308,16 +328,8 @@
             <div class="protection-grid" id="protectionGrid"></div>
           </div>
         </div>
-      </div>
+      </div><!-- /.simulator-grid -->
     </section>
-
-    <!-- 광고 슬롯 1 (Google AdSense / 카카오 애드핏 삽입 영역) -->
-    <div class="ad-slot-wrapper">
-      <div class="ad-slot" data-ad-slot="top-leaderboard">
-        <strong>AD · 스폰서 / Google AdSense 슬롯 #1</strong>
-        <span>배포 시 이 영역에 반응형 디스플레이 광고 스크립트를 삽입하세요. (시뮬레이터 직하단 최고 CTR 위치)</span>
-      </div>
-    </div>
 
     <!-- 갈아타기 손익 계산기 -->
     <section class="section-block" id="switcher">
@@ -335,7 +347,7 @@
             <option value="flat:0.1">시중은행 일반 입출금통장 (연 0.1%)</option>
             <option value="product:tossbank-account" selected>토스뱅크 통장 (연 1.5%)</option>
             <option value="product:kakaobank-safebox">카카오뱅크 세이프박스 (연 1.8%)</option>
-            <option value="product:kbank-plusbox">케이뱅크 플러스박스 (연 2.1~2.4%)</option>
+            <option value="product:kbank-plusbox">케이뱅크 플러스박스 (연 1.81~2.50%)</option>
             <option value="product:sbi-cider">SBI저축은행 사이다입출금 (연 2.6%)</option>
             <option value="custom">직접 금리 입력하기 (%)</option>
           </select>
@@ -410,14 +422,97 @@
         </div>
       </div>
     </section>
+      </div><!-- /.bank-view -->
 
-    <!-- 광고 슬롯 2 -->
-    <div class="ad-slot-wrapper">
-      <div class="ad-slot" data-ad-slot="bottom-multiplex">
-        <strong>AD · 금융 제휴 / Google AdSense 슬롯 #2</strong>
-        <span>증권사 CMA 개설, 특판 예적금, 파킹형 ETF 안내 등 금융 제휴 콘텐츠 배치 추천 영역입니다.</span>
-      </div>
-    </div>
+      <!-- [탭 2] 파킹형 ETF (CD·KOFR·머니마켓) 비교 & ISA 절세 뷰 -->
+      <section class="etf-view" id="etfView" aria-label="파킹형 ETF 비교">
+        <div class="card etf-top-bar" id="etfSection">
+          <div class="etf-amount-inline">
+            <span style="font-weight:800;font-size:0.92rem;color:var(--text-secondary);">비교 금액</span>
+            <input type="text" id="etfAmountInput" class="num" inputmode="numeric" value="30,000,000" aria-label="ETF 비교 금액" />
+            <span style="font-weight:700;color:var(--brand);" class="num" id="etfAmountReadout">3,000만원</span>
+            <button type="button" class="quick-btn" data-etf-set="10000000">1,000만</button>
+            <button type="button" class="quick-btn" data-etf-set="30000000">3,000만</button>
+            <button type="button" class="quick-btn" data-etf-set="50000000">5,000만</button>
+            <button type="button" class="quick-btn" data-etf-set="100000000">1억</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:0.82rem;font-weight:700;color:var(--text-secondary);">ETF 계좌 유형</span>
+            <div class="segmented" style="grid-template-columns:repeat(3,auto);" role="group" aria-label="ETF 계좌 유형">
+              <button type="button" class="seg-btn" data-isa-mode="general">일반계좌 (15.4%)</button>
+              <button type="button" class="seg-btn active" data-isa-mode="isa_normal">ISA 일반형 (200만 비과세)</button>
+              <button type="button" class="seg-btn" data-isa-mode="isa_low">ISA 서민형 (400만 비과세)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3자 정면 대결 카드 -->
+        <div class="etf-vs-grid" id="etfVsGrid"></div>
+
+        <!-- 파킹형 ETF 실시간 비교표 -->
+        <div class="card directory-card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">국내 주요 파킹형 ETF 실시간 비교표</h2>
+              <div class="card-subtitle" id="etfTableSubtitle">네이버 금융 실시간 API 기준 · 최근 3개월 기준가(NAV) 수익률을 연 복리 환산했습니다 (운용 총보수 반영됨).</div>
+            </div>
+          </div>
+
+          <div class="table-toolbar">
+            <div class="toolbar-left" id="etfTypeTabs">
+              <button type="button" class="filter-chip active" data-etf-type="all">전체 (9)</button>
+              <button type="button" class="filter-chip" data-etf-type="mmf">머니마켓액티브</button>
+              <button type="button" class="filter-chip" data-etf-type="cd">CD금리형</button>
+              <button type="button" class="filter-chip" data-etf-type="kofr">KOFR형</button>
+            </div>
+            <div class="toolbar-right">
+              <select id="etfSort" class="sort-select" aria-label="ETF 정렬 기준">
+                <option value="yield">연 환산 수익률순</option>
+                <option value="aum">순자산(AUM) 큰 순</option>
+                <option value="ter">총보수(TER) 낮은 순</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="rate-table">
+              <thead>
+                <tr>
+                  <th style="width:44px;">순위</th>
+                  <th>종목명 · 티커</th>
+                  <th>유형</th>
+                  <th class="td-right">현재가 · 매수가능</th>
+                  <th class="td-right">순자산(AUM)</th>
+                  <th class="td-right">총보수(TER)</th>
+                  <th class="td-right">3개월 → 연환산</th>
+                  <th class="td-right" id="etfNetColHeader">세후 월 / 연 수익</th>
+                </tr>
+              </thead>
+              <tbody id="etfTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 파킹통장 vs 파킹형 ETF 핵심 차이 -->
+        <div class="etf-diff-grid">
+          <div class="diff-mini-card">
+            <h4>🛡️ 예금자보호 여부</h4>
+            <p>파킹통장은 금융사별 원리금 1억 원까지 예금자보호가 되지만, 파킹형 ETF는 실적배당형 금융투자상품으로 보호 대상이 아닙니다.</p>
+          </div>
+          <div class="diff-mini-card">
+            <h4>⏱️ 현금화 속도 (유동성)</h4>
+            <p>파킹통장은 24시간 즉시 이체 가능하지만, ETF는 장중(09:00~15:30) 매도 후 영업일 기준 T+2일에 출금 가능합니다.</p>
+          </div>
+          <div class="diff-mini-card">
+            <h4>💎 ISA · 연금저축 절세</h4>
+            <p>중개형 ISA에서 파킹형 ETF를 굴리면 일반형 200만 원(서민형 400만 원)까지 비과세, 초과분은 9.9% 분리과세로 세금을 크게 아낄 수 있습니다.</p>
+          </div>
+          <div class="diff-mini-card">
+            <h4>📊 수익 구조 · 거래비용</h4>
+            <p>매일 금리가 기준가(NAV)에 복리 반영되어 매도 시 실현됩니다. 단기 보유 시 증권사 매매수수료와 호가 스프레드를 감안해야 합니다.</p>
+          </div>
+        </div>
+      </section>
 
     <!-- 자주 묻는 질문 -->
     <section class="section-block" id="faq">
