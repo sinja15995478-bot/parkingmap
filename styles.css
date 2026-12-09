@@ -1530,7 +1530,8 @@ table.rate-table tbody tr:hover {
 /* Policy Docs & Programmatic SEO Landing Pages */
 .doc-page,
 .seo-page {
-  padding: 28px 0 12px;
+  padding-top: 28px;
+  padding-bottom: 12px;
 }
 
 .doc-card {
