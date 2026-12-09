@@ -1,0 +1,8 @@
+.git
+.github
+.gitignore
+.assetsignore
+wrangler.jsonc
+scanner
+serve.ps1
+README.md
