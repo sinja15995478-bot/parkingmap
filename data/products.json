@@ -1,1084 +1,1084 @@
 {
-    "meta":  {
-                 "version":  "2026.12.09",
-                 "updatedAt":  "2026-12-09T12:38:34+09:00",
-                 "source":  "curated-and-scanned",
-                 "depositProtectionLimit":  100000000,
-                 "depositProtectionNote":  "2025년 9월 1일부터 은행·저축은행·상호금융 예금자보호한도가 1인당 금융사별 원리금 합산 1억 원으로 상향 적용되었습니다.",
-                 "taxRateStandard":  0.154,
-                 "comprehensiveTaxThreshold":  20000000,
-                 "benchmarkDeposit12mRate":  2.95,
-                 "disclaimer":  "각 금융사의 공식 공시 및 상품안내서를 기준으로 정리된 참고용 데이터입니다. 금리 및 우대조건은 금융사 정책에 따라 수시로 변동될 수 있으므로 가입 전 공식 앱/웹에서 최종 확인하세요.",
-                 "livePromos":  [
-                                    {
-                                        "title":  "광주은행 매일이자Wa파킹통장",
-                                        "rateText":  "연 2.50 ~7.00%",
-                                        "description":  "세전,이벤트우대금리포함,30만원이하최고금리",
-                                        "scannedAt":  "2026-12-09T12:38:34+09:00"
-                                    }
-                                ]
-             },
-    "products":  [
-                     {
-                         "id":  "ok-zzantech-2",
-                         "bank":  "OK저축은행",
-                         "institutionId":  "ok-sb",
-                         "name":  "OK짠테크통장Ⅱ",
-                         "category":  "savings_bank",
-                         "categoryLabel":  "저축은행",
-                         "depositProtected":  true,
-                         "payoutCycle":  "monthly",
-                         "payoutLabel":  "매월 이자 지급",
-                         "dailyCompound":  false,
-                         "noConditionBase":  true,
-                         "maxDepositLimit":  null,
-                         "baseTiers":  [
-                                           {
-                                               "min":  0,
-                                               "max":  500000,
-                                               "rate":  6.5
-                                           },
-                                           {
-                                               "min":  500000,
-                                               "max":  100000000,
-                                               "rate":  2.5
-                                           },
-                                           {
-                                               "min":  100000000,
-                                               "max":  null,
-                                               "rate":  1.0
-                                           }
-                                       ],
-                         "maxTiers":  [
-                                          {
-                                              "min":  0,
-                                              "max":  500000,
-                                              "rate":  7.0
-                                          },
-                                          {
-                                              "min":  500000,
-                                              "max":  100000000,
-                                              "rate":  2.8
-                                          },
-                                          {
-                                              "min":  100000000,
-                                              "max":  null,
-                                              "rate":  1.0
-                                          }
-                                      ],
-                         "conditions":  [
-                                            "50만 원 이하 소액 구간 고금리 특화",
-                                            "오픈뱅킹 등록 및 간편결제(4대 페이) 계좌 등록 시 우대금리(+0.3~0.5%p)",
-                                            "신규/기존 고객 조건은 공시 시점별 상이"
-                                        ],
-                         "tags":  [
-                                      "소액초고금리",
-                                      "통장쪼개기필수"
-                                  ],
-                         "officialUrl":  "https://www.oksavingsbank.com",
-                         "badgeColor":  "#F37021"
-                     },
-                     {
-                         "id":  "ok-bites",
-                         "bank":  "OK저축은행",
-                         "institutionId":  "ok-sb",
-                         "name":  "OK파킹플렉스통장",
-                         "category":  "savings_bank",
-                         "categoryLabel":  "저축은행",
-                         "depositProtected":  true,
-                         "payoutCycle":  "monthly",
-                         "payoutLabel":  "매월 이자 지급",
-                         "dailyCompound":  false,
-                         "noConditionBase":  true,
-                         "maxDepositLimit":  null,
-                         "baseTiers":  [
-                                           {
-                                               "min":  0,
-                                               "max":  5000000,
-                                               "rate":  3.0
-                                           },
-                                           {
-                                               "min":  5000000,
-                                               "max":  300000000,
-                                               "rate":  2.7
-                                           },
-                                           {
-                                               "min":  300000000,
-                                               "max":  null,
-                                               "rate":  1.5
-                                           }
-                                       ],
-                         "maxTiers":  [
-                                          {
-                                              "min":  0,
-                                              "max":  5000000,
-                                              "rate":  3.3
-                                          },
-                                          {
-                                              "min":  5000000,
-                                              "max":  300000000,
-                                              "rate":  2.9
-                                          },
-                                          {
-                                              "min":  300000000,
-                                              "max":  null,
-                                              "rate":  1.5
-                                          }
-                                      ],
-                         "conditions":  [
-                                            "500만 원 이하 구간 우대, 3억 원까지 넉넉한 한도",
-                                            "간편결제 등록 등 우대조건 충족 시 +0.2~0.3%p"
-                                        ],
-                         "tags":  [
-                                      "고액한도",
-                                      "저축은행"
-                                  ],
-                         "officialUrl":  "https://www.oksavingsbank.com",
-                         "badgeColor":  "#F37021"
-                     },
-                     {
-                         "id":  "sbi-cider",
-                         "bank":  "SBI저축은행",
-                         "institutionId":  "sbi-sb",
-                         "name":  "사이다입출금통장",
-                         "category":  "savings_bank",
-                         "categoryLabel":  "저축은행",
-                         "depositProtected":  true,
-                         "payoutCycle":  "monthly",
-                         "payoutLabel":  "매월 1일 지급",
-                         "dailyCompound":  false,
-                         "noConditionBase":  true,
-                         "maxDepositLimit":  null,
-                         "baseTiers":  [
-                                           {
-                                               "min":  0,
-                                               "max":  100000000,
-                                               "rate":  2.6
-                                           },
-                                           {
-                                               "min":  100000000,
-                                               "max":  null,
-                                               "rate":  0.2
-                                           }
-                                       ],
-                         "maxTiers":  [
-                                          {
-                                              "min":  0,
-                                              "max":  100000000,
-                                              "rate":  2.6
-                                          },
-                                          {
-                                              "min":  100000000,
-                                              "max":  null,
-                                              "rate":  0.2
-                                          }
-                                      ],
-                         "conditions":  [
-                                            "별도 실적·우대조건 없이 1억 원까지 동일 금리 적용",
-                                            "이체 수수료·ATM 출금 수수료 면제"
-                                        ],
-                         "tags":  [
-                                      "조건없음",
-                                      "1억한도",
-                                      "목돈추천"
-                                  ],
-                         "officialUrl":  "https://www.ciderbank.com",
-                         "badgeColor":  "#0066B3"
-                     },
-                     {
-                         "id":  "acuon-plus",
-                         "bank":  "애큐온저축은행",
-                         "institutionId":  "acuon-sb",
-                         "name":  "플러스자유예금",
-                         "category":  "savings_bank",
-                         "categoryLabel":  "저축은행",
-                         "depositProtected":  true,
-                         "payoutCycle":  "quarterly",
-                         "payoutLabel":  "분기별 지급",
-                         "dailyCompound":  false,
-                         "noConditionBase":  false,
-                         "maxDepositLimit":  null,
-                         "baseTiers":  [
-                                           {
-                                               "min":  0,
-                                               "max":  20000000,
-                                               "rate":  2.8
-                                           },
-                                           {
-                                               "min":  20000000,
-                                               "max":  null,
-                                               "rate":  1.2
-                                           }
-                                       ],
-                         "maxTiers":  [
-                                          {
-                                              "min":  0,
-                                              "max":  20000000,
-                                              "rate":  3.2
-                                          },
-                                          {
-                                              "min":  20000000,
-                                              "max":  null,
-                                              "rate":  1.2
-                                          }
-                                      ],
-                         "conditions":  [
-                                            "2,000만 원 이하 구간 적용",
-                                            "멤버십 가입 및 마케팅 동의(+0.2%p), 자동이체 실적(+0.2%p)"
-                                        ],
-                         "tags":  [
-                                      "2천만한도",
-                                      "고금리"
-                                  ],
-                         "officialUrl":  "https://www.acuonsb.co.kr",
-                         "badgeColor":  "#009688"
-                     },
-                     {
-                         "id":  "daol-fi-connect",
-                         "bank":  "다올저축은행",
-                         "institutionId":  "daol-sb",
-                         "name":  "Fi 커넥트Ⅱ 통장",
-                         "category":  "savings_bank",
-                         "categoryLabel":  "저축은행",
-                         "depositProtected":  true,
-                         "payoutCycle":  "monthly",
-                         "payoutLabel":  "매월 이자 지급",
-                         "dailyCompound":  false,
-                         "noConditionBase":  true,
-                         "maxDepositLimit":  null,
-                         "baseTiers":  [
-                                           {
-                                               "min":  0,
-                                               "max":  10000000,
-                                               "rate":  2.7
-                                           },
-                                           {
-                                               "min":  10000000,
-                                               "max":  100000000,
-                                               "rate":  2.4
-                                           },
-                                           {
-                                               "min":  100000000,
-                                               "max":  null,
-                                               "rate":  1.0
-                                           }
-                                       ],
-                         "maxTiers":  [
-                                          {
-                                              "min":  0,
-                                              "max":  10000000,
-                                              "rate":  3.2
-                                          },
-                                          {
-                                              "min":  10000000,
-                                              "max":  100000000,
-                                              "rate":  2.7
-                                          },
-                                          {
-                                              "min":  100000000,
-                                              "max":  null,
-                                              "rate":  1.0
-                                          }
-                                      ],
-                         "conditions":  [
-                                            "타행 오픈뱅킹 계좌 등록 시 우대금리 +0.5%p (1천만 원 이하)",
-                                            "간편한 우대조건으로 실전 활용도 높음"
-                                        ],
-                         "tags":  [
-                                      "오픈뱅킹우대",
-                                      "1천만한도"
-                                  ],
-                         "officialUrl":  "https://www.daolsb.com",
-                         "badgeColor":  "#E6002D"
-                     },
-                     {
-                         "id":  "welcome-work",
-                         "bank":  "웰컴저축은행",
-                         "institutionId":  "welcome-sb",
-                         "name":  "웰컴 직장인사랑 보통예금",
-                         "category":  "savings_bank",
-                         "categoryLabel":  "저축은행",
-                         "depositProtected":  true,
-                         "payoutCycle":  "monthly",
-                         "payoutLabel":  "매월 이자 지급",
-                         "dailyCompound":  false,
-                         "noConditionBase":  false,
-                         "maxDepositLimit":  null,
-                         "baseTiers":  [
-                                           {
-                                               "min":  0,
-                                               "max":  50000000,
-                                               "rate":  1.5
-                                           },
-                                           {
-                                               "min":  50000000,
-                                               "max":  null,
-                                               "rate":  0.5
-                                           }
-                                       ],
-                         "maxTiers":  [
-                                          {
-                                              "min":  0,
-                                              "max":  50000000,
-                                              "rate":  3.0
-                                          },
-                                          {
-                                              "min":  50000000,
-                                              "max":  null,
-                                              "rate":  0.5
-                                          }
-                                      ],
-                         "conditions":  [
-                                            "5,000만 원 이하 구간 적용",
-                                            "급여이체(100만 원 이상) + 자동납부 1건 + 마케팅 동의 충족 시 최대 우대"
-                                        ],
-                         "tags":  [
-                                      "직장인",
-                                      "5천만한도"
-                                  ],
-                         "officialUrl":  "https://www.welcomebank.co.kr",
-                         "badgeColor":  "#D71920"
-                     },
-                     {
-                         "id":  "pepper-parking",
-                         "bank":  "페퍼저축은행",
-                         "institutionId":  "pepper-sb",
-                         "name":  "페퍼스 파킹통장2",
-                         "category":  "savings_bank",
-                         "categoryLabel":  "저축은행",
-                         "depositProtected":  true,
-                         "payoutCycle":  "quarterly",
-                         "payoutLabel":  "분기별 지급",
-                         "dailyCompound":  false,
-                         "noConditionBase":  true,
-                         "maxDepositLimit":  null,
-                         "baseTiers":  [
-                                           {
-                                               "min":  0,
-                                               "max":  50000000,
-                                               "rate":  2.75
-                                           },
-                                           {
-                                               "min":  50000000,
-                                               "max":  null,
-                                               "rate":  1.0
-                                           }
-                                       ],
-                         "maxTiers":  [
-                                          {
-                                              "min":  0,
-                                              "max":  50000000,
-                                              "rate":  2.75
-                                          },
-                                          {
-                                              "min":  50000000,
-                                              "max":  null,
-                                              "rate":  1.0
-                                          }
-                                      ],
-                         "conditions":  [
-                                            "우대조건 없이 5,000만 원까지 단일 기본금리 적용",
-                                            "디지털페퍼 앱에서 비대면 즉시 개설"
-                                        ],
-                         "tags":  [
-                                      "조건없음",
-                                      "5천만한도"
-                                  ],
-                         "officialUrl":  "https://www.pepperbank.kr",
-                         "badgeColor":  "#C8102E"
-                     },
-                     {
-                         "id":  "jt-china-jumpup",
-                         "bank":  "JT친애저축은행",
-                         "institutionId":  "jt-sb",
-                         "name":  "플러스입출금통장",
-                         "category":  "savings_bank",
-                         "categoryLabel":  "저축은행",
-                         "depositProtected":  true,
-                         "payoutCycle":  "quarterly",
-                         "payoutLabel":  "분기별 지급",
-                         "dailyCompound":  false,
-                         "noConditionBase":  true,
-                         "maxDepositLimit":  null,
-                         "baseTiers":  [
-                                           {
-                                               "min":  0,
-                                               "max":  100000000,
-                                               "rate":  2.65
-                                           },
-                                           {
-                                               "min":  100000000,
-                                               "max":  null,
-                                               "rate":  0.5
-                                           }
-                                       ],
-                         "maxTiers":  [
-                                          {
-                                              "min":  0,
-                                              "max":  100000000,
-                                              "rate":  2.65
-                                          },
-                                          {
-                                              "min":  100000000,
-                                              "max":  null,
-                                              "rate":  0.5
-                                          }
-                                      ],
-                         "conditions":  [
-                                            "복잡한 우대조건 없이 1억 원까지 동일 금리 제공",
-                                            "예금자보호 1억 원 한도에 맞춰 단일 거치에 유리"
-                                        ],
-                         "tags":  [
-                                      "조건없음",
-                                      "1억한도"
-                                  ],
-                         "officialUrl":  "https://www.jtchinae-bank.co.kr",
-                         "badgeColor":  "#004B8D"
-                     },
-                     {
-                         "id":  "kbank-plusbox",
-                         "bank":  "케이뱅크",
-                         "institutionId":  "kbank",
-                         "name":  "플러스박스",
-                         "category":  "internet_bank",
-                         "categoryLabel":  "인터넷은행",
-                         "depositProtected":  true,
-                         "payoutCycle":  "daily",
-                         "payoutLabel":  "매일 이자 받기(일복리)",
-                         "dailyCompound":  true,
-                         "noConditionBase":  true,
-                         "maxDepositLimit":  null,
-                         "baseTiers":  [
-                                           {
-                                               "min":  0,
-                                               "max":  50000000,
-                                               "rate":  1.81
-                                           },
-                                           {
-                                               "min":  50000000,
-                                               "max":  null,
-                                               "rate":  2.5
-                                           }
-                                       ],
-                         "maxTiers":  [
-                                          {
-                                              "min":  0,
-                                              "max":  50000000,
-                                              "rate":  1.81
-                                          },
-                                          {
-                                              "min":  50000000,
-                                              "max":  null,
-                                              "rate":  2.5
-                                          }
-                                      ],
-                         "conditions":  [
-                                            "조건 없이 최대 10억 원까지 보관 가능 (5,000만 원 초과 구간 금리 우대)",
-                                            "\u0027지금 이자 받기\u0027 기능으로 매일 일복리 적용",
-                                            "1금융권 인터넷은행 안정성 및 최대 10개 용도별 쪼개기 지원"
-                                        ],
-                         "tags":  [
-                                      "1금융권",
-                                      "조건없음",
-                                      "일복리",
-                                      "초고액한도"
-                                  ],
-                         "officialUrl":  "https://www.kbanknow.com",
-                         "badgeColor":  "#0F1E6E",
-                         "scanMode":  "live",
-                         "lastScannedAt":  "2026-12-09T12:38:34+09:00"
-                     },
-                     {
-                         "id":  "kakaobank-safebox",
-                         "bank":  "카카오뱅크",
-                         "institutionId":  "kakaobank",
-                         "name":  "세이프박스",
-                         "category":  "internet_bank",
-                         "categoryLabel":  "인터넷은행",
-                         "depositProtected":  true,
-                         "payoutCycle":  "daily",
-                         "payoutLabel":  "매일 이자 받기(일복리)",
-                         "dailyCompound":  true,
-                         "noConditionBase":  true,
-                         "maxDepositLimit":  100000000,
-                         "baseTiers":  [
-                                           {
-                                               "min":  0,
-                                               "max":  100000000,
-                                               "rate":  1.8
-                                           }
-                                       ],
-                         "maxTiers":  [
-                                          {
-                                              "min":  0,
-                                              "max":  100000000,
-                                              "rate":  1.8
-                                          }
-                                      ],
-                         "conditions":  [
-                                            "우대조건 없이 최대 1억 원까지 동일 금리",
-                                            "카카오뱅크 앱 내 원클릭 \u0027이자 바로 받기\u0027 일복리 지원",
-                                            "입출금통장과 연결해 비상금 보관 편의성 최상"
-                                        ],
-                         "tags":  [
-                                      "1금융권",
-                                      "조건없음",
-                                      "일복리"
-                                  ],
-                         "officialUrl":  "https://www.kakaobank.com",
-                         "badgeColor":  "#E5C300",
-                         "scanMode":  "live",
-                         "lastScannedAt":  "2026-12-09T12:38:34+09:00"
-                     },
-                     {
-                         "id":  "tossbank-account",
-                         "bank":  "토스뱅크",
-                         "institutionId":  "tossbank",
-                         "name":  "토스뱅크 통장",
-                         "category":  "internet_bank",
-                         "categoryLabel":  "인터넷은행",
-                         "depositProtected":  true,
-                         "payoutCycle":  "daily",
-                         "payoutLabel":  "지금 이자 받기(일복리)",
-                         "dailyCompound":  true,
-                         "noConditionBase":  true,
-                         "maxDepositLimit":  null,
-                         "baseTiers":  [
-                                           {
-                                               "min":  0,
-                                               "max":  null,
-                                               "rate":  1.5
-                                           }
-                                       ],
-                         "maxTiers":  [
-                                          {
-                                              "min":  0,
-                                              "max":  null,
-                                              "rate":  1.5
-                                          }
-                                      ],
-                         "conditions":  [
-                                            "금액 한도 제한 없음 · 우대조건 없음",
-                                            "매일 클릭 한 번으로 이자 즉시 수령 (일복리 원조)",
-                                            "생활비/이체용 메인 파킹통장으로 활용도 높음"
-                                        ],
-                         "tags":  [
-                                      "1금융권",
-                                      "조건없음",
-                                      "일복리",
-                                      "한도없음"
-                                  ],
-                         "officialUrl":  "https://www.tossbank.com",
-                         "badgeColor":  "#0064FF"
-                     },
-                     {
-                         "id":  "sc-hi-account",
-                         "bank":  "SC제일은행",
-                         "institutionId":  "sc-bank",
-                         "name":  "SC제일 Hi통장",
-                         "category":  "tier1_bank",
-                         "categoryLabel":  "1금융권",
-                         "depositProtected":  true,
-                         "payoutCycle":  "monthly",
-                         "payoutLabel":  "매월 이자 지급",
-                         "dailyCompound":  false,
-                         "noConditionBase":  false,
-                         "maxDepositLimit":  null,
-                         "baseTiers":  [
-                                           {
-                                               "min":  0,
-                                               "max":  null,
-                                               "rate":  0.1
-                                           }
-                                       ],
-                         "maxTiers":  [
-                                          {
-                                              "min":  0,
-                                              "max":  100000000,
-                                              "rate":  2.9
-                                          },
-                                          {
-                                              "min":  100000000,
-                                              "max":  300000000,
-                                              "rate":  3.1
-                                          },
-                                          {
-                                              "min":  300000000,
-                                              "max":  null,
-                                              "rate":  3.4
-                                          }
-                                      ],
-                         "conditions":  [
-                                            "SC제일은행 첫 거래 고객 우대금리 적용 (일별 잔액 구간별 차등)",
-                                            "제휴 채널 개설 + 마케팅 동의 + 프라이어리티 등급 조건에 따라 최고금리 적용",
-                                            "1금융권 고액 자산가 파킹 용도로 인기"
-                                        ],
-                         "tags":  [
-                                      "1금융권",
-                                      "첫거래우대",
-                                      "고액추천"
-                                  ],
-                         "officialUrl":  "https://www.standardchartered.co.kr",
-                         "badgeColor":  "#0072AA"
-                     },
-                     {
-                         "id":  "woori-npay-money",
-                         "bank":  "우리은행",
-                         "institutionId":  "woori-bank",
-                         "name":  "Npay 머니 우리 통장",
-                         "category":  "tier1_bank",
-                         "categoryLabel":  "1금융권",
-                         "depositProtected":  true,
-                         "payoutCycle":  "monthly",
-                         "payoutLabel":  "매월 이자 지급",
-                         "dailyCompound":  false,
-                         "noConditionBase":  false,
-                         "maxDepositLimit":  null,
-                         "baseTiers":  [
-                                           {
-                                               "min":  0,
-                                               "max":  2000000,
-                                               "rate":  2.0
-                                           },
-                                           {
-                                               "min":  2000000,
-                                               "max":  null,
-                                               "rate":  0.1
-                                           }
-                                       ],
-                         "maxTiers":  [
-                                          {
-                                              "min":  0,
-                                              "max":  2000000,
-                                              "rate":  4.0
-                                          },
-                                          {
-                                              "min":  2000000,
-                                              "max":  null,
-                                              "rate":  0.1
-                                          }
-                                      ],
-                         "conditions":  [
-                                            "200만 원 이하 소액 구간에 1금융권 최고 수준 금리 제공",
-                                            "네이버페이 간편결제 계좌 연결 및 개설일 기준 우대 기간 조건 충족 시 최고 연 4.0%"
-                                        ],
-                         "tags":  [
-                                      "1금융권",
-                                      "소액고금리",
-                                      "네이버페이연계"
-                                  ],
-                         "officialUrl":  "https://www.wooribank.com",
-                         "badgeColor":  "#0067AC"
-                     },
-                     {
-                         "id":  "woori-monimo",
-                         "bank":  "우리은행",
-                         "institutionId":  "woori-bank",
-                         "name":  "모니모 우리 매일이자 통장",
-                         "category":  "tier1_bank",
-                         "categoryLabel":  "1금융권",
-                         "depositProtected":  true,
-                         "payoutCycle":  "daily",
-                         "payoutLabel":  "매일 이자 받기(일복리)",
-                         "dailyCompound":  true,
-                         "noConditionBase":  false,
-                         "maxDepositLimit":  null,
-                         "baseTiers":  [
-                                           {
-                                               "min":  0,
-                                               "max":  2000000,
-                                               "rate":  2.1
-                                           },
-                                           {
-                                               "min":  2000000,
-                                               "max":  null,
-                                               "rate":  0.1
-                                           }
-                                       ],
-                         "maxTiers":  [
-                                          {
-                                              "min":  0,
-                                              "max":  2000000,
-                                              "rate":  3.8
-                                          },
-                                          {
-                                              "min":  2000000,
-                                              "max":  null,
-                                              "rate":  0.1
-                                          }
-                                      ],
-                         "conditions":  [
-                                            "삼성금융 모니모 앱 전용 가입 (200만 원 한도)",
-                                            "삼성카드·생명·화재 자동이체 등 우대조건 충족 시 +1.7%p",
-                                            "매일 이자 받기 일복리 지원"
-                                        ],
-                         "tags":  [
-                                      "1금융권",
-                                      "소액고금리",
-                                      "일복리"
-                                  ],
-                         "officialUrl":  "https://www.wooribank.com",
-                         "badgeColor":  "#1428A0"
-                     },
-                     {
-                         "id":  "hana-daldal",
-                         "bank":  "하나은행",
-                         "institutionId":  "hana-bank",
-                         "name":  "달달 하나 통장",
-                         "category":  "tier1_bank",
-                         "categoryLabel":  "1금융권",
-                         "depositProtected":  true,
-                         "payoutCycle":  "monthly",
-                         "payoutLabel":  "매월 이자 지급",
-                         "dailyCompound":  false,
-                         "noConditionBase":  false,
-                         "maxDepositLimit":  null,
-                         "baseTiers":  [
-                                           {
-                                               "min":  0,
-                                               "max":  2000000,
-                                               "rate":  0.1
-                                           },
-                                           {
-                                               "min":  2000000,
-                                               "max":  null,
-                                               "rate":  0.1
-                                           }
-                                       ],
-                         "maxTiers":  [
-                                          {
-                                              "min":  0,
-                                              "max":  2000000,
-                                              "rate":  3.0
-                                          },
-                                          {
-                                              "min":  2000000,
-                                              "max":  null,
-                                              "rate":  0.1
-                                          }
-                                      ],
-                         "conditions":  [
-                                            "200만 원 이하 구간 적용",
-                                            "하나은행 첫 급여이체 실적 충족 시 우대금리(+1.9~2.9%p) 및 생활 쿠폰 혜택"
-                                        ],
-                         "tags":  [
-                                      "1금융권",
-                                      "급여통장"
-                                  ],
-                         "officialUrl":  "https://www.kebhana.com",
-                         "badgeColor":  "#008485"
-                     },
-                     {
-                         "id":  "gwangju-wa-parking",
-                         "bank":  "광주은행",
-                         "institutionId":  "kjbank",
-                         "name":  "365파킹통장",
-                         "category":  "tier1_bank",
-                         "categoryLabel":  "1금융권",
-                         "depositProtected":  true,
-                         "payoutCycle":  "monthly",
-                         "payoutLabel":  "매월 이자 지급",
-                         "dailyCompound":  false,
-                         "noConditionBase":  true,
-                         "maxDepositLimit":  null,
-                         "baseTiers":  [
-                                           {
-                                               "min":  0,
-                                               "max":  10000000,
-                                               "rate":  2.5
-                                           },
-                                           {
-                                               "min":  10000000,
-                                               "max":  null,
-                                               "rate":  0.5
-                                           }
-                                       ],
-                         "maxTiers":  [
-                                          {
-                                              "min":  0,
-                                              "max":  10000000,
-                                              "rate":  3.1
-                                          },
-                                          {
-                                              "min":  10000000,
-                                              "max":  null,
-                                              "rate":  0.5
-                                          }
-                                      ],
-                         "conditions":  [
-                                            "1,000만 원 이하 구간 적용",
-                                            "신규 고객 우대 및 마케팅 동의 등 간편 조건 충족 시 최고 연 3.1%"
-                                        ],
-                         "tags":  [
-                                      "1금융권",
-                                      "1천만한도"
-                                  ],
-                         "officialUrl":  "https://www.kjbank.com",
-                         "badgeColor":  "#005BAC"
-                     },
-                     {
-                         "id":  "kb-monimo-kbbank",
-                         "bank":  "KB국민은행",
-                         "institutionId":  "kb-bank",
-                         "name":  "KB 매일걷기·파킹통장(모니모)",
-                         "category":  "tier1_bank",
-                         "categoryLabel":  "1금융권",
-                         "depositProtected":  true,
-                         "payoutCycle":  "monthly",
-                         "payoutLabel":  "매월 이자 지급",
-                         "dailyCompound":  false,
-                         "noConditionBase":  false,
-                         "maxDepositLimit":  null,
-                         "baseTiers":  [
-                                           {
-                                               "min":  0,
-                                               "max":  2000000,
-                                               "rate":  1.0
-                                           },
-                                           {
-                                               "min":  2000000,
-                                               "max":  null,
-                                               "rate":  0.1
-                                           }
-                                       ],
-                         "maxTiers":  [
-                                          {
-                                              "min":  0,
-                                              "max":  2000000,
-                                              "rate":  3.5
-                                          },
-                                          {
-                                              "min":  2000000,
-                                              "max":  null,
-                                              "rate":  0.1
-                                          }
-                                      ],
-                         "conditions":  [
-                                            "200만 원 한도 소액 특화 제휴 파킹통장",
-                                            "자동이체 등록 및 마케팅 동의 시 우대금리 적용"
-                                        ],
-                         "tags":  [
-                                      "1금융권",
-                                      "소액고금리"
-                                  ],
-                         "officialUrl":  "https://www.kbstar.com",
-                         "badgeColor":  "#FFBC00"
-                     },
-                     {
-                         "id":  "mirae-naver-cma",
-                         "bank":  "미래에셋증권",
-                         "institutionId":  "miraeasset",
-                         "name":  "네이버통장 (CMA-RP)",
-                         "category":  "cma",
-                         "categoryLabel":  "증권사 CMA",
-                         "depositProtected":  false,
-                         "payoutCycle":  "daily",
-                         "payoutLabel":  "매일 재투자(일복리)",
-                         "dailyCompound":  true,
-                         "noConditionBase":  true,
-                         "maxDepositLimit":  null,
-                         "baseTiers":  [
-                                           {
-                                               "min":  0,
-                                               "max":  10000000,
-                                               "rate":  2.95
-                                           },
-                                           {
-                                               "min":  10000000,
-                                               "max":  null,
-                                               "rate":  2.45
-                                           }
-                                       ],
-                         "maxTiers":  [
-                                          {
-                                              "min":  0,
-                                              "max":  10000000,
-                                              "rate":  2.95
-                                          },
-                                          {
-                                              "min":  10000000,
-                                              "max":  null,
-                                              "rate":  2.45
-                                          }
-                                      ],
-                         "conditions":  [
-                                            "1,000만 원까지 우대 수익률 적용, 초과분 일반 RP 수익률",
-                                            "네이버페이 앱에서 간편 개설 · 결제 시 포인트 추가 적립",
-                                            "예금자보호 미적용 (국공채·우량채 담보 RP 운용)"
-                                        ],
-                         "tags":  [
-                                      "CMA",
-                                      "조건없음",
-                                      "일복리",
-                                      "1천만우대"
-                                  ],
-                         "officialUrl":  "https://securities.miraeasset.com",
-                         "badgeColor":  "#03C75A"
-                     },
-                     {
-                         "id":  "mirae-note-cma",
-                         "bank":  "미래에셋증권",
-                         "institutionId":  "miraeasset",
-                         "name":  "CMA 발행어음형",
-                         "category":  "cma",
-                         "categoryLabel":  "증권사 CMA",
-                         "depositProtected":  false,
-                         "payoutCycle":  "daily",
-                         "payoutLabel":  "매일 재투자(일복리)",
-                         "dailyCompound":  true,
-                         "noConditionBase":  true,
-                         "maxDepositLimit":  null,
-                         "baseTiers":  [
-                                           {
-                                               "min":  0,
-                                               "max":  null,
-                                               "rate":  2.9
-                                           }
-                                       ],
-                         "maxTiers":  [
-                                          {
-                                              "min":  0,
-                                              "max":  null,
-                                              "rate":  2.9
-                                          }
-                                      ],
-                         "conditions":  [
-                                            "금액 한도 없이 조건 없는 수시입출금 발행어음 수익률",
-                                            "초대형 IB 자기자본 신용 기반 운용",
-                                            "예금자보호 미적용 (증권사 신용 위험 존재)"
-                                        ],
-                         "tags":  [
-                                      "CMA",
-                                      "발행어음",
-                                      "한도없음",
-                                      "일복리"
-                                  ],
-                         "officialUrl":  "https://securities.miraeasset.com",
-                         "badgeColor":  "#F58220"
-                     },
-                     {
-                         "id":  "nh-note-cma",
-                         "bank":  "NH투자증권",
-                         "institutionId":  "nhqv",
-                         "name":  "QV/나무 CMA 발행어음형",
-                         "category":  "cma",
-                         "categoryLabel":  "증권사 CMA",
-                         "depositProtected":  false,
-                         "payoutCycle":  "daily",
-                         "payoutLabel":  "매일 재투자(일복리)",
-                         "dailyCompound":  true,
-                         "noConditionBase":  true,
-                         "maxDepositLimit":  null,
-                         "baseTiers":  [
-                                           {
-                                               "min":  0,
-                                               "max":  null,
-                                               "rate":  2.95
-                                           }
-                                       ],
-                         "maxTiers":  [
-                                          {
-                                              "min":  0,
-                                              "max":  null,
-                                              "rate":  2.95
-                                          }
-                                      ],
-                         "conditions":  [
-                                            "금액 제한·우대조건 없이 발행어음형 수익률 적용",
-                                            "매일 자동 재투자(일복리) 구조로 고액 대기자금에 최적",
-                                            "예금자보호 미적용"
-                                        ],
-                         "tags":  [
-                                      "CMA",
-                                      "발행어음",
-                                      "한도없음",
-                                      "일복리",
-                                      "목돈추천"
-                                  ],
-                         "officialUrl":  "https://www.nhqv.com",
-                         "badgeColor":  "#008C45"
-                     },
-                     {
-                         "id":  "koreainv-note-cma",
-                         "bank":  "한국투자증권",
-                         "institutionId":  "truefriend",
-                         "name":  "발행어음형 CMA",
-                         "category":  "cma",
-                         "categoryLabel":  "증권사 CMA",
-                         "depositProtected":  false,
-                         "payoutCycle":  "daily",
-                         "payoutLabel":  "매일 재투자(일복리)",
-                         "dailyCompound":  true,
-                         "noConditionBase":  true,
-                         "maxDepositLimit":  null,
-                         "baseTiers":  [
-                                           {
-                                               "min":  0,
-                                               "max":  null,
-                                               "rate":  2.9
-                                           }
-                                       ],
-                         "maxTiers":  [
-                                          {
-                                              "min":  0,
-                                              "max":  null,
-                                              "rate":  2.9
-                                          }
-                                      ],
-                         "conditions":  [
-                                            "한도 제한 및 우대조건 없음",
-                                            "주식·ETF 투자 대기자금 자동 굴리기 편리",
-                                            "예금자보호 미적용"
-                                        ],
-                         "tags":  [
-                                      "CMA",
-                                      "발행어음",
-                                      "한도없음",
-                                      "일복리"
-                                  ],
-                         "officialUrl":  "https://securities.koreainvestment.com",
-                         "badgeColor":  "#003C71"
-                     },
-                     {
-                         "id":  "kbsec-note-cma",
-                         "bank":  "KB증권",
-                         "institutionId":  "kbsec",
-                         "name":  "KB able 발행어음형 CMA",
-                         "category":  "cma",
-                         "categoryLabel":  "증권사 CMA",
-                         "depositProtected":  false,
-                         "payoutCycle":  "daily",
-                         "payoutLabel":  "매일 재투자(일복리)",
-                         "dailyCompound":  true,
-                         "noConditionBase":  true,
-                         "maxDepositLimit":  null,
-                         "baseTiers":  [
-                                           {
-                                               "min":  0,
-                                               "max":  null,
-                                               "rate":  2.85
-                                           }
-                                       ],
-                         "maxTiers":  [
-                                          {
-                                              "min":  0,
-                                              "max":  null,
-                                              "rate":  2.85
-                                          }
-                                      ],
-                         "conditions":  [
-                                            "한도 제한 없이 대형 증권사 발행어음 수익률 제공",
-                                            "체크카드 연계 및 주식 계좌 자금 이동 간편",
-                                            "예금자보호 미적용"
-                                        ],
-                         "tags":  [
-                                      "CMA",
-                                      "발행어음",
-                                      "한도없음",
-                                      "일복리"
-                                  ],
-                         "officialUrl":  "https://www.kbsec.com",
-                         "badgeColor":  "#8C7355"
-                     }
-                 ]
+  "meta": {
+    "version": "2026.12.09",
+    "updatedAt": "2026-12-09T15:13:58+09:00",
+    "source": "curated-and-scanned",
+    "depositProtectionLimit": 100000000,
+    "depositProtectionNote": "2025년 9월 1일부터 은행·저축은행·상호금융 예금자보호한도가 1인당 금융사별 원리금 합산 1억 원으로 상향 적용되었습니다.",
+    "taxRateStandard": 0.154,
+    "comprehensiveTaxThreshold": 20000000,
+    "benchmarkDeposit12mRate": 2.95,
+    "disclaimer": "각 금융사의 공식 공시 및 상품안내서를 기준으로 정리된 참고용 데이터입니다. 금리 및 우대조건은 금융사 정책에 따라 수시로 변동될 수 있으므로 가입 전 공식 앱/웹에서 최종 확인하세요.",
+    "livePromos": [
+      {
+        "title": "광주은행 매일이자Wa파킹통장",
+        "rateText": "연 2.50 ~7.00%",
+        "description": "세전,이벤트우대금리포함,30만원이하최고금리",
+        "scannedAt": "2026-12-09T15:13:58+09:00"
+      }
+    ]
+  },
+  "products": [
+    {
+      "id": "ok-zzantech-2",
+      "bank": "OK저축은행",
+      "institutionId": "ok-sb",
+      "name": "OK짠테크통장Ⅱ",
+      "category": "savings_bank",
+      "categoryLabel": "저축은행",
+      "depositProtected": true,
+      "payoutCycle": "monthly",
+      "payoutLabel": "매월 이자 지급",
+      "dailyCompound": false,
+      "noConditionBase": true,
+      "maxDepositLimit": null,
+      "baseTiers": [
+        {
+          "min": 0,
+          "max": 500000,
+          "rate": 6.5
+        },
+        {
+          "min": 500000,
+          "max": 100000000,
+          "rate": 2.5
+        },
+        {
+          "min": 100000000,
+          "max": null,
+          "rate": 1.0
+        }
+      ],
+      "maxTiers": [
+        {
+          "min": 0,
+          "max": 500000,
+          "rate": 7.0
+        },
+        {
+          "min": 500000,
+          "max": 100000000,
+          "rate": 2.8
+        },
+        {
+          "min": 100000000,
+          "max": null,
+          "rate": 1.0
+        }
+      ],
+      "conditions": [
+        "50만 원 이하 소액 구간 고금리 특화",
+        "오픈뱅킹 등록 및 간편결제(4대 페이) 계좌 등록 시 우대금리(+0.3~0.5%p)",
+        "신규/기존 고객 조건은 공시 시점별 상이"
+      ],
+      "tags": [
+        "소액초고금리",
+        "통장쪼개기필수"
+      ],
+      "officialUrl": "https://www.oksavingsbank.com",
+      "badgeColor": "#F37021"
+    },
+    {
+      "id": "ok-bites",
+      "bank": "OK저축은행",
+      "institutionId": "ok-sb",
+      "name": "OK파킹플렉스통장",
+      "category": "savings_bank",
+      "categoryLabel": "저축은행",
+      "depositProtected": true,
+      "payoutCycle": "monthly",
+      "payoutLabel": "매월 이자 지급",
+      "dailyCompound": false,
+      "noConditionBase": true,
+      "maxDepositLimit": null,
+      "baseTiers": [
+        {
+          "min": 0,
+          "max": 5000000,
+          "rate": 3.0
+        },
+        {
+          "min": 5000000,
+          "max": 300000000,
+          "rate": 2.7
+        },
+        {
+          "min": 300000000,
+          "max": null,
+          "rate": 1.5
+        }
+      ],
+      "maxTiers": [
+        {
+          "min": 0,
+          "max": 5000000,
+          "rate": 3.3
+        },
+        {
+          "min": 5000000,
+          "max": 300000000,
+          "rate": 2.9
+        },
+        {
+          "min": 300000000,
+          "max": null,
+          "rate": 1.5
+        }
+      ],
+      "conditions": [
+        "500만 원 이하 구간 우대, 3억 원까지 넉넉한 한도",
+        "간편결제 등록 등 우대조건 충족 시 +0.2~0.3%p"
+      ],
+      "tags": [
+        "고액한도",
+        "저축은행"
+      ],
+      "officialUrl": "https://www.oksavingsbank.com",
+      "badgeColor": "#F37021"
+    },
+    {
+      "id": "sbi-cider",
+      "bank": "SBI저축은행",
+      "institutionId": "sbi-sb",
+      "name": "사이다입출금통장",
+      "category": "savings_bank",
+      "categoryLabel": "저축은행",
+      "depositProtected": true,
+      "payoutCycle": "monthly",
+      "payoutLabel": "매월 1일 지급",
+      "dailyCompound": false,
+      "noConditionBase": true,
+      "maxDepositLimit": null,
+      "baseTiers": [
+        {
+          "min": 0,
+          "max": 100000000,
+          "rate": 2.6
+        },
+        {
+          "min": 100000000,
+          "max": null,
+          "rate": 0.2
+        }
+      ],
+      "maxTiers": [
+        {
+          "min": 0,
+          "max": 100000000,
+          "rate": 2.6
+        },
+        {
+          "min": 100000000,
+          "max": null,
+          "rate": 0.2
+        }
+      ],
+      "conditions": [
+        "별도 실적·우대조건 없이 1억 원까지 동일 금리 적용",
+        "이체 수수료·ATM 출금 수수료 면제"
+      ],
+      "tags": [
+        "조건없음",
+        "1억한도",
+        "목돈추천"
+      ],
+      "officialUrl": "https://www.ciderbank.com",
+      "badgeColor": "#0066B3"
+    },
+    {
+      "id": "acuon-plus",
+      "bank": "애큐온저축은행",
+      "institutionId": "acuon-sb",
+      "name": "플러스자유예금",
+      "category": "savings_bank",
+      "categoryLabel": "저축은행",
+      "depositProtected": true,
+      "payoutCycle": "quarterly",
+      "payoutLabel": "분기별 지급",
+      "dailyCompound": false,
+      "noConditionBase": false,
+      "maxDepositLimit": null,
+      "baseTiers": [
+        {
+          "min": 0,
+          "max": 20000000,
+          "rate": 2.8
+        },
+        {
+          "min": 20000000,
+          "max": null,
+          "rate": 1.2
+        }
+      ],
+      "maxTiers": [
+        {
+          "min": 0,
+          "max": 20000000,
+          "rate": 3.2
+        },
+        {
+          "min": 20000000,
+          "max": null,
+          "rate": 1.2
+        }
+      ],
+      "conditions": [
+        "2,000만 원 이하 구간 적용",
+        "멤버십 가입 및 마케팅 동의(+0.2%p), 자동이체 실적(+0.2%p)"
+      ],
+      "tags": [
+        "2천만한도",
+        "고금리"
+      ],
+      "officialUrl": "https://www.acuonsb.co.kr",
+      "badgeColor": "#009688"
+    },
+    {
+      "id": "daol-fi-connect",
+      "bank": "다올저축은행",
+      "institutionId": "daol-sb",
+      "name": "Fi 커넥트Ⅱ 통장",
+      "category": "savings_bank",
+      "categoryLabel": "저축은행",
+      "depositProtected": true,
+      "payoutCycle": "monthly",
+      "payoutLabel": "매월 이자 지급",
+      "dailyCompound": false,
+      "noConditionBase": true,
+      "maxDepositLimit": null,
+      "baseTiers": [
+        {
+          "min": 0,
+          "max": 10000000,
+          "rate": 2.7
+        },
+        {
+          "min": 10000000,
+          "max": 100000000,
+          "rate": 2.4
+        },
+        {
+          "min": 100000000,
+          "max": null,
+          "rate": 1.0
+        }
+      ],
+      "maxTiers": [
+        {
+          "min": 0,
+          "max": 10000000,
+          "rate": 3.2
+        },
+        {
+          "min": 10000000,
+          "max": 100000000,
+          "rate": 2.7
+        },
+        {
+          "min": 100000000,
+          "max": null,
+          "rate": 1.0
+        }
+      ],
+      "conditions": [
+        "타행 오픈뱅킹 계좌 등록 시 우대금리 +0.5%p (1천만 원 이하)",
+        "간편한 우대조건으로 실전 활용도 높음"
+      ],
+      "tags": [
+        "오픈뱅킹우대",
+        "1천만한도"
+      ],
+      "officialUrl": "https://www.daolsb.com",
+      "badgeColor": "#E6002D"
+    },
+    {
+      "id": "welcome-work",
+      "bank": "웰컴저축은행",
+      "institutionId": "welcome-sb",
+      "name": "웰컴 직장인사랑 보통예금",
+      "category": "savings_bank",
+      "categoryLabel": "저축은행",
+      "depositProtected": true,
+      "payoutCycle": "monthly",
+      "payoutLabel": "매월 이자 지급",
+      "dailyCompound": false,
+      "noConditionBase": false,
+      "maxDepositLimit": null,
+      "baseTiers": [
+        {
+          "min": 0,
+          "max": 50000000,
+          "rate": 1.5
+        },
+        {
+          "min": 50000000,
+          "max": null,
+          "rate": 0.5
+        }
+      ],
+      "maxTiers": [
+        {
+          "min": 0,
+          "max": 50000000,
+          "rate": 3.0
+        },
+        {
+          "min": 50000000,
+          "max": null,
+          "rate": 0.5
+        }
+      ],
+      "conditions": [
+        "5,000만 원 이하 구간 적용",
+        "급여이체(100만 원 이상) + 자동납부 1건 + 마케팅 동의 충족 시 최대 우대"
+      ],
+      "tags": [
+        "직장인",
+        "5천만한도"
+      ],
+      "officialUrl": "https://www.welcomebank.co.kr",
+      "badgeColor": "#D71920"
+    },
+    {
+      "id": "pepper-parking",
+      "bank": "페퍼저축은행",
+      "institutionId": "pepper-sb",
+      "name": "페퍼스 파킹통장2",
+      "category": "savings_bank",
+      "categoryLabel": "저축은행",
+      "depositProtected": true,
+      "payoutCycle": "quarterly",
+      "payoutLabel": "분기별 지급",
+      "dailyCompound": false,
+      "noConditionBase": true,
+      "maxDepositLimit": null,
+      "baseTiers": [
+        {
+          "min": 0,
+          "max": 50000000,
+          "rate": 2.75
+        },
+        {
+          "min": 50000000,
+          "max": null,
+          "rate": 1.0
+        }
+      ],
+      "maxTiers": [
+        {
+          "min": 0,
+          "max": 50000000,
+          "rate": 2.75
+        },
+        {
+          "min": 50000000,
+          "max": null,
+          "rate": 1.0
+        }
+      ],
+      "conditions": [
+        "우대조건 없이 5,000만 원까지 단일 기본금리 적용",
+        "디지털페퍼 앱에서 비대면 즉시 개설"
+      ],
+      "tags": [
+        "조건없음",
+        "5천만한도"
+      ],
+      "officialUrl": "https://www.pepperbank.kr",
+      "badgeColor": "#C8102E"
+    },
+    {
+      "id": "jt-china-jumpup",
+      "bank": "JT친애저축은행",
+      "institutionId": "jt-sb",
+      "name": "플러스입출금통장",
+      "category": "savings_bank",
+      "categoryLabel": "저축은행",
+      "depositProtected": true,
+      "payoutCycle": "quarterly",
+      "payoutLabel": "분기별 지급",
+      "dailyCompound": false,
+      "noConditionBase": true,
+      "maxDepositLimit": null,
+      "baseTiers": [
+        {
+          "min": 0,
+          "max": 100000000,
+          "rate": 2.65
+        },
+        {
+          "min": 100000000,
+          "max": null,
+          "rate": 0.5
+        }
+      ],
+      "maxTiers": [
+        {
+          "min": 0,
+          "max": 100000000,
+          "rate": 2.65
+        },
+        {
+          "min": 100000000,
+          "max": null,
+          "rate": 0.5
+        }
+      ],
+      "conditions": [
+        "복잡한 우대조건 없이 1억 원까지 동일 금리 제공",
+        "예금자보호 1억 원 한도에 맞춰 단일 거치에 유리"
+      ],
+      "tags": [
+        "조건없음",
+        "1억한도"
+      ],
+      "officialUrl": "https://www.jtchinae-bank.co.kr",
+      "badgeColor": "#004B8D"
+    },
+    {
+      "id": "kbank-plusbox",
+      "bank": "케이뱅크",
+      "institutionId": "kbank",
+      "name": "플러스박스",
+      "category": "internet_bank",
+      "categoryLabel": "인터넷은행",
+      "depositProtected": true,
+      "payoutCycle": "daily",
+      "payoutLabel": "매일 이자 받기(일복리)",
+      "dailyCompound": true,
+      "noConditionBase": true,
+      "maxDepositLimit": null,
+      "baseTiers": [
+        {
+          "min": 0,
+          "max": 50000000,
+          "rate": 1.81
+        },
+        {
+          "min": 50000000,
+          "max": null,
+          "rate": 2.5
+        }
+      ],
+      "maxTiers": [
+        {
+          "min": 0,
+          "max": 50000000,
+          "rate": 1.81
+        },
+        {
+          "min": 50000000,
+          "max": null,
+          "rate": 2.5
+        }
+      ],
+      "conditions": [
+        "조건 없이 최대 10억 원까지 보관 가능 (5,000만 원 초과 구간 금리 우대)",
+        "'지금 이자 받기' 기능으로 매일 일복리 적용",
+        "1금융권 인터넷은행 안정성 및 최대 10개 용도별 쪼개기 지원"
+      ],
+      "tags": [
+        "1금융권",
+        "조건없음",
+        "일복리",
+        "초고액한도"
+      ],
+      "officialUrl": "https://www.kbanknow.com",
+      "badgeColor": "#0F1E6E",
+      "scanMode": "live",
+      "lastScannedAt": "2026-12-09T15:13:58+09:00"
+    },
+    {
+      "id": "kakaobank-safebox",
+      "bank": "카카오뱅크",
+      "institutionId": "kakaobank",
+      "name": "세이프박스",
+      "category": "internet_bank",
+      "categoryLabel": "인터넷은행",
+      "depositProtected": true,
+      "payoutCycle": "daily",
+      "payoutLabel": "매일 이자 받기(일복리)",
+      "dailyCompound": true,
+      "noConditionBase": true,
+      "maxDepositLimit": 100000000,
+      "baseTiers": [
+        {
+          "min": 0,
+          "max": 100000000,
+          "rate": 1.8
+        }
+      ],
+      "maxTiers": [
+        {
+          "min": 0,
+          "max": 100000000,
+          "rate": 1.8
+        }
+      ],
+      "conditions": [
+        "우대조건 없이 최대 1억 원까지 동일 금리",
+        "카카오뱅크 앱 내 원클릭 '이자 바로 받기' 일복리 지원",
+        "입출금통장과 연결해 비상금 보관 편의성 최상"
+      ],
+      "tags": [
+        "1금융권",
+        "조건없음",
+        "일복리"
+      ],
+      "officialUrl": "https://www.kakaobank.com",
+      "badgeColor": "#E5C300",
+      "scanMode": "live",
+      "lastScannedAt": "2026-12-09T15:13:58+09:00"
+    },
+    {
+      "id": "tossbank-account",
+      "bank": "토스뱅크",
+      "institutionId": "tossbank",
+      "name": "토스뱅크 통장",
+      "category": "internet_bank",
+      "categoryLabel": "인터넷은행",
+      "depositProtected": true,
+      "payoutCycle": "daily",
+      "payoutLabel": "지금 이자 받기(일복리)",
+      "dailyCompound": true,
+      "noConditionBase": true,
+      "maxDepositLimit": null,
+      "baseTiers": [
+        {
+          "min": 0,
+          "max": null,
+          "rate": 1.5
+        }
+      ],
+      "maxTiers": [
+        {
+          "min": 0,
+          "max": null,
+          "rate": 1.5
+        }
+      ],
+      "conditions": [
+        "금액 한도 제한 없음 · 우대조건 없음",
+        "매일 클릭 한 번으로 이자 즉시 수령 (일복리 원조)",
+        "생활비/이체용 메인 파킹통장으로 활용도 높음"
+      ],
+      "tags": [
+        "1금융권",
+        "조건없음",
+        "일복리",
+        "한도없음"
+      ],
+      "officialUrl": "https://www.tossbank.com",
+      "badgeColor": "#0064FF"
+    },
+    {
+      "id": "sc-hi-account",
+      "bank": "SC제일은행",
+      "institutionId": "sc-bank",
+      "name": "SC제일 Hi통장",
+      "category": "tier1_bank",
+      "categoryLabel": "1금융권",
+      "depositProtected": true,
+      "payoutCycle": "monthly",
+      "payoutLabel": "매월 이자 지급",
+      "dailyCompound": false,
+      "noConditionBase": false,
+      "maxDepositLimit": null,
+      "baseTiers": [
+        {
+          "min": 0,
+          "max": null,
+          "rate": 0.1
+        }
+      ],
+      "maxTiers": [
+        {
+          "min": 0,
+          "max": 100000000,
+          "rate": 2.9
+        },
+        {
+          "min": 100000000,
+          "max": 300000000,
+          "rate": 3.1
+        },
+        {
+          "min": 300000000,
+          "max": null,
+          "rate": 3.4
+        }
+      ],
+      "conditions": [
+        "SC제일은행 첫 거래 고객 우대금리 적용 (일별 잔액 구간별 차등)",
+        "제휴 채널 개설 + 마케팅 동의 + 프라이어리티 등급 조건에 따라 최고금리 적용",
+        "1금융권 고액 자산가 파킹 용도로 인기"
+      ],
+      "tags": [
+        "1금융권",
+        "첫거래우대",
+        "고액추천"
+      ],
+      "officialUrl": "https://www.standardchartered.co.kr",
+      "badgeColor": "#0072AA"
+    },
+    {
+      "id": "woori-npay-money",
+      "bank": "우리은행",
+      "institutionId": "woori-bank",
+      "name": "Npay 머니 우리 통장",
+      "category": "tier1_bank",
+      "categoryLabel": "1금융권",
+      "depositProtected": true,
+      "payoutCycle": "monthly",
+      "payoutLabel": "매월 이자 지급",
+      "dailyCompound": false,
+      "noConditionBase": false,
+      "maxDepositLimit": null,
+      "baseTiers": [
+        {
+          "min": 0,
+          "max": 2000000,
+          "rate": 2.0
+        },
+        {
+          "min": 2000000,
+          "max": null,
+          "rate": 0.1
+        }
+      ],
+      "maxTiers": [
+        {
+          "min": 0,
+          "max": 2000000,
+          "rate": 4.0
+        },
+        {
+          "min": 2000000,
+          "max": null,
+          "rate": 0.1
+        }
+      ],
+      "conditions": [
+        "200만 원 이하 소액 구간에 1금융권 최고 수준 금리 제공",
+        "네이버페이 간편결제 계좌 연결 및 개설일 기준 우대 기간 조건 충족 시 최고 연 4.0%"
+      ],
+      "tags": [
+        "1금융권",
+        "소액고금리",
+        "네이버페이연계"
+      ],
+      "officialUrl": "https://www.wooribank.com",
+      "badgeColor": "#0067AC"
+    },
+    {
+      "id": "woori-monimo",
+      "bank": "우리은행",
+      "institutionId": "woori-bank",
+      "name": "모니모 우리 매일이자 통장",
+      "category": "tier1_bank",
+      "categoryLabel": "1금융권",
+      "depositProtected": true,
+      "payoutCycle": "daily",
+      "payoutLabel": "매일 이자 받기(일복리)",
+      "dailyCompound": true,
+      "noConditionBase": false,
+      "maxDepositLimit": null,
+      "baseTiers": [
+        {
+          "min": 0,
+          "max": 2000000,
+          "rate": 2.1
+        },
+        {
+          "min": 2000000,
+          "max": null,
+          "rate": 0.1
+        }
+      ],
+      "maxTiers": [
+        {
+          "min": 0,
+          "max": 2000000,
+          "rate": 3.8
+        },
+        {
+          "min": 2000000,
+          "max": null,
+          "rate": 0.1
+        }
+      ],
+      "conditions": [
+        "삼성금융 모니모 앱 전용 가입 (200만 원 한도)",
+        "삼성카드·생명·화재 자동이체 등 우대조건 충족 시 +1.7%p",
+        "매일 이자 받기 일복리 지원"
+      ],
+      "tags": [
+        "1금융권",
+        "소액고금리",
+        "일복리"
+      ],
+      "officialUrl": "https://www.wooribank.com",
+      "badgeColor": "#1428A0"
+    },
+    {
+      "id": "hana-daldal",
+      "bank": "하나은행",
+      "institutionId": "hana-bank",
+      "name": "달달 하나 통장",
+      "category": "tier1_bank",
+      "categoryLabel": "1금융권",
+      "depositProtected": true,
+      "payoutCycle": "monthly",
+      "payoutLabel": "매월 이자 지급",
+      "dailyCompound": false,
+      "noConditionBase": false,
+      "maxDepositLimit": null,
+      "baseTiers": [
+        {
+          "min": 0,
+          "max": 2000000,
+          "rate": 0.1
+        },
+        {
+          "min": 2000000,
+          "max": null,
+          "rate": 0.1
+        }
+      ],
+      "maxTiers": [
+        {
+          "min": 0,
+          "max": 2000000,
+          "rate": 3.0
+        },
+        {
+          "min": 2000000,
+          "max": null,
+          "rate": 0.1
+        }
+      ],
+      "conditions": [
+        "200만 원 이하 구간 적용",
+        "하나은행 첫 급여이체 실적 충족 시 우대금리(+1.9~2.9%p) 및 생활 쿠폰 혜택"
+      ],
+      "tags": [
+        "1금융권",
+        "급여통장"
+      ],
+      "officialUrl": "https://www.kebhana.com",
+      "badgeColor": "#008485"
+    },
+    {
+      "id": "gwangju-wa-parking",
+      "bank": "광주은행",
+      "institutionId": "kjbank",
+      "name": "365파킹통장",
+      "category": "tier1_bank",
+      "categoryLabel": "1금융권",
+      "depositProtected": true,
+      "payoutCycle": "monthly",
+      "payoutLabel": "매월 이자 지급",
+      "dailyCompound": false,
+      "noConditionBase": true,
+      "maxDepositLimit": null,
+      "baseTiers": [
+        {
+          "min": 0,
+          "max": 10000000,
+          "rate": 2.5
+        },
+        {
+          "min": 10000000,
+          "max": null,
+          "rate": 0.5
+        }
+      ],
+      "maxTiers": [
+        {
+          "min": 0,
+          "max": 10000000,
+          "rate": 3.1
+        },
+        {
+          "min": 10000000,
+          "max": null,
+          "rate": 0.5
+        }
+      ],
+      "conditions": [
+        "1,000만 원 이하 구간 적용",
+        "신규 고객 우대 및 마케팅 동의 등 간편 조건 충족 시 최고 연 3.1%"
+      ],
+      "tags": [
+        "1금융권",
+        "1천만한도"
+      ],
+      "officialUrl": "https://www.kjbank.com",
+      "badgeColor": "#005BAC"
+    },
+    {
+      "id": "kb-monimo-kbbank",
+      "bank": "KB국민은행",
+      "institutionId": "kb-bank",
+      "name": "KB 매일걷기·파킹통장(모니모)",
+      "category": "tier1_bank",
+      "categoryLabel": "1금융권",
+      "depositProtected": true,
+      "payoutCycle": "monthly",
+      "payoutLabel": "매월 이자 지급",
+      "dailyCompound": false,
+      "noConditionBase": false,
+      "maxDepositLimit": null,
+      "baseTiers": [
+        {
+          "min": 0,
+          "max": 2000000,
+          "rate": 1.0
+        },
+        {
+          "min": 2000000,
+          "max": null,
+          "rate": 0.1
+        }
+      ],
+      "maxTiers": [
+        {
+          "min": 0,
+          "max": 2000000,
+          "rate": 3.5
+        },
+        {
+          "min": 2000000,
+          "max": null,
+          "rate": 0.1
+        }
+      ],
+      "conditions": [
+        "200만 원 한도 소액 특화 제휴 파킹통장",
+        "자동이체 등록 및 마케팅 동의 시 우대금리 적용"
+      ],
+      "tags": [
+        "1금융권",
+        "소액고금리"
+      ],
+      "officialUrl": "https://www.kbstar.com",
+      "badgeColor": "#FFBC00"
+    },
+    {
+      "id": "mirae-naver-cma",
+      "bank": "미래에셋증권",
+      "institutionId": "miraeasset",
+      "name": "네이버통장 (CMA-RP)",
+      "category": "cma",
+      "categoryLabel": "증권사 CMA",
+      "depositProtected": false,
+      "payoutCycle": "daily",
+      "payoutLabel": "매일 재투자(일복리)",
+      "dailyCompound": true,
+      "noConditionBase": true,
+      "maxDepositLimit": null,
+      "baseTiers": [
+        {
+          "min": 0,
+          "max": 10000000,
+          "rate": 2.95
+        },
+        {
+          "min": 10000000,
+          "max": null,
+          "rate": 2.45
+        }
+      ],
+      "maxTiers": [
+        {
+          "min": 0,
+          "max": 10000000,
+          "rate": 2.95
+        },
+        {
+          "min": 10000000,
+          "max": null,
+          "rate": 2.45
+        }
+      ],
+      "conditions": [
+        "1,000만 원까지 우대 수익률 적용, 초과분 일반 RP 수익률",
+        "네이버페이 앱에서 간편 개설 · 결제 시 포인트 추가 적립",
+        "예금자보호 미적용 (국공채·우량채 담보 RP 운용)"
+      ],
+      "tags": [
+        "CMA",
+        "조건없음",
+        "일복리",
+        "1천만우대"
+      ],
+      "officialUrl": "https://securities.miraeasset.com",
+      "badgeColor": "#03C75A"
+    },
+    {
+      "id": "mirae-note-cma",
+      "bank": "미래에셋증권",
+      "institutionId": "miraeasset",
+      "name": "CMA 발행어음형",
+      "category": "cma",
+      "categoryLabel": "증권사 CMA",
+      "depositProtected": false,
+      "payoutCycle": "daily",
+      "payoutLabel": "매일 재투자(일복리)",
+      "dailyCompound": true,
+      "noConditionBase": true,
+      "maxDepositLimit": null,
+      "baseTiers": [
+        {
+          "min": 0,
+          "max": null,
+          "rate": 2.9
+        }
+      ],
+      "maxTiers": [
+        {
+          "min": 0,
+          "max": null,
+          "rate": 2.9
+        }
+      ],
+      "conditions": [
+        "금액 한도 없이 조건 없는 수시입출금 발행어음 수익률",
+        "초대형 IB 자기자본 신용 기반 운용",
+        "예금자보호 미적용 (증권사 신용 위험 존재)"
+      ],
+      "tags": [
+        "CMA",
+        "발행어음",
+        "한도없음",
+        "일복리"
+      ],
+      "officialUrl": "https://securities.miraeasset.com",
+      "badgeColor": "#F58220"
+    },
+    {
+      "id": "nh-note-cma",
+      "bank": "NH투자증권",
+      "institutionId": "nhqv",
+      "name": "QV/나무 CMA 발행어음형",
+      "category": "cma",
+      "categoryLabel": "증권사 CMA",
+      "depositProtected": false,
+      "payoutCycle": "daily",
+      "payoutLabel": "매일 재투자(일복리)",
+      "dailyCompound": true,
+      "noConditionBase": true,
+      "maxDepositLimit": null,
+      "baseTiers": [
+        {
+          "min": 0,
+          "max": null,
+          "rate": 2.95
+        }
+      ],
+      "maxTiers": [
+        {
+          "min": 0,
+          "max": null,
+          "rate": 2.95
+        }
+      ],
+      "conditions": [
+        "금액 제한·우대조건 없이 발행어음형 수익률 적용",
+        "매일 자동 재투자(일복리) 구조로 고액 대기자금에 최적",
+        "예금자보호 미적용"
+      ],
+      "tags": [
+        "CMA",
+        "발행어음",
+        "한도없음",
+        "일복리",
+        "목돈추천"
+      ],
+      "officialUrl": "https://www.nhqv.com",
+      "badgeColor": "#008C45"
+    },
+    {
+      "id": "koreainv-note-cma",
+      "bank": "한국투자증권",
+      "institutionId": "truefriend",
+      "name": "발행어음형 CMA",
+      "category": "cma",
+      "categoryLabel": "증권사 CMA",
+      "depositProtected": false,
+      "payoutCycle": "daily",
+      "payoutLabel": "매일 재투자(일복리)",
+      "dailyCompound": true,
+      "noConditionBase": true,
+      "maxDepositLimit": null,
+      "baseTiers": [
+        {
+          "min": 0,
+          "max": null,
+          "rate": 2.9
+        }
+      ],
+      "maxTiers": [
+        {
+          "min": 0,
+          "max": null,
+          "rate": 2.9
+        }
+      ],
+      "conditions": [
+        "한도 제한 및 우대조건 없음",
+        "주식·ETF 투자 대기자금 자동 굴리기 편리",
+        "예금자보호 미적용"
+      ],
+      "tags": [
+        "CMA",
+        "발행어음",
+        "한도없음",
+        "일복리"
+      ],
+      "officialUrl": "https://securities.koreainvestment.com",
+      "badgeColor": "#003C71"
+    },
+    {
+      "id": "kbsec-note-cma",
+      "bank": "KB증권",
+      "institutionId": "kbsec",
+      "name": "KB able 발행어음형 CMA",
+      "category": "cma",
+      "categoryLabel": "증권사 CMA",
+      "depositProtected": false,
+      "payoutCycle": "daily",
+      "payoutLabel": "매일 재투자(일복리)",
+      "dailyCompound": true,
+      "noConditionBase": true,
+      "maxDepositLimit": null,
+      "baseTiers": [
+        {
+          "min": 0,
+          "max": null,
+          "rate": 2.85
+        }
+      ],
+      "maxTiers": [
+        {
+          "min": 0,
+          "max": null,
+          "rate": 2.85
+        }
+      ],
+      "conditions": [
+        "한도 제한 없이 대형 증권사 발행어음 수익률 제공",
+        "체크카드 연계 및 주식 계좌 자금 이동 간편",
+        "예금자보호 미적용"
+      ],
+      "tags": [
+        "CMA",
+        "발행어음",
+        "한도없음",
+        "일복리"
+      ],
+      "officialUrl": "https://www.kbsec.com",
+      "badgeColor": "#8C7355"
+    }
+  ]
 }
