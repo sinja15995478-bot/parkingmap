@@ -493,6 +493,27 @@ def main() -> int:
             f"  <url><loc>{page_url}</loc><lastmod>{date_ymd}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>"
         )
 
+    guide_dir = ROOT / "guide"
+    if guide_dir.exists():
+        g_idx = guide_dir / "index.html"
+        if g_idx.exists():
+            txt = g_idx.read_text(encoding="utf-8")
+            txt = re.sub(r'<link rel="canonical" href="[^"]+" />', f'<link rel="canonical" href="{site_url}/guide/" />', txt)
+            g_idx.write_text(txt, encoding="utf-8")
+            sitemap_entries.append(
+                f"  <url><loc>{site_url}/guide/</loc><lastmod>{date_ymd}</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>"
+            )
+        for gf in sorted(guide_dir.glob("*.html")):
+            if gf.name == "index.html":
+                continue
+            g_url = f"{site_url}/guide/{gf.name}"
+            txt = gf.read_text(encoding="utf-8")
+            txt = re.sub(r'<link rel="canonical" href="[^"]+" />', f'<link rel="canonical" href="{g_url}" />', txt)
+            gf.write_text(txt, encoding="utf-8")
+            sitemap_entries.append(
+                f"  <url><loc>{g_url}</loc><lastmod>{date_ymd}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>"
+            )
+
     for doc in ("about.html", "privacy.html", "terms.html"):
         doc_path = ROOT / doc
         if doc_path.exists():

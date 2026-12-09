@@ -614,6 +614,25 @@ $otherLinksHtml
     $sitemapEntries.Add("  <url><loc>$pageUrl</loc><lastmod>$dateYmd</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>")
 }
 
+# 심층 가이드 페이지 canonical 최신화 + sitemap 등록
+$guideDir = Join-Path $root 'guide'
+if (Test-Path $guideDir) {
+    $guideIndex = Join-Path $guideDir 'index.html'
+    if (Test-Path $guideIndex) {
+        $gHtml = [System.IO.File]::ReadAllText($guideIndex, [System.Text.Encoding]::UTF8)
+        $gHtml = [regex]::Replace($gHtml, '<link rel="canonical" href="[^"]+" />', "<link rel=`"canonical`" href=`"$siteUrl/guide/`" />")
+        [System.IO.File]::WriteAllText($guideIndex, $gHtml, $utf8NoBom)
+        $sitemapEntries.Add("  <url><loc>$siteUrl/guide/</loc><lastmod>$dateYmd</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>")
+    }
+    foreach ($gf in (Get-ChildItem $guideDir -Filter '*.html' | Where-Object { $_.Name -ne 'index.html' } | Sort-Object Name)) {
+        $gHtml = [System.IO.File]::ReadAllText($gf.FullName, [System.Text.Encoding]::UTF8)
+        $gUrl = "$siteUrl/guide/$($gf.Name)"
+        $gHtml = [regex]::Replace($gHtml, '<link rel="canonical" href="[^"]+" />', "<link rel=`"canonical`" href=`"$gUrl`" />")
+        [System.IO.File]::WriteAllText($gf.FullName, $gHtml, $utf8NoBom)
+        $sitemapEntries.Add("  <url><loc>$gUrl</loc><lastmod>$dateYmd</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>")
+    }
+}
+
 # 정책 페이지 3종 canonical 최신화 + sitemap 등록
 foreach ($doc in @('about.html', 'privacy.html', 'terms.html')) {
     $docPath = Join-Path $root $doc
