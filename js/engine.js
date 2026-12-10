@@ -633,4 +633,15 @@
     formatWon,
     formatTierRange
   };
+
+  // 모바일 상단 가로 메뉴에서 현재 활성 메뉴 칩을 자동으로 화면 중앙으로 스크롤
+  if (typeof document !== 'undefined') {
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.innerWidth > 768) return;
+      const activeLink = document.querySelector('.header-nav a.nav-active, .header-nav a[style*="var(--brand)"]');
+      if (activeLink && typeof activeLink.scrollIntoView === 'function') {
+        activeLink.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'auto' });
+      }
+    });
+  }
 })(window);

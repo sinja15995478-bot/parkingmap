@@ -1366,6 +1366,16 @@ select {
 
 .table-wrap {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-wrap::before {
+  display: none;
+  content: '← 표를 좌우로 밀어 전체 항목을 확인하세요 →';
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 8px;
 }
 
 table.rate-table {
@@ -1894,32 +1904,267 @@ table.rate-table tbody tr:hover {
   .faq-list {
     grid-template-columns: 1fr;
   }
+  .header-nav {
+    gap: 14px;
+    font-size: 0.86rem;
+  }
 }
 
-@media (max-width: 680px) {
-  .header-nav,
+@media (max-width: 768px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  /* 모바일 2단 고정 헤더: 1줄 브랜드+버튼 / 2줄 가로 스크롤 메뉴 항상 노출 */
+  .site-header {
+    background: rgba(255, 255, 255, 0.96);
+    overflow-x: clip;
+  }
+  .header-inner {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 10px 0 8px;
+    gap: 8px;
+  }
+  .brand {
+    font-size: 1.05rem;
+    gap: 8px;
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    font-size: 0.95rem;
+    border-radius: 9px;
+  }
   .freshness-pill {
     display: none;
   }
-  .alloc-row-top {
-    flex-wrap: wrap;
+  .header-actions {
+    margin-left: auto;
   }
-  .alloc-amount-col {
+  .header-actions .btn-outline,
+  .header-actions .btn-primary {
+    padding: 6px 11px;
+    font-size: 0.78rem;
+  }
+  .header-nav {
+    display: flex !important;
+    order: 3;
     width: 100%;
-    text-align: left;
-    padding-left: 50px;
+    margin: 2px 0 0;
+    padding: 8px 0 4px;
+    border-top: 1px solid var(--border);
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    flex-wrap: nowrap;
   }
-  .kpi-sub-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .header-nav::-webkit-scrollbar {
+    display: none;
   }
-  .lifestyle-strip {
-    grid-template-columns: 1fr;
+  .header-nav a {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+  .header-nav a[style*="var(--brand)"],
+  .header-nav a.nav-active {
+    background: var(--brand-soft);
+    border-color: var(--brand-border);
+    color: var(--brand) !important;
+  }
+
+  /* 히어로·컨트롤·KPI 모바일 컴팩트 최적화 */
+  .hero-section {
+    padding: 16px 0 12px;
+  }
+  .hero-head {
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .hero-eyebrow {
+    font-size: 0.74rem;
+    margin-bottom: 6px;
+  }
+  .hero-title {
+    font-size: 1.36rem;
+    line-height: 1.3;
+  }
+  .hero-subtitle {
+    font-size: 0.86rem;
+    margin-top: 6px;
+  }
+  .hero-meta-badges {
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+  }
+  .meta-chip {
+    padding: 4px 9px;
+    font-size: 0.74rem;
+  }
+
+  .mode-tabs-bar {
+    display: flex;
+    width: 100%;
+    margin-bottom: 12px;
+  }
+  .mode-tab-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 9px 8px;
+    font-size: 0.8rem;
+    gap: 5px;
+  }
+  .promo-ticker {
+    padding: 9px 12px;
+    font-size: 0.78rem;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .control-panel,
+  .kpi-card,
+  .allocation-card,
+  .protection-card,
+  .switch-card,
+  .directory-card,
+  .seo-hero-card,
+  .seo-section-card {
+    padding: 16px;
+    border-radius: 16px;
+  }
+  .amount-input-box {
+    padding: 8px 12px;
+  }
+  .amount-input-box input {
+    font-size: 1.38rem;
+  }
+  .quick-add-row {
+    gap: 5px;
+    margin-bottom: 14px;
+  }
+  .quick-btn {
+    padding: 7px 4px;
+    font-size: 0.76rem;
+  }
+  .seg-btn {
+    padding: 8px 4px;
+    font-size: 0.78rem;
+  }
+
+  .kpi-big-value {
+    font-size: 1.85rem;
   }
   .kpi-rate-box {
     width: 100%;
     text-align: left;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+  }
+  .kpi-rate-box .rate-val {
+    font-size: 1.35rem;
+  }
+  .kpi-sub-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 14px;
+  }
+  .kpi-mini {
+    padding: 10px 11px;
+  }
+  .kpi-mini-val {
+    font-size: 0.96rem;
+  }
+
+  /* 체감 수익 3열 컴팩트 배치 (세로 낭비 제거) */
+  .lifestyle-strip {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .lifestyle-pill {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 9px 9px;
+  }
+  .lifestyle-icon {
+    font-size: 1.1rem;
+  }
+  .lifestyle-text strong {
+    font-size: 0.82rem;
+  }
+  .lifestyle-text span {
+    font-size: 0.68rem;
+  }
+
+  /* 배분 카드 깔끔 정렬 */
+  .alloc-item {
+    padding: 13px;
+  }
+  .alloc-row-top {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .alloc-amount-col {
+    width: 100%;
+    text-align: left;
+    padding-left: 48px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .alloc-deposit {
+    font-size: 1.05rem;
+  }
+  .alloc-yield {
+    font-size: 0.78rem;
+  }
+
+  /* 모바일 비교표 가독성 & 좌우 스크롤 안내 */
+  .table-wrap::before {
+    display: block;
+  }
+  table.rate-table {
+    min-width: 640px;
+  }
+  table.rate-table th,
+  table.rate-table td {
+    padding: 10px 8px;
+    font-size: 0.82rem;
+  }
+  .product-cell {
+    min-width: 165px;
   }
   .search-input {
     width: 100%;
+  }
+  .section-block {
+    margin: 22px 0;
+  }
+  .section-title {
+    font-size: 1.18rem;
+  }
+  .etf-top-bar {
+    padding: 16px;
+    gap: 12px;
+  }
+  .etf-amount-inline input {
+    width: 145px;
+    font-size: 1rem;
   }
 }

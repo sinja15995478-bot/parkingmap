@@ -144,6 +144,9 @@
       btn.classList.toggle('active', active);
       btn.setAttribute('aria-selected', String(active));
     });
+    document.querySelectorAll('.header-nav a[data-switch-tab]').forEach((link) => {
+      link.classList.toggle('nav-active', link.dataset.switchTab === state.activeTab);
+    });
     if (dom.bankView && dom.etfView) {
       dom.bankView.classList.toggle('hidden', state.activeTab !== 'bank');
       dom.etfView.classList.toggle('active', state.activeTab === 'etf');

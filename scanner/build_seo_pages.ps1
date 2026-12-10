@@ -444,9 +444,12 @@ foreach ($item in $cfg.amounts) {
     <div class="container header-inner">
       <a href="../" class="brand"><span class="brand-mark">P</span><span>파킹맵</span></a>
       <nav class="header-nav">
-        <a href="../?amount=$amt&amp;k=$k">시뮬레이터로 열기</a>
-        <a href="../?amount=$amt&amp;tab=etf">파킹형 ETF 비교</a>
-        <a href="../about.html">소개 · 계산기준</a>
+        <a href="../?amount=$amt&amp;k=$k" class="nav-active">파킹통장</a>
+        <a href="../?amount=$amt&amp;tab=etf">파킹형 ETF</a>
+        <a href="../deposit.html">예금 · 적금</a>
+        <a href="../loan.html">대출 계산기</a>
+        <a href="../exchange.html">환율 계산기</a>
+        <a href="../guide/">심층 가이드</a>
       </nav>
       <div class="header-actions">
         <a href="../?amount=$amt&amp;k=$k" class="btn-primary" style="padding:8px 14px;font-size:0.84rem;">내 금액 직접 계산하기</a>
