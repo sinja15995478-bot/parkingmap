@@ -34,7 +34,7 @@
       'loanInterestRatio', 'loanTotalTermSub',
       'loanKpiPrincipal', 'loanKpiTotalInterest', 'loanKpiTotalRepay', 'loanKpiFirstInterest',
       'loanVsParkingCallout', 'loanMethodCompareGrid',
-      'scheduleSubtitle', 'schedCol1', 'scheduleTableBody',
+      'scheduleSubtitle', 'schedCol1', 'schedColTotal', 'scheduleTableBody',
       'prepayAmountInput', 'prepayAmountReadout', 'prepayFeeRateInput', 'prepayLoanRateInput',
       'prepayElapsedLabel', 'prepayElapsedSlider',
       'prepayFeeWon', 'prepayVerdictBadge', 'prepayRemainRatio', 'prepayRemainDaysSub',
@@ -242,7 +242,8 @@
   function renderScheduleTable(res) {
     if (state.scheduleView === 'yearly') {
       dom.schedCol1.textContent = '연차';
-      dom.scheduleSubtitle.textContent = '연도별 원금·이자 납입 합계와 연말 남은 대출원금입니다.';
+      if (dom.schedColTotal) dom.schedColTotal.textContent = '연 총 납입액';
+      dom.scheduleSubtitle.textContent = '연도별 총 납입액·원금·이자 합계와 연말 남은 대출원금입니다.';
       const years = Math.ceil(res.schedule.length / 12);
       const rows = [];
       for (let y = 1; y <= years; y++) {
@@ -254,9 +255,9 @@
         rows.push(`
           <tr>
             <td class="num" style="font-weight:700;">${y}년차</td>
+            <td class="td-right num" style="font-weight:800;color:var(--brand);">${E.formatWon(yPay)}</td>
             <td class="td-right num">${E.formatWon(yPrin)}</td>
             <td class="td-right num" style="color:var(--warn);">${E.formatWon(yInt)}</td>
-            <td class="td-right num" style="font-weight:800;">${E.formatWon(yPay)}</td>
             <td class="td-right num">${E.formatWon(endBal)}</td>
           </tr>
         `);
@@ -264,6 +265,7 @@
       dom.scheduleTableBody.innerHTML = rows.join('');
     } else {
       dom.schedCol1.textContent = '회차';
+      if (dom.schedColTotal) dom.schedColTotal.textContent = '월 총 납입액';
       dom.scheduleSubtitle.textContent =
         res.schedule.length > 120
           ? `초기 120회차(10년) 상세 내역을 표시합니다. 전체 추이는 '연도별 요약'을 확인하세요.`
@@ -274,9 +276,9 @@
           (row) => `
           <tr>
             <td class="num" style="font-weight:700;">${row.month}회차</td>
+            <td class="td-right num" style="font-weight:800;color:var(--brand);">${E.formatWon(row.payment)}</td>
             <td class="td-right num">${E.formatWon(row.principal)}</td>
             <td class="td-right num" style="color:var(--warn);">${E.formatWon(row.interest)}</td>
-            <td class="td-right num" style="font-weight:800;">${E.formatWon(row.payment)}</td>
             <td class="td-right num">${E.formatWon(row.balance)}</td>
           </tr>
         `
