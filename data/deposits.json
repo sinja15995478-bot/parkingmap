@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-10T09:35:10+09:00",
+    "updatedAt": "2026-12-10T18:34:36+09:00",
     "source": "curated-and-live-scanned",
     "note": "주요 1금융권·인터넷은행·저축은행 정기예금 12종 및 적금 10종의 기간별(6/12/24/36개월) 세전 금리 데이터입니다. 카카오뱅크·케이뱅크 공개 상품은 매일 실시간 스캔되며, FINLIFE_API_KEY 설정 시 금융감독원 공식 API와도 연동됩니다."
   },
@@ -38,7 +38,7 @@
       "officialUrl": "https://www.kakaobank.com/products/deposit",
       "badgeColor": "#E5C300",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-10T09:35:10+09:00"
+      "lastScannedAt": "2026-12-10T18:34:36+09:00"
     },
     {
       "id": "kbank-codek-deposit",
@@ -449,7 +449,7 @@
       "officialUrl": "https://www.kbanknow.com/ib20/mnu/FPMDPT050000",
       "badgeColor": "#0F1E6E",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-10T09:35:10+09:00"
+      "lastScannedAt": "2026-12-10T18:34:36+09:00"
     },
     {
       "id": "kakaobank-26weeks",
@@ -484,7 +484,7 @@
       "officialUrl": "https://www.kakaobank.com/products/26weeks",
       "badgeColor": "#E5C300",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-10T09:35:10+09:00"
+      "lastScannedAt": "2026-12-10T18:34:36+09:00"
     },
     {
       "id": "tossbank-free-saving",

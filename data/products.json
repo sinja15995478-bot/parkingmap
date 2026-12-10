@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "2026.12.09",
-    "updatedAt": "2026-12-10T09:35:10+09:00",
+    "updatedAt": "2026-12-10T18:34:36+09:00",
     "source": "curated-and-scanned",
     "depositProtectionLimit": 100000000,
     "depositProtectionNote": "2025년 9월 1일부터 은행·저축은행·상호금융 예금자보호한도가 1인당 금융사별 원리금 합산 1억 원으로 상향 적용되었습니다.",
@@ -14,7 +14,7 @@
         "title": "광주은행 매일이자Wa파킹통장",
         "rateText": "연 2.50 ~ 7.00%",
         "description": "세전,이벤트우대금리포함,30만원이하최고금리",
-        "scannedAt": "2026-12-10T09:35:10+09:00"
+        "scannedAt": "2026-12-10T18:34:36+09:00"
       }
     ]
   },
@@ -486,7 +486,7 @@
       "officialUrl": "https://www.kbanknow.com",
       "badgeColor": "#0F1E6E",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-10T09:35:10+09:00"
+      "lastScannedAt": "2026-12-10T18:34:36+09:00"
     },
     {
       "id": "kakaobank-safebox",
@@ -528,7 +528,7 @@
       "officialUrl": "https://www.kakaobank.com",
       "badgeColor": "#E5C300",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-10T09:35:10+09:00"
+      "lastScannedAt": "2026-12-10T18:34:36+09:00"
     },
     {
       "id": "tossbank-account",
