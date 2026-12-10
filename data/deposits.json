@@ -1,762 +1,762 @@
 {
-    "meta":  {
-                 "updatedAt":  "2026-12-10T00:55:53+09:00",
-                 "source":  "curated-and-live-scanned",
-                 "note":  "주요 1금융권·인터넷은행·저축은행 정기예금 12종 및 적금 10종의 기간별(6/12/24/36개월) 세전 금리 데이터입니다. 카카오뱅크·케이뱅크 공개 상품은 매일 실시간 스캔되며, FINLIFE_API_KEY 설정 시 금융감독원 공식 API와도 연동됩니다."
-             },
-    "deposits":  [
-                     {
-                         "id":  "kakaobank-deposit",
-                         "bank":  "카카오뱅크",
-                         "name":  "카카오뱅크 정기예금",
-                         "category":  "internet_bank",
-                         "categoryLabel":  "인터넷은행",
-                         "noCondition":  true,
-                         "compoundOption":  false,
-                         "rates":  {
-                                       "6":  {
-                                                 "base":  3.6,
-                                                 "max":  3.6
-                                             },
-                                       "12":  {
-                                                  "base":  3.8,
-                                                  "max":  3.8
-                                              },
-                                       "24":  {
-                                                  "base":  3.2,
-                                                  "max":  3.2
-                                              },
-                                       "36":  {
-                                                  "base":  3.2,
-                                                  "max":  3.2
-                                              }
-                                   },
-                         "conditions":  [
-                                            "별도 우대조건 없음 · 1개월~36개월 일단위 만기 지정 가능",
-                                            "긴급출금(최대 2회) 지원"
-                                        ],
-                         "officialUrl":  "https://www.kakaobank.com/products/deposit",
-                         "badgeColor":  "#E5C300",
-                         "scanMode":  "live",
-                         "lastScannedAt":  "2026-12-10T00:55:53+09:00"
-                     },
-                     {
-                         "id":  "kbank-codek-deposit",
-                         "bank":  "케이뱅크",
-                         "name":  "코드K 정기예금",
-                         "category":  "internet_bank",
-                         "categoryLabel":  "인터넷은행",
-                         "noCondition":  true,
-                         "compoundOption":  false,
-                         "rates":  {
-                                       "6":  {
-                                                 "base":  3.55,
-                                                 "max":  3.55
-                                             },
-                                       "12":  {
-                                                  "base":  3.85,
-                                                  "max":  3.85
-                                              },
-                                       "24":  {
-                                                  "base":  3.30,
-                                                  "max":  3.30
-                                              },
-                                       "36":  {
-                                                  "base":  3.30,
-                                                  "max":  3.30
-                                              }
-                                   },
-                         "conditions":  [
-                                            "우대조건 없이 누구나 동일 금리 적용",
-                                            "가입 후 14일 이내 금리 인상 시 금리보장서비스 적용"
-                                        ],
-                         "officialUrl":  "https://www.kbanknow.com",
-                         "badgeColor":  "#0F1E6E",
-                         "scanMode":  "curated"
-                     },
-                     {
-                         "id":  "tossbank-preinterest",
-                         "bank":  "토스뱅크",
-                         "name":  "먼저 이자 받는 정기예금",
-                         "category":  "internet_bank",
-                         "categoryLabel":  "인터넷은행",
-                         "noCondition":  true,
-                         "compoundOption":  false,
-                         "rates":  {
-                                       "6":  {
-                                                 "base":  3.50,
-                                                 "max":  3.50
-                                             },
-                                       "12":  {
-                                                  "base":  3.70,
-                                                  "max":  3.70
-                                              },
-                                       "24":  {
-                                                  "base":  3.20,
-                                                  "max":  3.20
-                                              },
-                                       "36":  {
-                                                  "base":  3.20,
-                                                  "max":  3.20
-                                              }
-                                   },
-                         "conditions":  [
-                                            "가입 즉시 만기 이자를 선지급받아 재투자 가능",
-                                            "우대조건 없음 · 100만~10억 원 가입"
-                                        ],
-                         "officialUrl":  "https://www.tossbank.com",
-                         "badgeColor":  "#0064FF",
-                         "scanMode":  "curated"
-                     },
-                     {
-                         "id":  "sc-egreen-deposit",
-                         "bank":  "SC제일은행",
-                         "name":  "e-그린세이브예금",
-                         "category":  "tier1_bank",
-                         "categoryLabel":  "1금융권",
-                         "noCondition":  false,
-                         "compoundOption":  false,
-                         "rates":  {
-                                       "6":  {
-                                                 "base":  3.50,
-                                                 "max":  3.85
-                                             },
-                                       "12":  {
-                                                  "base":  3.75,
-                                                  "max":  4.15
-                                              },
-                                       "24":  {
-                                                  "base":  3.30,
-                                                  "max":  3.60
-                                              },
-                                       "36":  {
-                                                  "base":  3.25,
-                                                  "max":  3.55
-                                              }
-                                   },
-                         "conditions":  [
-                                            "SC제일은행 첫 거래 고객 우대(+0.2~0.3%p)",
-                                            "보너스 이율 이벤트 및 마케팅 동의 충족 시 최고금리"
-                                        ],
-                         "officialUrl":  "https://www.standardchartered.co.kr",
-                         "badgeColor":  "#0072AA",
-                         "scanMode":  "curated"
-                     },
-                     {
-                         "id":  "sh-first-deposit",
-                         "bank":  "Sh수협은행",
-                         "name":  "Sh첫만남우대예금",
-                         "category":  "tier1_bank",
-                         "categoryLabel":  "1금융권",
-                         "noCondition":  false,
-                         "compoundOption":  false,
-                         "rates":  {
-                                       "6":  {
-                                                 "base":  3.10,
-                                                 "max":  3.80
-                                             },
-                                       "12":  {
-                                                  "base":  3.20,
-                                                  "max":  4.10
-                                              },
-                                       "24":  {
-                                                  "base":  3.10,
-                                                  "max":  3.70
-                                              },
-                                       "36":  {
-                                                  "base":  3.05,
-                                                  "max":  3.65
-                                              }
-                                   },
-                         "conditions":  [
-                                            "수협은행 첫 거래 고객 우대(+0.8~0.9%p)",
-                                            "스마트폰 뱅킹 알람·마케팅 동의 충족"
-                                        ],
-                         "officialUrl":  "https://www.suhyup-bank.com",
-                         "badgeColor":  "#0055A5",
-                         "scanMode":  "curated"
-                     },
-                     {
-                         "id":  "jb-direct-deposit",
-                         "bank":  "전북은행",
-                         "name":  "JB 다이렉트예금통장",
-                         "category":  "tier1_bank",
-                         "categoryLabel":  "1금융권",
-                         "noCondition":  true,
-                         "compoundOption":  false,
-                         "rates":  {
-                                       "6":  {
-                                                 "base":  3.65,
-                                                 "max":  3.65
-                                             },
-                                       "12":  {
-                                                  "base":  3.98,
-                                                  "max":  3.98
-                                              },
-                                       "24":  {
-                                                  "base":  3.40,
-                                                  "max":  3.40
-                                              },
-                                       "36":  {
-                                                  "base":  3.35,
-                                                  "max":  3.35
-                                              }
-                                   },
-                         "conditions":  [
-                                            "별도 우대조건 없이 1금융권 최상위 기본금리 제공",
-                                            "비대면 전용 가입 (100만~10억 원)"
-                                        ],
-                         "officialUrl":  "https://www.jbbank.co.kr",
-                         "badgeColor":  "#004EA2",
-                         "scanMode":  "curated"
-                     },
-                     {
-                         "id":  "hana-one-deposit",
-                         "bank":  "하나은행",
-                         "name":  "하나의정기예금",
-                         "category":  "tier1_bank",
-                         "categoryLabel":  "1금융권",
-                         "noCondition":  true,
-                         "compoundOption":  false,
-                         "rates":  {
-                                       "6":  {
-                                                 "base":  3.40,
-                                                 "max":  3.40
-                                             },
-                                       "12":  {
-                                                  "base":  3.65,
-                                                  "max":  3.65
-                                              },
-                                       "24":  {
-                                                  "base":  3.15,
-                                                  "max":  3.15
-                                              },
-                                       "36":  {
-                                                  "base":  3.10,
-                                                  "max":  3.10
-                                              }
-                                   },
-                         "conditions":  [
-                                            "우대조건 없이 하나원큐 앱에서 즉시 가입",
-                                            "5대 시중은행 안정성"
-                                        ],
-                         "officialUrl":  "https://www.kebhana.com",
-                         "badgeColor":  "#008485",
-                         "scanMode":  "curated"
-                     },
-                     {
-                         "id":  "kb-star-deposit",
-                         "bank":  "KB국민은행",
-                         "name":  "KB Star 정기예금",
-                         "category":  "tier1_bank",
-                         "categoryLabel":  "1금융권",
-                         "noCondition":  true,
-                         "compoundOption":  false,
-                         "rates":  {
-                                       "6":  {
-                                                 "base":  3.35,
-                                                 "max":  3.35
-                                             },
-                                       "12":  {
-                                                  "base":  3.60,
-                                                  "max":  3.60
-                                              },
-                                       "24":  {
-                                                  "base":  3.15,
-                                                  "max":  3.15
-                                              },
-                                       "36":  {
-                                                  "base":  3.10,
-                                                  "max":  3.10
-                                              }
-                                   },
-                         "conditions":  [
-                                            "복잡한 실적 조건 없는 시중은행 대표 비대면 정기예금",
-                                            "자동 재예치 설정 가능"
-                                        ],
-                         "officialUrl":  "https://www.kbstar.com",
-                         "badgeColor":  "#FFBC00",
-                         "scanMode":  "curated"
-                     },
-                     {
-                         "id":  "acuon-deposit",
-                         "bank":  "애큐온저축은행",
-                         "name":  "플러스회전식정기예금",
-                         "category":  "savings_bank",
-                         "categoryLabel":  "저축은행",
-                         "noCondition":  false,
-                         "compoundOption":  true,
-                         "rates":  {
-                                       "6":  {
-                                                 "base":  3.85,
-                                                 "max":  4.00
-                                             },
-                                       "12":  {
-                                                  "base":  4.25,
-                                                  "max":  4.40
-                                              },
-                                       "24":  {
-                                                  "base":  4.10,
-                                                  "max":  4.25
-                                              },
-                                       "36":  {
-                                                  "base":  4.05,
-                                                  "max":  4.20
-                                              }
-                                   },
-                         "conditions":  [
-                                            "모바일 비대면 가입 + 멤버십·마케팅 동의 시 우대(+0.15%p)",
-                                            "단리·월복리 선택 가능"
-                                        ],
-                         "officialUrl":  "https://www.acuonsb.co.kr",
-                         "badgeColor":  "#009688",
-                         "scanMode":  "curated"
-                     },
-                     {
-                         "id":  "ok-deposit",
-                         "bank":  "OK저축은행",
-                         "name":  "OK e-안심애플정기예금",
-                         "category":  "savings_bank",
-                         "categoryLabel":  "저축은행",
-                         "noCondition":  true,
-                         "compoundOption":  true,
-                         "rates":  {
-                                       "6":  {
-                                                 "base":  3.80,
-                                                 "max":  3.90
-                                             },
-                                       "12":  {
-                                                  "base":  4.20,
-                                                  "max":  4.30
-                                              },
-                                       "24":  {
-                                                  "base":  4.00,
-                                                  "max":  4.10
-                                              },
-                                       "36":  {
-                                                  "base":  3.95,
-                                                  "max":  4.05
-                                              }
-                                   },
-                         "conditions":  [
-                                            "비대면 모바일 전용 · 월복리 선택 가능",
-                                            "예금자보호 1억 원 적용"
-                                        ],
-                         "officialUrl":  "https://www.oksavingsbank.com",
-                         "badgeColor":  "#F37021",
-                         "scanMode":  "curated"
-                     },
-                     {
-                         "id":  "sbi-cider-deposit",
-                         "bank":  "SBI저축은행",
-                         "name":  "복리정기예금(사이다뱅크)",
-                         "category":  "savings_bank",
-                         "categoryLabel":  "저축은행",
-                         "noCondition":  true,
-                         "compoundOption":  true,
-                         "rates":  {
-                                       "6":  {
-                                                 "base":  3.70,
-                                                 "max":  3.70
-                                             },
-                                       "12":  {
-                                                  "base":  4.10,
-                                                  "max":  4.10
-                                              },
-                                       "24":  {
-                                                  "base":  3.90,
-                                                  "max":  3.90
-                                              },
-                                       "36":  {
-                                                  "base":  3.85,
-                                                  "max":  3.85
-                                              }
-                                   },
-                         "conditions":  [
-                                            "우대조건 없이 기본 월복리 적용",
-                                            "대형 저축은행 안정성 · 중도 일부 해지 지원"
-                                        ],
-                         "officialUrl":  "https://www.ciderbank.com",
-                         "badgeColor":  "#0066B3",
-                         "scanMode":  "curated"
-                     },
-                     {
-                         "id":  "daol-fi-deposit",
-                         "bank":  "다올저축은행",
-                         "name":  "Fi 리볼빙정기예금",
-                         "category":  "savings_bank",
-                         "categoryLabel":  "저축은행",
-                         "noCondition":  true,
-                         "compoundOption":  true,
-                         "rates":  {
-                                       "6":  {
-                                                 "base":  3.85,
-                                                 "max":  3.85
-                                             },
-                                       "12":  {
-                                                  "base":  4.30,
-                                                  "max":  4.30
-                                              },
-                                       "24":  {
-                                                  "base":  4.10,
-                                                  "max":  4.10
-                                              },
-                                       "36":  {
-                                                  "base":  4.05,
-                                                  "max":  4.05
-                                              }
-                                   },
-                         "conditions":  [
-                                            "별도 우대조건 없이 높은 12개월 기본금리 제공",
-                                            "단리·월복리 선택 가능"
-                                        ],
-                         "officialUrl":  "https://www.daolsb.com",
-                         "badgeColor":  "#E6002D",
-                         "scanMode":  "curated"
-                     }
-                 ],
-    "savings":  [
-                    {
-                        "id":  "kbank-free-saving",
-                        "bank":  "케이뱅크",
-                        "name":  "코드K 자유적금",
-                        "category":  "internet_bank",
-                        "categoryLabel":  "인터넷은행",
-                        "noCondition":  true,
-                        "maxMonthlyLimit":  10000000,
-                        "rates":  {
-                                      "6":  {
-                                                "base":  2.90,
-                                                "max":  2.90
-                                            },
-                                      "12":  {
-                                                 "base":  3,
-                                                 "max":  3
-                                             },
-                                      "24":  {
-                                                 "base":  3.10,
-                                                 "max":  3.10
-                                             },
-                                      "36":  {
-                                                 "base":  3.20,
-                                                 "max":  3.20
-                                             }
-                                  },
-                        "conditions":  [
-                                           "우대조건 없이 월 최대 1,000만 원까지 자유 적립",
-                                           "고액 월 적립 직장인에게 유리"
-                                       ],
-                        "officialUrl":  "https://www.kbanknow.com/ib20/mnu/FPMDPT050000",
-                        "badgeColor":  "#0F1E6E",
-                        "scanMode":  "live",
-                        "lastScannedAt":  "2026-12-10T00:55:53+09:00"
-                    },
-                    {
-                        "id":  "kakaobank-26weeks",
-                        "bank":  "카카오뱅크",
-                        "name":  "26주적금",
-                        "category":  "internet_bank",
-                        "categoryLabel":  "인터넷은행",
-                        "noCondition":  false,
-                        "maxMonthlyLimit":  500000,
-                        "rates":  {
-                                      "6":  {
-                                                "base":  2,
-                                                "max":  5
-                                            },
-                                      "12":  {
-                                                 "base":  2,
-                                                 "max":  5
-                                             },
-                                      "24":  {
-                                                 "base":  2,
-                                                 "max":  5
-                                             },
-                                      "36":  {
-                                                 "base":  2,
-                                                 "max":  5
-                                             }
-                                  },
-                        "conditions":  [
-                                           "매주 자동이체 연속 성공 시 우대금리 최대 +3.00%p (기본 2.00% / 최고 5.00%)",
-                                           "26주(약 6개월) 챌린지형 소액 적금"
-                                       ],
-                        "officialUrl":  "https://www.kakaobank.com/products/26weeks",
-                        "badgeColor":  "#E5C300",
-                        "scanMode":  "live",
-                        "lastScannedAt":  "2026-12-10T00:55:53+09:00"
-                    },
-                    {
-                        "id":  "tossbank-free-saving",
-                        "bank":  "토스뱅크",
-                        "name":  "토스뱅크 자유적금",
-                        "category":  "internet_bank",
-                        "categoryLabel":  "인터넷은행",
-                        "noCondition":  false,
-                        "maxMonthlyLimit":  3000000,
-                        "rates":  {
-                                      "6":  {
-                                                "base":  2.60,
-                                                "max":  4.20
-                                            },
-                                      "12":  {
-                                                 "base":  2.80,
-                                                 "max":  4.50
-                                             },
-                                      "24":  {
-                                                 "base":  2.80,
-                                                 "max":  4.30
-                                             },
-                                      "36":  {
-                                                 "base":  2.80,
-                                                 "max":  4.30
-                                             }
-                                  },
-                        "conditions":  [
-                                           "매월 자동이체 성공 시 우대금리(+1.5~1.7%p) 자동 적용",
-                                           "월 최대 300만 원 넉넉한 한도"
-                                       ],
-                        "officialUrl":  "https://www.tossbank.com",
-                        "badgeColor":  "#0064FF",
-                        "scanMode":  "curated"
-                    },
-                    {
-                        "id":  "bnk-kyongnam-saving",
-                        "bank":  "BNK경남은행",
-                        "name":  "오면우대! 하면우대! 정기적금",
-                        "category":  "tier1_bank",
-                        "categoryLabel":  "1금융권",
-                        "noCondition":  false,
-                        "maxMonthlyLimit":  500000,
-                        "rates":  {
-                                      "6":  {
-                                                "base":  3.00,
-                                                "max":  6.50
-                                            },
-                                      "12":  {
-                                                 "base":  3.20,
-                                                 "max":  7.00
-                                             },
-                                      "24":  {
-                                                 "base":  3.20,
-                                                 "max":  6.50
-                                             },
-                                      "36":  {
-                                                 "base":  3.20,
-                                                 "max":  6.50
-                                             }
-                                  },
-                        "conditions":  [
-                                           "월 최대 50만 원 한도",
-                                           "첫 거래 + 마케팅 동의 + 카드/자동이체 실적 충족 시 최고 연 7.0%"
-                                       ],
-                        "officialUrl":  "https://www.knbank.co.kr",
-                        "badgeColor":  "#D91A21",
-                        "scanMode":  "curated"
-                    },
-                    {
-                        "id":  "woori-won-saving",
-                        "bank":  "우리은행",
-                        "name":  "우리WON 특판 자유적금",
-                        "category":  "tier1_bank",
-                        "categoryLabel":  "1금융권",
-                        "noCondition":  false,
-                        "maxMonthlyLimit":  300000,
-                        "rates":  {
-                                      "6":  {
-                                                "base":  3.00,
-                                                "max":  7.50
-                                            },
-                                      "12":  {
-                                                 "base":  3.20,
-                                                 "max":  8.00
-                                             },
-                                      "24":  {
-                                                 "base":  3.20,
-                                                 "max":  6.00
-                                             },
-                                      "36":  {
-                                                 "base":  3.20,
-                                                 "max":  6.00
-                                             }
-                                  },
-                        "conditions":  [
-                                           "월 최대 30만 원 소액 한도",
-                                           "우리WON뱅킹 신규 + 통신/카드 제휴 실적 충족 시 최고금리"
-                                       ],
-                        "officialUrl":  "https://www.wooribank.com",
-                        "badgeColor":  "#0067AC",
-                        "scanMode":  "curated"
-                    },
-                    {
-                        "id":  "kb-special-saving",
-                        "bank":  "KB국민은행",
-                        "name":  "KB 특★한 적금",
-                        "category":  "tier1_bank",
-                        "categoryLabel":  "1금융권",
-                        "noCondition":  false,
-                        "maxMonthlyLimit":  300000,
-                        "rates":  {
-                                      "6":  {
-                                                "base":  2.00,
-                                                "max":  6.00
-                                            },
-                                      "12":  {
-                                                 "base":  2.00,
-                                                 "max":  6.00
-                                             },
-                                      "24":  {
-                                                 "base":  2.00,
-                                                 "max":  6.00
-                                             },
-                                      "36":  {
-                                                 "base":  2.00,
-                                                 "max":  6.00
-                                             }
-                                  },
-                        "conditions":  [
-                                           "월 최대 30만 원 한도 (1~6개월 단기 특화)",
-                                           "목표금액 달성 + 별 모으기 + 친구 추천 우대금리"
-                                       ],
-                        "officialUrl":  "https://www.kbstar.com",
-                        "badgeColor":  "#FFBC00",
-                        "scanMode":  "curated"
-                    },
-                    {
-                        "id":  "welcome-likit-saving",
-                        "bank":  "웰컴저축은행",
-                        "name":  "웰뱅 라이킷(LIKIT) 적금",
-                        "category":  "savings_bank",
-                        "categoryLabel":  "저축은행",
-                        "noCondition":  false,
-                        "maxMonthlyLimit":  300000,
-                        "rates":  {
-                                      "6":  {
-                                                "base":  2.00,
-                                                "max":  10.00
-                                            },
-                                      "12":  {
-                                                 "base":  2.00,
-                                                 "max":  14.00
-                                             },
-                                      "24":  {
-                                                 "base":  2.00,
-                                                 "max":  8.00
-                                             },
-                                      "36":  {
-                                                 "base":  2.00,
-                                                 "max":  8.00
-                                             }
-                                  },
-                        "conditions":  [
-                                           "월 최대 30만 원 한도 (12개월 기준 최고 연 14.0%)",
-                                           "제휴 롯데카드 결제계좌 지정 및 이용 실적 충족 필수 (미충족 시 기본 2.0%)"
-                                       ],
-                        "officialUrl":  "https://www.welcomebank.co.kr",
-                        "badgeColor":  "#D71920",
-                        "scanMode":  "curated"
-                    },
-                    {
-                        "id":  "yegaram-saving",
-                        "bank":  "예가람저축은행",
-                        "name":  "아이돌(iDoL) / 특판 적금",
-                        "category":  "savings_bank",
-                        "categoryLabel":  "저축은행",
-                        "noCondition":  false,
-                        "maxMonthlyLimit":  300000,
-                        "rates":  {
-                                      "6":  {
-                                                "base":  3.00,
-                                                "max":  8.00
-                                            },
-                                      "12":  {
-                                                 "base":  3.00,
-                                                 "max":  10.00
-                                             },
-                                      "24":  {
-                                                 "base":  3.00,
-                                                 "max":  7.00
-                                             },
-                                      "36":  {
-                                                 "base":  3.00,
-                                                 "max":  7.00
-                                             }
-                                  },
-                        "conditions":  [
-                                           "월 최대 30만 원 소액 한도",
-                                           "이벤트·제휴 우대조건 충족 시 최고 연 10.0% (기본 3.0%)"
-                                       ],
-                        "officialUrl":  "https://www.yegaramsb.co.kr",
-                        "badgeColor":  "#E83E8C",
-                        "scanMode":  "curated"
-                    },
-                    {
-                        "id":  "sbi-cider-saving",
-                        "bank":  "SBI저축은행",
-                        "name":  "사이다 자유적금",
-                        "category":  "savings_bank",
-                        "categoryLabel":  "저축은행",
-                        "noCondition":  true,
-                        "maxMonthlyLimit":  3000000,
-                        "rates":  {
-                                      "6":  {
-                                                "base":  3.80,
-                                                "max":  3.80
-                                            },
-                                      "12":  {
-                                                 "base":  4.20,
-                                                 "max":  4.20
-                                             },
-                                      "24":  {
-                                                 "base":  4.10,
-                                                 "max":  4.10
-                                             },
-                                      "36":  {
-                                                 "base":  4.00,
-                                                 "max":  4.00
-                                             }
-                                  },
-                        "conditions":  [
-                                           "별도 카드 실적·우대조건 없이 월 최대 300만 원까지 적립 가능",
-                                           "조건 신경 쓰기 싫은 목돈 모으기에 적합"
-                                       ],
-                        "officialUrl":  "https://www.ciderbank.com",
-                        "badgeColor":  "#0066B3",
-                        "scanMode":  "curated"
-                    },
-                    {
-                        "id":  "ok-big-saving",
-                        "bank":  "OK저축은행",
-                        "name":  "OK작심한달/정기적금",
-                        "category":  "savings_bank",
-                        "categoryLabel":  "저축은행",
-                        "noCondition":  true,
-                        "maxMonthlyLimit":  1000000,
-                        "rates":  {
-                                      "6":  {
-                                                "base":  4.00,
-                                                "max":  4.30
-                                            },
-                                      "12":  {
-                                                 "base":  4.30,
-                                                 "max":  4.60
-                                             },
-                                      "24":  {
-                                                 "base":  4.20,
-                                                 "max":  4.40
-                                             },
-                                      "36":  {
-                                                 "base":  4.10,
-                                                 "max":  4.30
-                                             }
-                                  },
-                        "conditions":  [
-                                           "월 최대 100만 원 한도",
-                                           "간편결제·마케팅 동의 등 가벼운 조건으로 우대금리 적용"
-                                       ],
-                        "officialUrl":  "https://www.oksavingsbank.com",
-                        "badgeColor":  "#F37021",
-                        "scanMode":  "curated"
-                    }
-                ]
+  "meta": {
+    "updatedAt": "2026-12-10T09:35:10+09:00",
+    "source": "curated-and-live-scanned",
+    "note": "주요 1금융권·인터넷은행·저축은행 정기예금 12종 및 적금 10종의 기간별(6/12/24/36개월) 세전 금리 데이터입니다. 카카오뱅크·케이뱅크 공개 상품은 매일 실시간 스캔되며, FINLIFE_API_KEY 설정 시 금융감독원 공식 API와도 연동됩니다."
+  },
+  "deposits": [
+    {
+      "id": "kakaobank-deposit",
+      "bank": "카카오뱅크",
+      "name": "카카오뱅크 정기예금",
+      "category": "internet_bank",
+      "categoryLabel": "인터넷은행",
+      "noCondition": true,
+      "compoundOption": false,
+      "rates": {
+        "6": {
+          "base": 3.6,
+          "max": 3.6
+        },
+        "12": {
+          "base": 3.8,
+          "max": 3.8
+        },
+        "24": {
+          "base": 3.2,
+          "max": 3.2
+        },
+        "36": {
+          "base": 3.2,
+          "max": 3.2
+        }
+      },
+      "conditions": [
+        "별도 우대조건 없음 · 1개월~36개월 일단위 만기 지정 가능",
+        "긴급출금(최대 2회) 지원"
+      ],
+      "officialUrl": "https://www.kakaobank.com/products/deposit",
+      "badgeColor": "#E5C300",
+      "scanMode": "live",
+      "lastScannedAt": "2026-12-10T09:35:10+09:00"
+    },
+    {
+      "id": "kbank-codek-deposit",
+      "bank": "케이뱅크",
+      "name": "코드K 정기예금",
+      "category": "internet_bank",
+      "categoryLabel": "인터넷은행",
+      "noCondition": true,
+      "compoundOption": false,
+      "rates": {
+        "6": {
+          "base": 3.55,
+          "max": 3.55
+        },
+        "12": {
+          "base": 3.85,
+          "max": 3.85
+        },
+        "24": {
+          "base": 3.3,
+          "max": 3.3
+        },
+        "36": {
+          "base": 3.3,
+          "max": 3.3
+        }
+      },
+      "conditions": [
+        "우대조건 없이 누구나 동일 금리 적용",
+        "가입 후 14일 이내 금리 인상 시 금리보장서비스 적용"
+      ],
+      "officialUrl": "https://www.kbanknow.com",
+      "badgeColor": "#0F1E6E",
+      "scanMode": "curated"
+    },
+    {
+      "id": "tossbank-preinterest",
+      "bank": "토스뱅크",
+      "name": "먼저 이자 받는 정기예금",
+      "category": "internet_bank",
+      "categoryLabel": "인터넷은행",
+      "noCondition": true,
+      "compoundOption": false,
+      "rates": {
+        "6": {
+          "base": 3.5,
+          "max": 3.5
+        },
+        "12": {
+          "base": 3.7,
+          "max": 3.7
+        },
+        "24": {
+          "base": 3.2,
+          "max": 3.2
+        },
+        "36": {
+          "base": 3.2,
+          "max": 3.2
+        }
+      },
+      "conditions": [
+        "가입 즉시 만기 이자를 선지급받아 재투자 가능",
+        "우대조건 없음 · 100만~10억 원 가입"
+      ],
+      "officialUrl": "https://www.tossbank.com",
+      "badgeColor": "#0064FF",
+      "scanMode": "curated"
+    },
+    {
+      "id": "sc-egreen-deposit",
+      "bank": "SC제일은행",
+      "name": "e-그린세이브예금",
+      "category": "tier1_bank",
+      "categoryLabel": "1금융권",
+      "noCondition": false,
+      "compoundOption": false,
+      "rates": {
+        "6": {
+          "base": 3.5,
+          "max": 3.85
+        },
+        "12": {
+          "base": 3.75,
+          "max": 4.15
+        },
+        "24": {
+          "base": 3.3,
+          "max": 3.6
+        },
+        "36": {
+          "base": 3.25,
+          "max": 3.55
+        }
+      },
+      "conditions": [
+        "SC제일은행 첫 거래 고객 우대(+0.2~0.3%p)",
+        "보너스 이율 이벤트 및 마케팅 동의 충족 시 최고금리"
+      ],
+      "officialUrl": "https://www.standardchartered.co.kr",
+      "badgeColor": "#0072AA",
+      "scanMode": "curated"
+    },
+    {
+      "id": "sh-first-deposit",
+      "bank": "Sh수협은행",
+      "name": "Sh첫만남우대예금",
+      "category": "tier1_bank",
+      "categoryLabel": "1금융권",
+      "noCondition": false,
+      "compoundOption": false,
+      "rates": {
+        "6": {
+          "base": 3.1,
+          "max": 3.8
+        },
+        "12": {
+          "base": 3.2,
+          "max": 4.1
+        },
+        "24": {
+          "base": 3.1,
+          "max": 3.7
+        },
+        "36": {
+          "base": 3.05,
+          "max": 3.65
+        }
+      },
+      "conditions": [
+        "수협은행 첫 거래 고객 우대(+0.8~0.9%p)",
+        "스마트폰 뱅킹 알람·마케팅 동의 충족"
+      ],
+      "officialUrl": "https://www.suhyup-bank.com",
+      "badgeColor": "#0055A5",
+      "scanMode": "curated"
+    },
+    {
+      "id": "jb-direct-deposit",
+      "bank": "전북은행",
+      "name": "JB 다이렉트예금통장",
+      "category": "tier1_bank",
+      "categoryLabel": "1금융권",
+      "noCondition": true,
+      "compoundOption": false,
+      "rates": {
+        "6": {
+          "base": 3.65,
+          "max": 3.65
+        },
+        "12": {
+          "base": 3.98,
+          "max": 3.98
+        },
+        "24": {
+          "base": 3.4,
+          "max": 3.4
+        },
+        "36": {
+          "base": 3.35,
+          "max": 3.35
+        }
+      },
+      "conditions": [
+        "별도 우대조건 없이 1금융권 최상위 기본금리 제공",
+        "비대면 전용 가입 (100만~10억 원)"
+      ],
+      "officialUrl": "https://www.jbbank.co.kr",
+      "badgeColor": "#004EA2",
+      "scanMode": "curated"
+    },
+    {
+      "id": "hana-one-deposit",
+      "bank": "하나은행",
+      "name": "하나의정기예금",
+      "category": "tier1_bank",
+      "categoryLabel": "1금융권",
+      "noCondition": true,
+      "compoundOption": false,
+      "rates": {
+        "6": {
+          "base": 3.4,
+          "max": 3.4
+        },
+        "12": {
+          "base": 3.65,
+          "max": 3.65
+        },
+        "24": {
+          "base": 3.15,
+          "max": 3.15
+        },
+        "36": {
+          "base": 3.1,
+          "max": 3.1
+        }
+      },
+      "conditions": [
+        "우대조건 없이 하나원큐 앱에서 즉시 가입",
+        "5대 시중은행 안정성"
+      ],
+      "officialUrl": "https://www.kebhana.com",
+      "badgeColor": "#008485",
+      "scanMode": "curated"
+    },
+    {
+      "id": "kb-star-deposit",
+      "bank": "KB국민은행",
+      "name": "KB Star 정기예금",
+      "category": "tier1_bank",
+      "categoryLabel": "1금융권",
+      "noCondition": true,
+      "compoundOption": false,
+      "rates": {
+        "6": {
+          "base": 3.35,
+          "max": 3.35
+        },
+        "12": {
+          "base": 3.6,
+          "max": 3.6
+        },
+        "24": {
+          "base": 3.15,
+          "max": 3.15
+        },
+        "36": {
+          "base": 3.1,
+          "max": 3.1
+        }
+      },
+      "conditions": [
+        "복잡한 실적 조건 없는 시중은행 대표 비대면 정기예금",
+        "자동 재예치 설정 가능"
+      ],
+      "officialUrl": "https://www.kbstar.com",
+      "badgeColor": "#FFBC00",
+      "scanMode": "curated"
+    },
+    {
+      "id": "acuon-deposit",
+      "bank": "애큐온저축은행",
+      "name": "플러스회전식정기예금",
+      "category": "savings_bank",
+      "categoryLabel": "저축은행",
+      "noCondition": false,
+      "compoundOption": true,
+      "rates": {
+        "6": {
+          "base": 3.85,
+          "max": 4.0
+        },
+        "12": {
+          "base": 4.25,
+          "max": 4.4
+        },
+        "24": {
+          "base": 4.1,
+          "max": 4.25
+        },
+        "36": {
+          "base": 4.05,
+          "max": 4.2
+        }
+      },
+      "conditions": [
+        "모바일 비대면 가입 + 멤버십·마케팅 동의 시 우대(+0.15%p)",
+        "단리·월복리 선택 가능"
+      ],
+      "officialUrl": "https://www.acuonsb.co.kr",
+      "badgeColor": "#009688",
+      "scanMode": "curated"
+    },
+    {
+      "id": "ok-deposit",
+      "bank": "OK저축은행",
+      "name": "OK e-안심애플정기예금",
+      "category": "savings_bank",
+      "categoryLabel": "저축은행",
+      "noCondition": true,
+      "compoundOption": true,
+      "rates": {
+        "6": {
+          "base": 3.8,
+          "max": 3.9
+        },
+        "12": {
+          "base": 4.2,
+          "max": 4.3
+        },
+        "24": {
+          "base": 4.0,
+          "max": 4.1
+        },
+        "36": {
+          "base": 3.95,
+          "max": 4.05
+        }
+      },
+      "conditions": [
+        "비대면 모바일 전용 · 월복리 선택 가능",
+        "예금자보호 1억 원 적용"
+      ],
+      "officialUrl": "https://www.oksavingsbank.com",
+      "badgeColor": "#F37021",
+      "scanMode": "curated"
+    },
+    {
+      "id": "sbi-cider-deposit",
+      "bank": "SBI저축은행",
+      "name": "복리정기예금(사이다뱅크)",
+      "category": "savings_bank",
+      "categoryLabel": "저축은행",
+      "noCondition": true,
+      "compoundOption": true,
+      "rates": {
+        "6": {
+          "base": 3.7,
+          "max": 3.7
+        },
+        "12": {
+          "base": 4.1,
+          "max": 4.1
+        },
+        "24": {
+          "base": 3.9,
+          "max": 3.9
+        },
+        "36": {
+          "base": 3.85,
+          "max": 3.85
+        }
+      },
+      "conditions": [
+        "우대조건 없이 기본 월복리 적용",
+        "대형 저축은행 안정성 · 중도 일부 해지 지원"
+      ],
+      "officialUrl": "https://www.ciderbank.com",
+      "badgeColor": "#0066B3",
+      "scanMode": "curated"
+    },
+    {
+      "id": "daol-fi-deposit",
+      "bank": "다올저축은행",
+      "name": "Fi 리볼빙정기예금",
+      "category": "savings_bank",
+      "categoryLabel": "저축은행",
+      "noCondition": true,
+      "compoundOption": true,
+      "rates": {
+        "6": {
+          "base": 3.85,
+          "max": 3.85
+        },
+        "12": {
+          "base": 4.3,
+          "max": 4.3
+        },
+        "24": {
+          "base": 4.1,
+          "max": 4.1
+        },
+        "36": {
+          "base": 4.05,
+          "max": 4.05
+        }
+      },
+      "conditions": [
+        "별도 우대조건 없이 높은 12개월 기본금리 제공",
+        "단리·월복리 선택 가능"
+      ],
+      "officialUrl": "https://www.daolsb.com",
+      "badgeColor": "#E6002D",
+      "scanMode": "curated"
+    }
+  ],
+  "savings": [
+    {
+      "id": "kbank-free-saving",
+      "bank": "케이뱅크",
+      "name": "코드K 자유적금",
+      "category": "internet_bank",
+      "categoryLabel": "인터넷은행",
+      "noCondition": true,
+      "maxMonthlyLimit": 10000000,
+      "rates": {
+        "6": {
+          "base": 2.9,
+          "max": 2.9
+        },
+        "12": {
+          "base": 3.0,
+          "max": 3.0
+        },
+        "24": {
+          "base": 3.1,
+          "max": 3.1
+        },
+        "36": {
+          "base": 3.2,
+          "max": 3.2
+        }
+      },
+      "conditions": [
+        "우대조건 없이 월 최대 1,000만 원까지 자유 적립",
+        "고액 월 적립 직장인에게 유리"
+      ],
+      "officialUrl": "https://www.kbanknow.com/ib20/mnu/FPMDPT050000",
+      "badgeColor": "#0F1E6E",
+      "scanMode": "live",
+      "lastScannedAt": "2026-12-10T09:35:10+09:00"
+    },
+    {
+      "id": "kakaobank-26weeks",
+      "bank": "카카오뱅크",
+      "name": "26주적금",
+      "category": "internet_bank",
+      "categoryLabel": "인터넷은행",
+      "noCondition": false,
+      "maxMonthlyLimit": 500000,
+      "rates": {
+        "6": {
+          "base": 2.0,
+          "max": 5.0
+        },
+        "12": {
+          "base": 2.0,
+          "max": 5.0
+        },
+        "24": {
+          "base": 2.0,
+          "max": 5.0
+        },
+        "36": {
+          "base": 2.0,
+          "max": 5.0
+        }
+      },
+      "conditions": [
+        "매주 자동이체 연속 성공 시 우대금리 최대 +3.00%p (기본 2.00% / 최고 5.00%)",
+        "26주(약 6개월) 챌린지형 소액 적금"
+      ],
+      "officialUrl": "https://www.kakaobank.com/products/26weeks",
+      "badgeColor": "#E5C300",
+      "scanMode": "live",
+      "lastScannedAt": "2026-12-10T09:35:10+09:00"
+    },
+    {
+      "id": "tossbank-free-saving",
+      "bank": "토스뱅크",
+      "name": "토스뱅크 자유적금",
+      "category": "internet_bank",
+      "categoryLabel": "인터넷은행",
+      "noCondition": false,
+      "maxMonthlyLimit": 3000000,
+      "rates": {
+        "6": {
+          "base": 2.6,
+          "max": 4.2
+        },
+        "12": {
+          "base": 2.8,
+          "max": 4.5
+        },
+        "24": {
+          "base": 2.8,
+          "max": 4.3
+        },
+        "36": {
+          "base": 2.8,
+          "max": 4.3
+        }
+      },
+      "conditions": [
+        "매월 자동이체 성공 시 우대금리(+1.5~1.7%p) 자동 적용",
+        "월 최대 300만 원 넉넉한 한도"
+      ],
+      "officialUrl": "https://www.tossbank.com",
+      "badgeColor": "#0064FF",
+      "scanMode": "curated"
+    },
+    {
+      "id": "bnk-kyongnam-saving",
+      "bank": "BNK경남은행",
+      "name": "오면우대! 하면우대! 정기적금",
+      "category": "tier1_bank",
+      "categoryLabel": "1금융권",
+      "noCondition": false,
+      "maxMonthlyLimit": 500000,
+      "rates": {
+        "6": {
+          "base": 3.0,
+          "max": 6.5
+        },
+        "12": {
+          "base": 3.2,
+          "max": 7.0
+        },
+        "24": {
+          "base": 3.2,
+          "max": 6.5
+        },
+        "36": {
+          "base": 3.2,
+          "max": 6.5
+        }
+      },
+      "conditions": [
+        "월 최대 50만 원 한도",
+        "첫 거래 + 마케팅 동의 + 카드/자동이체 실적 충족 시 최고 연 7.0%"
+      ],
+      "officialUrl": "https://www.knbank.co.kr",
+      "badgeColor": "#D91A21",
+      "scanMode": "curated"
+    },
+    {
+      "id": "woori-won-saving",
+      "bank": "우리은행",
+      "name": "우리WON 특판 자유적금",
+      "category": "tier1_bank",
+      "categoryLabel": "1금융권",
+      "noCondition": false,
+      "maxMonthlyLimit": 300000,
+      "rates": {
+        "6": {
+          "base": 3.0,
+          "max": 7.5
+        },
+        "12": {
+          "base": 3.2,
+          "max": 8.0
+        },
+        "24": {
+          "base": 3.2,
+          "max": 6.0
+        },
+        "36": {
+          "base": 3.2,
+          "max": 6.0
+        }
+      },
+      "conditions": [
+        "월 최대 30만 원 소액 한도",
+        "우리WON뱅킹 신규 + 통신/카드 제휴 실적 충족 시 최고금리"
+      ],
+      "officialUrl": "https://www.wooribank.com",
+      "badgeColor": "#0067AC",
+      "scanMode": "curated"
+    },
+    {
+      "id": "kb-special-saving",
+      "bank": "KB국민은행",
+      "name": "KB 특★한 적금",
+      "category": "tier1_bank",
+      "categoryLabel": "1금융권",
+      "noCondition": false,
+      "maxMonthlyLimit": 300000,
+      "rates": {
+        "6": {
+          "base": 2.0,
+          "max": 6.0
+        },
+        "12": {
+          "base": 2.0,
+          "max": 6.0
+        },
+        "24": {
+          "base": 2.0,
+          "max": 6.0
+        },
+        "36": {
+          "base": 2.0,
+          "max": 6.0
+        }
+      },
+      "conditions": [
+        "월 최대 30만 원 한도 (1~6개월 단기 특화)",
+        "목표금액 달성 + 별 모으기 + 친구 추천 우대금리"
+      ],
+      "officialUrl": "https://www.kbstar.com",
+      "badgeColor": "#FFBC00",
+      "scanMode": "curated"
+    },
+    {
+      "id": "welcome-likit-saving",
+      "bank": "웰컴저축은행",
+      "name": "웰뱅 라이킷(LIKIT) 적금",
+      "category": "savings_bank",
+      "categoryLabel": "저축은행",
+      "noCondition": false,
+      "maxMonthlyLimit": 300000,
+      "rates": {
+        "6": {
+          "base": 2.0,
+          "max": 10.0
+        },
+        "12": {
+          "base": 2.0,
+          "max": 14.0
+        },
+        "24": {
+          "base": 2.0,
+          "max": 8.0
+        },
+        "36": {
+          "base": 2.0,
+          "max": 8.0
+        }
+      },
+      "conditions": [
+        "월 최대 30만 원 한도 (12개월 기준 최고 연 14.0%)",
+        "제휴 롯데카드 결제계좌 지정 및 이용 실적 충족 필수 (미충족 시 기본 2.0%)"
+      ],
+      "officialUrl": "https://www.welcomebank.co.kr",
+      "badgeColor": "#D71920",
+      "scanMode": "curated"
+    },
+    {
+      "id": "yegaram-saving",
+      "bank": "예가람저축은행",
+      "name": "아이돌(iDoL) / 특판 적금",
+      "category": "savings_bank",
+      "categoryLabel": "저축은행",
+      "noCondition": false,
+      "maxMonthlyLimit": 300000,
+      "rates": {
+        "6": {
+          "base": 3.0,
+          "max": 8.0
+        },
+        "12": {
+          "base": 3.0,
+          "max": 10.0
+        },
+        "24": {
+          "base": 3.0,
+          "max": 7.0
+        },
+        "36": {
+          "base": 3.0,
+          "max": 7.0
+        }
+      },
+      "conditions": [
+        "월 최대 30만 원 소액 한도",
+        "이벤트·제휴 우대조건 충족 시 최고 연 10.0% (기본 3.0%)"
+      ],
+      "officialUrl": "https://www.yegaramsb.co.kr",
+      "badgeColor": "#E83E8C",
+      "scanMode": "curated"
+    },
+    {
+      "id": "sbi-cider-saving",
+      "bank": "SBI저축은행",
+      "name": "사이다 자유적금",
+      "category": "savings_bank",
+      "categoryLabel": "저축은행",
+      "noCondition": true,
+      "maxMonthlyLimit": 3000000,
+      "rates": {
+        "6": {
+          "base": 3.8,
+          "max": 3.8
+        },
+        "12": {
+          "base": 4.2,
+          "max": 4.2
+        },
+        "24": {
+          "base": 4.1,
+          "max": 4.1
+        },
+        "36": {
+          "base": 4.0,
+          "max": 4.0
+        }
+      },
+      "conditions": [
+        "별도 카드 실적·우대조건 없이 월 최대 300만 원까지 적립 가능",
+        "조건 신경 쓰기 싫은 목돈 모으기에 적합"
+      ],
+      "officialUrl": "https://www.ciderbank.com",
+      "badgeColor": "#0066B3",
+      "scanMode": "curated"
+    },
+    {
+      "id": "ok-big-saving",
+      "bank": "OK저축은행",
+      "name": "OK작심한달/정기적금",
+      "category": "savings_bank",
+      "categoryLabel": "저축은행",
+      "noCondition": true,
+      "maxMonthlyLimit": 1000000,
+      "rates": {
+        "6": {
+          "base": 4.0,
+          "max": 4.3
+        },
+        "12": {
+          "base": 4.3,
+          "max": 4.6
+        },
+        "24": {
+          "base": 4.2,
+          "max": 4.4
+        },
+        "36": {
+          "base": 4.1,
+          "max": 4.3
+        }
+      },
+      "conditions": [
+        "월 최대 100만 원 한도",
+        "간편결제·마케팅 동의 등 가벼운 조건으로 우대금리 적용"
+      ],
+      "officialUrl": "https://www.oksavingsbank.com",
+      "badgeColor": "#F37021",
+      "scanMode": "curated"
+    }
+  ]
 }
