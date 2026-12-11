@@ -210,32 +210,76 @@ if ($FetchLive -and (Test-Path $sourcesPath)) {
         }
     }
 
-    # C. 네이버 금융 파킹형 ETF 실시간 API 스캔
+    # C. 네이버 금융 파킹형 ETF 실시간 API 스캔 (원화 CD·KOFR·머니마켓·초단기채·통안채 전 종목 자동 발견!)
     if ($etfData -and $sources.naverEtfApi -and $sources.naverEtfApi.enabled) {
         try {
-            $etfResp = (Get-Utf8String $sources.naverEtfApi.endpoint) | ConvertFrom-Json
-            $byCode = @{}
+            $etfResp = Invoke-RestMethod -Uri $sources.naverEtfApi.endpoint -TimeoutSec 12 -Headers @{'User-Agent'='Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/126.0.0.0'}
+            $existingByCode = @{}
+            foreach ($e in $etfData.etfs) { $existingByCode[$e.ticker] = $e }
+
+            $issuerMap = @{
+                'KODEX'  = '삼성자산운용'; 'TIGER'  = '미래에셋자산운용'; 'RISE'   = 'KB자산운용'
+                'ACE'    = '한국투자신탁운용'; 'SOL'    = '신한자산운용'; 'PLUS'   = '한화자산운용'
+                '1Q'     = '하나자산운용'; 'KIWOOM' = '키움투자자산운용'; 'HANARO' = 'NH-Amundi자산운용'
+                'WON'    = '우리자산운용'; 'MIDAS'  = '마이다스에셋자산운용'; 'IBK'    = 'IBK자산운용'
+                'HK'     = '흥국자산운용'; 'TIMEFOLIO' = '타임폴리오자산운용'
+            }
+
+            $discovered = @()
             foreach ($row in $etfResp.result.etfItemList) {
-                $byCode[$row.itemcode] = $row
-            }
-            foreach ($etf in $etfData.etfs) {
-                if ($byCode.ContainsKey($etf.ticker)) {
-                    $live = $byCode[$etf.ticker]
-                    $r3m = [double]$live.threeMonthEarnRate
-                    $ann = [math]::Round(([math]::Pow(1 + ($r3m / 100.0), 4) - 1) * 100, 2)
-                    if (-not $DryRun) {
-                        $etf.nowVal = [int]$live.nowVal
-                        $etf.nav    = [double]$live.nav
-                        $etf.aumEok = [int]$live.marketSum
-                        $etf.threeMonthReturnPct = [math]::Round($r3m, 4)
-                        $etf.annualizedYieldPct  = $ann
-                        Ensure-Prop $etf 'scanMode' 'live'
-                        Ensure-Prop $etf 'lastScannedAt' $nowKst
+                $nm = [string]$row.itemname
+                $aum = [int]$row.marketSum
+                $r3m = [double]$row.threeMonthEarnRate
+                $isMatch = ($nm -match 'CD금리|KOFR|머니마켓|CD1년|초단기|통안채') -and
+                           ($nm -notmatch '미국|달러|USD|엔화|유로|일본|중국|차이나|SOFR|레버리지|인버스|액티브채권|회사채|하이일드') -and
+                           ($aum -ge 500) -and ($r3m -gt 0.2) -and ($r3m -lt 2.0)
+                if (-not $isMatch -and -not $existingByCode.ContainsKey($row.itemcode)) { continue }
+
+                $ann = [math]::Round(([math]::Pow(1 + ($r3m / 100.0), 4) - 1) * 100, 2)
+                if ($existingByCode.ContainsKey($row.itemcode)) {
+                    $curEtf = $existingByCode[$row.itemcode]
+                    $curEtf.name = $nm
+                    $curEtf.nowVal = [int]$row.nowVal
+                    $curEtf.nav    = [double]$row.nav
+                    $curEtf.aumEok = $aum
+                    $curEtf.threeMonthReturnPct = [math]::Round($r3m, 4)
+                    $curEtf.annualizedYieldPct  = $ann
+                    Ensure-Prop $curEtf 'scanMode' 'live'
+                    Ensure-Prop $curEtf 'lastScannedAt' $nowKst
+                    $discovered += $curEtf
+                } else {
+                    $prefix = ($nm -split '\s+')[0]
+                    $issuer = if ($issuerMap.ContainsKey($prefix)) { $issuerMap[$prefix] } else { $prefix }
+                    $etype = 'mmf'; $etLabel = '머니마켓'; $defaultTer = 0.05; $rNote = '초단기 국공채·CP·전단채 분산 운용 파킹형 ETF'
+                    if ($nm -match 'KOFR') {
+                        $etype = 'kofr'; $etLabel = 'KOFR'; $defaultTer = 0.03; $rNote = '한국 무위험지표금리(KOFR) 익일물 매일 복리 추종'
+                    } elseif ($nm -match 'CD금리|CD1년') {
+                        $etype = 'cd'; $etLabel = 'CD금리'; $defaultTer = 0.03; $rNote = '양도성예금증서(CD) 금리 매일 복리 추종'
+                    } elseif ($nm -match '초단기|통안채') {
+                        $etype = 'short_bond'; $etLabel = '초단기채'; $defaultTer = 0.05; $rNote = '단기 통안채·초단기 우량채권 중심 파킹형 ETF'
                     }
-                    $etfScanCount++
+                    $discovered += [pscustomobject]@{
+                        ticker              = $row.itemcode
+                        name                = $nm
+                        issuer              = $issuer
+                        type                = $etype
+                        typeLabel           = $etLabel
+                        ter                 = $defaultTer
+                        nowVal              = [int]$row.nowVal
+                        nav                 = [double]$row.nav
+                        aumEok              = $aum
+                        threeMonthReturnPct = [math]::Round($r3m, 4)
+                        annualizedYieldPct  = $ann
+                        riskNote            = $rNote
+                        officialUrl         = "https://finance.naver.com/item/main.naver?code=$($row.itemcode)"
+                        scanMode            = 'live'
+                        lastScannedAt       = $nowKst
+                    }
                 }
+                $etfScanCount++
             }
-            if (-not $DryRun -and $etfScanCount -gt 0) {
+            if (-not $DryRun -and $discovered.Count -gt 0) {
+                $etfData.etfs = @($discovered | Sort-Object -Property aumEok -Descending)
                 $etfData.meta.updatedAt = $nowKst
             }
         } catch {
@@ -296,6 +340,46 @@ if ($FetchLive -and (Test-Path $sourcesPath)) {
                     $kbSav.rates.'12'.max  = $rb
                     Ensure-Prop $kbSav 'scanMode' 'live'
                     Ensure-Prop $kbSav 'lastScannedAt' $nowKst
+                    $depositLiveCount++
+                }
+            }
+        } catch {}
+
+        try {
+            $kkFreePlain = Strip-Html (Get-Utf8String 'https://www.kakaobank.com/products/savings')
+            $kkFree = $depositData.savings | Where-Object { $_.id -eq 'kakaobank-free-saving' } | Select-Object -First 1
+            if ($kkFree) {
+                $m6  = [regex]::Match($kkFreePlain, '6개월\s*이상\s*12개월\s*미만\s*연\s*([0-9]+\.[0-9]+)%')
+                $m12 = [regex]::Match($kkFreePlain, '12개월\s*이상\s*24개월\s*미만\s*연\s*([0-9]+\.[0-9]+)%')
+                $m24 = [regex]::Match($kkFreePlain, '24개월\s*이상\s*36개월\s*미만\s*연\s*([0-9]+\.[0-9]+)%')
+                $m36 = [regex]::Match($kkFreePlain, '36개월\s*연\s*([0-9]+\.[0-9]+)%')
+                if ($m12.Success -and -not $DryRun) {
+                    if ($m6.Success)  { $r6  = [double]$m6.Groups[1].Value;  $kkFree.rates.'6'.base  = $r6;  $kkFree.rates.'6'.max  = [math]::Round($r6 + 0.2, 2) }
+                    $r12 = [double]$m12.Groups[1].Value; $kkFree.rates.'12'.base = $r12; $kkFree.rates.'12'.max = [math]::Round($r12 + 0.2, 2)
+                    if ($m24.Success) { $r24 = [double]$m24.Groups[1].Value; $kkFree.rates.'24'.base = $r24; $kkFree.rates.'24'.max = [math]::Round($r24 + 0.2, 2) }
+                    if ($m36.Success) { $r36 = [double]$m36.Groups[1].Value; $kkFree.rates.'36'.base = $r36; $kkFree.rates.'36'.max = [math]::Round($r36 + 0.2, 2) }
+                    Ensure-Prop $kkFree 'scanMode' 'live'
+                    Ensure-Prop $kkFree 'lastScannedAt' $nowKst
+                    $depositLiveCount++
+                }
+            }
+        } catch {}
+
+        try {
+            $kkM1Plain = Strip-Html (Get-Utf8String 'https://www.kakaobank.com/products/m1savings')
+            $kkM1 = $depositData.savings | Where-Object { $_.id -eq 'kakaobank-m1savings' } | Select-Object -First 1
+            if ($kkM1) {
+                $mMax  = [regex]::Match($kkM1Plain, '최고금리\s*연\s*([0-9]+\.[0-9]+)%')
+                $mBase = [regex]::Match($kkM1Plain, '기본\s*연\s*([0-9]+\.[0-9]+)%')
+                if ($mMax.Success -and $mBase.Success -and -not $DryRun) {
+                    $rb = [double]$mBase.Groups[1].Value
+                    $rm = [double]$mMax.Groups[1].Value
+                    foreach ($term in @('6','12','24','36')) {
+                        $kkM1.rates.$term.base = $rb
+                        $kkM1.rates.$term.max  = $rm
+                    }
+                    Ensure-Prop $kkM1 'scanMode' 'live'
+                    Ensure-Prop $kkM1 'lastScannedAt' $nowKst
                     $depositLiveCount++
                 }
             }

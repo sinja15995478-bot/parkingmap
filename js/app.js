@@ -296,7 +296,14 @@
       .map((item, idx) => {
         const e = item.etf;
         const c = item.calc;
-        const typeCls = e.type === 'mmf' ? 'badge-etf-mmf' : e.type === 'cd' ? 'badge-etf-cd' : 'badge-etf-kofr';
+        const typeCls =
+          e.type === 'mmf'
+            ? 'badge-etf-mmf'
+            : e.type === 'cd'
+              ? 'badge-etf-cd'
+              : e.type === 'kofr'
+                ? 'badge-etf-kofr'
+                : 'badge-nocond';
         return `
           <tr onclick="window.open('${escapeHtml(e.officialUrl)}','_blank','noopener')">
             <td><span class="rank-num ${idx < 3 ? 'top3' : ''} num">${idx + 1}</span></td>
@@ -1009,6 +1016,8 @@
       dom.footerUpdatedAt.textContent = `데이터 기준일: ${productsData.meta.updatedAt || productsData.meta.version}`;
       if (dom.tabBankCount) dom.tabBankCount.textContent = String(state.products.length);
       if (dom.tabEtfCount) dom.tabEtfCount.textContent = String(state.etfs.length);
+      const etfAllBtn = document.getElementById('etfAllCountBtn');
+      if (etfAllBtn) etfAllBtn.textContent = `전체 (${state.etfs.length})`;
 
       renderLivePromos();
       bindEvents();

@@ -52,7 +52,10 @@ def http_get_text(url: str, timeout: int = 12) -> str:
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         raw = resp.read()
-        return raw.decode("utf-8", errors="replace")
+        charset = (resp.headers.get_content_charset() or "utf-8").lower()
+        if charset in ("euc-kr", "ks_c_5601-1987", "cp949"):
+            return raw.decode("cp949", errors="replace")
+        return raw.decode(charset, errors="replace")
 
 
 def strip_html(raw_html: str) -> str:
@@ -214,24 +217,62 @@ def scan_naver_etfs(etf_data: Dict[str, Any], sources: Dict[str, Any], apply_cha
     if not cfg.get("enabled"):
         return 0
     payload = json.loads(http_get_text(cfg["endpoint"], timeout=12))
-    by_code = {row["itemcode"]: row for row in payload.get("result", {}).get("etfItemList", [])}
+    existing_by_code = {e["ticker"]: e for e in etf_data.get("etfs", [])}
+    issuer_map = {
+        "KODEX": "삼성자산운용", "TIGER": "미래에셋자산운용", "RISE": "KB자산운용",
+        "ACE": "한국투자신탁운용", "SOL": "신한자산운용", "PLUS": "한화자산운용",
+        "1Q": "하나자산운용", "KIWOOM": "키움투자자산운용", "HANARO": "NH-Amundi자산운용",
+        "WON": "우리자산운용", "MIDAS": "마이다스에셋자산운용", "IBK": "IBK자산운용",
+        "HK": "흥국자산운용", "TIMEFOLIO": "타임폴리오자산운용",
+    }
+    inc_re = re.compile(r"CD금리|KOFR|머니마켓|CD1년|초단기|통안채")
+    exc_re = re.compile(r"미국|달러|USD|엔화|유로|일본|중국|차이나|SOFR|레버리지|인버스|액티브채권|회사채|하이일드")
+
+    discovered: List[Dict[str, Any]] = []
     updated = 0
-    for etf in etf_data.get("etfs", []):
-        live = by_code.get(etf["ticker"])
-        if not live:
+    for row in payload.get("result", {}).get("etfItemList", []):
+        code = row.get("itemcode", "")
+        nm = str(row.get("itemname", ""))
+        aum = int(row.get("marketSum") or 0)
+        r3m = float(row.get("threeMonthEarnRate") or 0)
+        is_match = bool(inc_re.search(nm)) and not bool(exc_re.search(nm)) and aum >= 500 and 0.2 < r3m < 2.0
+        if not is_match and code not in existing_by_code:
             continue
-        r3m = float(live.get("threeMonthEarnRate", 0))
         ann = round(((1.0 + r3m / 100.0) ** 4 - 1.0) * 100.0, 2)
-        if apply_changes:
-            etf["nowVal"] = int(live["nowVal"])
-            etf["nav"] = float(live["nav"])
-            etf["aumEok"] = int(live["marketSum"])
-            etf["threeMonthReturnPct"] = round(r3m, 4)
-            etf["annualizedYieldPct"] = ann
-            etf["scanMode"] = "live"
-            etf["lastScannedAt"] = now_iso
+        if code in existing_by_code:
+            etf = existing_by_code[code]
+            if apply_changes:
+                etf["name"] = nm
+                etf["nowVal"] = int(row["nowVal"])
+                etf["nav"] = float(row["nav"])
+                etf["aumEok"] = aum
+                etf["threeMonthReturnPct"] = round(r3m, 4)
+                etf["annualizedYieldPct"] = ann
+                etf["scanMode"] = "live"
+                etf["lastScannedAt"] = now_iso
+            discovered.append(etf)
+        else:
+            prefix = nm.split()[0] if nm.split() else ""
+            issuer = issuer_map.get(prefix, prefix)
+            etype, elabel, dter, rnote = "mmf", "머니마켓", 0.05, "초단기 국공채·CP·전단채 분산 운용 파킹형 ETF"
+            if "KOFR" in nm:
+                etype, elabel, dter, rnote = "kofr", "KOFR", 0.03, "한국 무위험지표금리(KOFR) 익일물 매일 복리 추종"
+            elif "CD금리" in nm or "CD1년" in nm:
+                etype, elabel, dter, rnote = "cd", "CD금리", 0.03, "양도성예금증서(CD) 금리 매일 복리 추종"
+            elif "초단기" in nm or "통안채" in nm:
+                etype, elabel, dter, rnote = "short_bond", "초단기채", 0.05, "단기 통안채·초단기 우량채권 중심 파킹형 ETF"
+            discovered.append({
+                "ticker": code, "name": nm, "issuer": issuer, "type": etype, "typeLabel": elabel,
+                "ter": dter, "nowVal": int(row["nowVal"]), "nav": float(row["nav"]), "aumEok": aum,
+                "threeMonthReturnPct": round(r3m, 4), "annualizedYieldPct": ann, "riskNote": rnote,
+                "officialUrl": f"https://finance.naver.com/item/main.naver?code={code}",
+                "scanMode": "live", "lastScannedAt": now_iso,
+            })
         updated += 1
-    if apply_changes and updated > 0:
+
+    if apply_changes and discovered:
+        discovered.sort(key=lambda x: x.get("aumEok", 0), reverse=True)
+        etf_data["etfs"] = discovered
         etf_data["meta"]["updatedAt"] = now_iso
     return updated
 
@@ -286,6 +327,44 @@ def scan_live_deposits_and_savings(dep_data: Dict[str, Any], apply_changes: bool
                 kbs["rates"]["12"] = {"base": rb, "max": rb}
                 kbs["scanMode"] = "live"
                 kbs["lastScannedAt"] = now_iso
+                updated += 1
+    except Exception:  # noqa: BLE001
+        pass
+
+    try:
+        plain = strip_html(http_get_text("https://www.kakaobank.com/products/savings", timeout=12))
+        kkf = next((s for s in dep_data.get("savings", []) if s["id"] == "kakaobank-free-saving"), None)
+        if kkf:
+            m12 = re.search(r"12개월\s*이상\s*24개월\s*미만\s*연\s*([0-9]+\.[0-9]+)%", plain)
+            if m12 and apply_changes:
+                for term, pat in [
+                    ("6", r"6개월\s*이상\s*12개월\s*미만\s*연\s*([0-9]+\.[0-9]+)%"),
+                    ("12", r"12개월\s*이상\s*24개월\s*미만\s*연\s*([0-9]+\.[0-9]+)%"),
+                    ("24", r"24개월\s*이상\s*36개월\s*미만\s*연\s*([0-9]+\.[0-9]+)%"),
+                    ("36", r"36개월\s*연\s*([0-9]+\.[0-9]+)%"),
+                ]:
+                    mt = re.search(pat, plain)
+                    if mt:
+                        rv = round(float(mt.group(1)), 2)
+                        kkf["rates"][term] = {"base": rv, "max": round(rv + 0.2, 2)}
+                kkf["scanMode"] = "live"
+                kkf["lastScannedAt"] = now_iso
+                updated += 1
+    except Exception:  # noqa: BLE001
+        pass
+
+    try:
+        plain = strip_html(http_get_text("https://www.kakaobank.com/products/m1savings", timeout=12))
+        kkm = next((s for s in dep_data.get("savings", []) if s["id"] == "kakaobank-m1savings"), None)
+        if kkm:
+            mm = re.search(r"최고금리\s*연\s*([0-9]+\.[0-9]+)%", plain)
+            mb = re.search(r"기본\s*연\s*([0-9]+\.[0-9]+)%", plain)
+            if mm and mb and apply_changes:
+                rb, rm = round(float(mb.group(1)), 2), round(float(mm.group(1)), 2)
+                for term in ("6", "12", "24", "36"):
+                    kkm["rates"][term] = {"base": rb, "max": rm}
+                kkm["scanMode"] = "live"
+                kkm["lastScannedAt"] = now_iso
                 updated += 1
     except Exception:  # noqa: BLE001
         pass

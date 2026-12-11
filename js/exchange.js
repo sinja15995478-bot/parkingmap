@@ -231,7 +231,7 @@
           const r = Number(er.rates[c.code]);
           if (r > 0) c.krwPerUnit = Math.round((krwPerUsd / r) * c.unit * 100) / 100;
         });
-        dom.fxFreshnessText.textContent = '실시간 환율 반영됨 (12통화)';
+        dom.fxFreshnessText.textContent = `실시간 환율 반영됨 (${state.currencies.length}통화)`;
         buildStaticSelectors();
         renderAll();
         if (!silent) showToast('최신 실시간 환율을 불러왔습니다!');
@@ -363,7 +363,7 @@
     }
 
     const d = (fxData.meta.updatedAt || '').slice(0, 10).replace(/-/g, '.');
-    dom.fxFreshnessText.textContent = `${d} 기준 · 12통화`;
+    dom.fxFreshnessText.textContent = `${d} 기준 · ${state.currencies.length}통화`;
 
     buildStaticSelectors();
     bindEvents();
