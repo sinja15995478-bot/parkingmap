@@ -1,0 +1,72 @@
+name: Monthly Car Insurance Check (Isolated)
+
+on:
+  schedule:
+    # 매월 1일 한국시간(KST) 오전 10:00 단독 실행 (기존 일일 스캔과 완전 분리)
+    - cron: "0 1 1 * *"
+  workflow_dispatch:
+
+concurrency:
+  group: monthly-car-insurance-scan
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  monthly-car-insurance-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright & Chromium (fault-tolerant)
+        continue-on-error: true
+        run: |
+          python -m pip install --upgrade pip
+          pip install playwright
+          playwright install chromium
+
+      - name: Run monthly isolated car insurance discount monitor
+        continue-on-error: true
+        run: |
+          python scanner/monthly_car_insurance_scan.py
+
+      - name: Upload monthly check report artifact
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: car-insurance-monthly-report
+          path: scanner/car-insurance-scan-report.json
+          retention-days: 35
+          if-no-files-found: ignore
+
+      - name: Commit report only when discount drift is detected
+        continue-on-error: true
+        run: |
+          if [ ! -f scanner/car-insurance-scan-report.json ]; then
+            exit 0
+          fi
+          DRIFT=$(python -c "import json; d=json.load(open('scanner/car-insurance-scan-report.json', encoding='utf-8')); print(d.get('driftCount', 0))")
+          echo "Detected car-insurance drift count: $DRIFT"
+          if [ "$DRIFT" = "0" ]; then
+            echo "No discount drift detected. Skipping commit to save deployment quota."
+            exit 0
+          fi
+          git config user.name "parkingmap-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add scanner/car-insurance-scan-report.json
+          if git diff --cached --quiet; then
+            echo "Nothing staged to commit."
+          else
+            git commit -m "chore(car-insurance): monthly discount drift report ($DRIFT detected)"
+            git pull --rebase origin main || true
+            git push
+          fi
