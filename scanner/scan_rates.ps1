@@ -24,6 +24,7 @@ $productsPath = Join-Path $root 'data\products.json'
 $etfsPath     = Join-Path $root 'data\etfs.json'
 $depositsPath = Join-Path $root 'data\deposits.json'
 $fxPath       = Join-Path $root 'data\fx.json'
+$dividendsPath = Join-Path $root 'data\dividends.json'
 $bundlePath   = Join-Path $root 'data\products-bundle.js'
 $sourcesPath  = Join-Path $root 'scanner\sources.json'
 $reportPath   = Join-Path $root 'scanner\last-scan-report.json'
@@ -72,8 +73,14 @@ if (Test-Path $fxPath) {
     $fxData = ([System.IO.File]::ReadAllText($fxPath, [System.Text.Encoding]::UTF8)) | ConvertFrom-Json
 }
 
+$dividendsData = $null
+if (Test-Path $dividendsPath) {
+    $dividendsData = ([System.IO.File]::ReadAllText($dividendsPath, [System.Text.Encoding]::UTF8)) | ConvertFrom-Json
+}
+
 $bankScanLogs = @()
 $etfScanCount = 0
+$divEtfLiveCount = 0
 $depositLiveCount = 0
 $fxLiveCount = 0
 $livePromos   = @()
@@ -282,6 +289,28 @@ if ($FetchLive -and (Test-Path $sourcesPath)) {
                 $etfData.etfs = @($discovered | Sort-Object -Property aumEok -Descending)
                 $etfData.meta.updatedAt = $nowKst
             }
+            # C-2. 동일 API 응답에서 인기 월배당 ETF 12종 실시간 시세(현재가·NAV·순자산·3개월수익률) 동기화
+            if ($dividendsData -and $dividendsData.etfs) {
+                $rowByCode = @{}
+                foreach ($row in $etfResp.result.etfItemList) { $rowByCode[$row.itemcode] = $row }
+                foreach ($dEtf in $dividendsData.etfs) {
+                    if ($rowByCode.ContainsKey($dEtf.ticker)) {
+                        $r = $rowByCode[$dEtf.ticker]
+                        if (-not $DryRun) {
+                            $dEtf.name = [string]$r.itemname
+                            $dEtf.nowVal = [int]$r.nowVal
+                            $dEtf.nav = [double]$r.nav
+                            $dEtf.aumEok = [int]$r.marketSum
+                            $dEtf.threeMonthReturnPct = [math]::Round([double]$r.threeMonthEarnRate, 2)
+                            Ensure-Prop $dEtf 'lastScannedAt' $nowKst
+                        }
+                        $divEtfLiveCount++
+                    }
+                }
+                if (-not $DryRun -and $divEtfLiveCount -gt 0) {
+                    $dividendsData.meta.updatedAt = $nowKst
+                }
+            }
         } catch {
             Write-Warning "네이버 금융 ETF 실시간 API 스캔 실패: $($_.Exception.Message)"
         }
@@ -479,6 +508,11 @@ if (-not $DryRun) {
         [System.IO.File]::WriteAllText($fxPath, $outFxJson + "`n", $utf8NoBom)
     }
 
+    $outDivJson = if ($dividendsData) { $dividendsData | ConvertTo-Json -Depth 10 } else { 'null' }
+    if ($dividendsData) {
+        [System.IO.File]::WriteAllText($dividendsPath, $outDivJson + "`n", $utf8NoBom)
+    }
+
     $carInsPath = Join-Path $root 'data\car-insurance.json'
     $outCarInsJson = if (Test-Path $carInsPath) { [System.IO.File]::ReadAllText($carInsPath, [System.Text.Encoding]::UTF8).Trim() } else { 'null' }
 
@@ -488,6 +522,7 @@ if (-not $DryRun) {
         "window.__PARKING_ETFS__ = " + $outEtfJson.Trim() + ";`n" +
         "window.__PARKING_DEPOSITS__ = " + $outDepositJson.Trim() + ";`n" +
         "window.__PARKING_FX__ = " + $outFxJson.Trim() + ";`n" +
+        "window.__PARKING_DIVIDENDS__ = " + $outDivJson.Trim() + ";`n" +
         "window.__PARKING_CAR_INSURANCE__ = " + $outCarInsJson + ";`n"
     [System.IO.File]::WriteAllText($bundlePath, $bundleContent, $utf8NoBom)
 }
@@ -504,7 +539,7 @@ $report = [pscustomobject]@{
 }
 [System.IO.File]::WriteAllText($reportPath, ($report | ConvertTo-Json -Depth 8), $utf8NoBom)
 
-Write-Output "[OK] 파킹통장 $($data.products.Count)개 | ETF 실시간 ${etfScanCount}건 | 예금·적금 실시간 ${depositLiveCount}건 | 환율 실시간 ${fxLiveCount}통화 -> data/products-bundle.js 생성 완료"
+Write-Output "[OK] 파킹통장 $($data.products.Count)개 | 파킹ETF 실시간 ${etfScanCount}건 | 월배당ETF 실시간 ${divEtfLiveCount}건 | 예금·적금 실시간 ${depositLiveCount}건 | 환율 실시간 ${fxLiveCount}통화 -> data/products-bundle.js 생성 완료"
 foreach ($b in $bankScanLogs) {
     Write-Output "  - [은행] $($b.name): $($b.status) ($($b.detail))"
 }

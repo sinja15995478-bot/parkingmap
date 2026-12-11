@@ -63,12 +63,20 @@
       </a>
       <nav class="header-nav" aria-label="주요 메뉴">
         <a href="./">파킹통장</a>
-        <a href="./?tab=etf">파킹형 ETF</a>
-        <a href="deposit.html">예금 · 적금</a>
-        <a href="loan.html" style="color:var(--brand);">대출 계산기</a>
-        <a href="exchange.html">환율 계산기</a>
+        <div class="nav-dropdown">
+          <a href="./?tab=etf" class="nav-dropdown-trigger">파킹형 ETF <span class="nav-caret">▾</span></a>
+          <div class="nav-dropdown-menu">
+            <a href="./?tab=etf">파킹형 ETF (CD·KOFR)</a>
+            <a href="dividend.html">월배당 ETF 계산기</a>
+          </div>
+        </div>
+        <a href="deposit.html">예금·적금</a>
+        <a href="loan.html" style="color:var(--brand);">대출</a>
+        <a href="exchange.html">환율</a>
+        <a href="salary.html">연봉·퇴직금</a>
+        <a href="realestate.html">전세·월세</a>
         <a href="car-insurance.html">자동차보험</a>
-        <a href="guide/">심층 가이드</a>
+        <a href="guide/">가이드</a>
       </nav>
       <div class="header-actions">
         <a href="./" class="btn-outline">파킹통장 비교</a>

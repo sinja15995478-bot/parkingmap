@@ -313,6 +313,15 @@ if (Test-Path (Join-Path $root 'exchange.html')) {
 if (Test-Path (Join-Path $root 'car-insurance.html')) {
     $sitemapEntries.Add("  <url><loc>$siteUrl/car-insurance.html</loc><lastmod>$dateYmd</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>")
 }
+if (Test-Path (Join-Path $root 'salary.html')) {
+    $sitemapEntries.Add("  <url><loc>$siteUrl/salary.html</loc><lastmod>$dateYmd</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>")
+}
+if (Test-Path (Join-Path $root 'realestate.html')) {
+    $sitemapEntries.Add("  <url><loc>$siteUrl/realestate.html</loc><lastmod>$dateYmd</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>")
+}
+if (Test-Path (Join-Path $root 'dividend.html')) {
+    $sitemapEntries.Add("  <url><loc>$siteUrl/dividend.html</loc><lastmod>$dateYmd</lastmod><changefreq>daily</changefreq><priority>0.95</priority></url>")
+}
 
 foreach ($item in $cfg.amounts) {
     $amt        = [long]$item.amount
@@ -448,12 +457,20 @@ foreach ($item in $cfg.amounts) {
       <a href="../" class="brand"><span class="brand-mark">P</span><span>파킹맵</span></a>
       <nav class="header-nav">
         <a href="../?amount=$amt&amp;k=$k" class="nav-active">파킹통장</a>
-        <a href="../?amount=$amt&amp;tab=etf">파킹형 ETF</a>
-        <a href="../deposit.html">예금 · 적금</a>
-        <a href="../loan.html">대출 계산기</a>
-        <a href="../exchange.html">환율 계산기</a>
+        <div class="nav-dropdown">
+          <a href="../?amount=$amt&amp;tab=etf" class="nav-dropdown-trigger">파킹형 ETF <span class="nav-caret">▾</span></a>
+          <div class="nav-dropdown-menu">
+            <a href="../?amount=$amt&amp;tab=etf">파킹형 ETF (CD·KOFR)</a>
+            <a href="../dividend.html">월배당 ETF 계산기</a>
+          </div>
+        </div>
+        <a href="../deposit.html">예금·적금</a>
+        <a href="../loan.html">대출</a>
+        <a href="../exchange.html">환율</a>
+        <a href="../salary.html">연봉·퇴직금</a>
+        <a href="../realestate.html">전세·월세</a>
         <a href="../car-insurance.html">자동차보험</a>
-        <a href="../guide/">심층 가이드</a>
+        <a href="../guide/">가이드</a>
       </nav>
       <div class="header-actions">
         <a href="../?amount=$amt&amp;k=$k" class="btn-primary" style="padding:8px 14px;font-size:0.84rem;">내 금액 직접 계산하기</a>
@@ -730,11 +747,20 @@ if (Test-Path $fxJsonPath) {
       <a href="../" class="brand"><span class="brand-mark">P</span><span>파킹맵</span></a>
       <nav class="header-nav">
         <a href="../">파킹통장</a>
-        <a href="../deposit.html">예금 · 적금</a>
-        <a href="../loan.html">대출 계산기</a>
-        <a href="../exchange.html" style="color:var(--brand);">환율 계산기</a>
+        <div class="nav-dropdown">
+          <a href="../?tab=etf" class="nav-dropdown-trigger">파킹형 ETF <span class="nav-caret">▾</span></a>
+          <div class="nav-dropdown-menu">
+            <a href="../?tab=etf">파킹형 ETF (CD·KOFR)</a>
+            <a href="../dividend.html">월배당 ETF 계산기</a>
+          </div>
+        </div>
+        <a href="../deposit.html">예금·적금</a>
+        <a href="../loan.html">대출</a>
+        <a href="../exchange.html" style="color:var(--brand);">환율</a>
+        <a href="../salary.html">연봉·퇴직금</a>
+        <a href="../realestate.html">전세·월세</a>
         <a href="../car-insurance.html">자동차보험</a>
-        <a href="../guide/">심층 가이드</a>
+        <a href="../guide/">가이드</a>
       </nav>
       <div class="header-actions">
         <a href="../exchange.html?cur=$($cur.code)" class="btn-primary" style="padding:8px 14px;font-size:0.84rem;">직접 금액 계산하기</a>

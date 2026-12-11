@@ -29,6 +29,7 @@ PRODUCTS_PATH = ROOT / "data" / "products.json"
 ETFS_PATH = ROOT / "data" / "etfs.json"
 DEPOSITS_PATH = ROOT / "data" / "deposits.json"
 FX_PATH = ROOT / "data" / "fx.json"
+DIVIDENDS_PATH = ROOT / "data" / "dividends.json"
 BUNDLE_PATH = ROOT / "data" / "products-bundle.js"
 SOURCES_PATH = ROOT / "scanner" / "sources.json"
 REPORT_PATH = ROOT / "scanner" / "last-scan-report.json"
@@ -212,7 +213,7 @@ def scan_naver_promos(sources: Dict[str, Any], now_iso: str) -> List[Dict[str, A
     return promos
 
 
-def scan_naver_etfs(etf_data: Dict[str, Any], sources: Dict[str, Any], apply_changes: bool, now_iso: str) -> int:
+def scan_naver_etfs(etf_data: Dict[str, Any], sources: Dict[str, Any], apply_changes: bool, now_iso: str, div_data: Optional[Dict[str, Any]] = None) -> int:
     cfg = sources.get("naverEtfApi", {})
     if not cfg.get("enabled"):
         return 0
@@ -274,6 +275,23 @@ def scan_naver_etfs(etf_data: Dict[str, Any], sources: Dict[str, Any], apply_cha
         discovered.sort(key=lambda x: x.get("aumEok", 0), reverse=True)
         etf_data["etfs"] = discovered
         etf_data["meta"]["updatedAt"] = now_iso
+
+    if div_data and div_data.get("etfs"):
+        row_by_code = {r.get("itemcode", ""): r for r in payload.get("result", {}).get("etfItemList", [])}
+        div_updated = 0
+        for detf in div_data["etfs"]:
+            row = row_by_code.get(detf.get("ticker", ""))
+            if row:
+                if apply_changes:
+                    detf["name"] = str(row.get("itemname", detf["name"]))
+                    detf["nowVal"] = int(row["nowVal"])
+                    detf["nav"] = float(row["nav"])
+                    detf["aumEok"] = int(row.get("marketSum") or 0)
+                    detf["threeMonthReturnPct"] = round(float(row.get("threeMonthEarnRate") or 0), 2)
+                    detf["lastScannedAt"] = now_iso
+                div_updated += 1
+        if apply_changes and div_updated > 0:
+            div_data["meta"]["updatedAt"] = now_iso
     return updated
 
 
@@ -397,7 +415,7 @@ def scan_live_fx(fx_data: Dict[str, Any], apply_changes: bool, now_iso: str) -> 
     return updated
 
 
-def write_bundle_js(products_data: Dict[str, Any], etf_data: Optional[Dict[str, Any]], dep_data: Optional[Dict[str, Any]], fx_data: Optional[Dict[str, Any]]) -> None:
+def write_bundle_js(products_data: Dict[str, Any], etf_data: Optional[Dict[str, Any]], dep_data: Optional[Dict[str, Any]], fx_data: Optional[Dict[str, Any]], div_data: Optional[Dict[str, Any]] = None) -> None:
     car_ins_path = ROOT / "data" / "car-insurance.json"
     car_ins_data = json.loads(car_ins_path.read_text(encoding="utf-8")) if car_ins_path.exists() else None
     banner = (
@@ -410,6 +428,7 @@ def write_bundle_js(products_data: Dict[str, Any], etf_data: Optional[Dict[str, 
         + "window.__PARKING_ETFS__ = " + json.dumps(etf_data, ensure_ascii=False, indent=2) + ";\n"
         + "window.__PARKING_DEPOSITS__ = " + json.dumps(dep_data, ensure_ascii=False, indent=2) + ";\n"
         + "window.__PARKING_FX__ = " + json.dumps(fx_data, ensure_ascii=False, indent=2) + ";\n"
+        + "window.__PARKING_DIVIDENDS__ = " + json.dumps(div_data, ensure_ascii=False, indent=2) + ";\n"
         + "window.__PARKING_CAR_INSURANCE__ = " + json.dumps(car_ins_data, ensure_ascii=False, indent=2) + ";\n"
     )
     BUNDLE_PATH.write_text(js_content, encoding="utf-8")
@@ -426,6 +445,7 @@ def main() -> int:
     etf_data = json.loads(ETFS_PATH.read_text(encoding="utf-8")) if ETFS_PATH.exists() else None
     dep_data = json.loads(DEPOSITS_PATH.read_text(encoding="utf-8")) if DEPOSITS_PATH.exists() else None
     fx_data = json.loads(FX_PATH.read_text(encoding="utf-8")) if FX_PATH.exists() else None
+    div_data = json.loads(DIVIDENDS_PATH.read_text(encoding="utf-8")) if DIVIDENDS_PATH.exists() else None
     sources = json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
 
     errors = validate_dataset(data)
@@ -457,7 +477,7 @@ def main() -> int:
             data["meta"]["livePromos"] = promos
 
         if etf_data:
-            report["etfLiveCount"] = scan_naver_etfs(etf_data, sources, not args.dry_run, now_iso)
+            report["etfLiveCount"] = scan_naver_etfs(etf_data, sources, not args.dry_run, now_iso, div_data=div_data)
         if dep_data:
             report["depositLiveCount"] = scan_live_deposits_and_savings(dep_data, not args.dry_run, now_iso)
         if fx_data:
@@ -477,7 +497,9 @@ def main() -> int:
             DEPOSITS_PATH.write_text(json.dumps(dep_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         if fx_data:
             FX_PATH.write_text(json.dumps(fx_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        write_bundle_js(data, etf_data, dep_data, fx_data)
+        if div_data:
+            DIVIDENDS_PATH.write_text(json.dumps(div_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        write_bundle_js(data, etf_data, dep_data, fx_data, div_data)
 
     REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"[OK] 파킹통장 {len(data['products'])}개 | ETF 실시간 {report['etfLiveCount']}개 스캔 완료")

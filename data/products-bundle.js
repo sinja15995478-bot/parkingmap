@@ -3,7 +3,7 @@
 window.__PARKING_DATA__ = {
     "meta":  {
                  "version":  "2026.12.09",
-                 "updatedAt":  "2026-12-11T10:46:11+09:00",
+                 "updatedAt":  "2026-12-11T12:30:04+09:00",
                  "source":  "curated-and-scanned",
                  "depositProtectionLimit":  100000000,
                  "depositProtectionNote":  "2025년 9월 1일부터 은행·저축은행·상호금융 예금자보호한도가 1인당 금융사별 원리금 합산 1억 원으로 상향 적용되었습니다.",
@@ -16,7 +16,7 @@ window.__PARKING_DATA__ = {
                                         "title":  "광주은행 매일이자Wa파킹통장",
                                         "rateText":  "연 2.50 ~ 7.00%",
                                         "description":  "세전,이벤트우대금리포함,30만원이하최고금리",
-                                        "scannedAt":  "2026-12-11T10:46:11+09:00"
+                                        "scannedAt":  "2026-12-11T12:30:04+09:00"
                                     }
                                 ]
              },
@@ -488,7 +488,7 @@ window.__PARKING_DATA__ = {
                          "officialUrl":  "https://www.kbanknow.com",
                          "badgeColor":  "#0F1E6E",
                          "scanMode":  "live",
-                         "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                         "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                      },
                      {
                          "id":  "kakaobank-safebox",
@@ -530,7 +530,7 @@ window.__PARKING_DATA__ = {
                          "officialUrl":  "https://www.kakaobank.com",
                          "badgeColor":  "#E5C300",
                          "scanMode":  "live",
-                         "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                         "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                      },
                      {
                          "id":  "tossbank-account",
@@ -1691,7 +1691,7 @@ window.__PARKING_DATA__ = {
 };
 window.__PARKING_ETFS__ = {
     "meta":  {
-                 "updatedAt":  "2026-12-11T10:46:11+09:00",
+                 "updatedAt":  "2026-12-11T12:30:04+09:00",
                  "source":  "naver-finance-etf-api",
                  "note":  "네이버 금융 실시간 ETF API의 3개월 기준가(NAV) 수익률을 연 복리 환산한 참고 수치입니다. ETF 기준가 수익률에는 운용 총보수(TER)가 이미 차감 반영되어 있으며, 실제 수익은 시장 금리 변동에 따라 달라집니다.",
                  "isaTaxFreeNormal":  2000000,
@@ -1706,15 +1706,15 @@ window.__PARKING_ETFS__ = {
                      "type":  "mmf",
                      "typeLabel":  "머니마켓",
                      "ter":  0.05,
-                     "nowVal":  106470,
+                     "nowVal":  106472,
                      "nav":  106482,
-                     "aumEok":  125058,
+                     "aumEok":  125060,
                      "threeMonthReturnPct":  0.9243,
                      "annualizedYieldPct":  3.75,
                      "riskNote":  "초단기 국공채·CP·전단채 분산 운용 (국내 최대 머니마켓 ETF)",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=488770",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                  },
                  {
                      "ticker":  "459580",
@@ -1731,7 +1731,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "CD 91일물 금리를 매일 복리 반영 · 초대형 유동성 (주당 단가 약 107만 원)",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=459580",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                  },
                  {
                      "ticker":  "0043B0",
@@ -1748,7 +1748,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "저보수 액티브 초단기채·CP 포트폴리오로 CD/KOFR 대비 초과수익 추구",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=0043B0",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                  },
                  {
                      "ticker":  "423160",
@@ -1758,14 +1758,14 @@ window.__PARKING_ETFS__ = {
                      "typeLabel":  "KOFR",
                      "ter":  0.05,
                      "nowVal":  110790,
-                     "nav":  110751,
+                     "nav":  110779,
                      "aumEok":  37732,
                      "threeMonthReturnPct":  0.7883,
                      "annualizedYieldPct":  3.19,
                      "riskNote":  "한국 무위험지표금리(국채·통안증권 익일물 RP) 추종 · 초저변동성",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=423160",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                  },
                  {
                      "ticker":  "357870",
@@ -1774,15 +1774,15 @@ window.__PARKING_ETFS__ = {
                      "type":  "cd",
                      "typeLabel":  "CD금리",
                      "ter":  0.03,
-                     "nowVal":  58320,
+                     "nowVal":  58325,
                      "nav":  58321,
-                     "aumEok":  36956,
+                     "aumEok":  36959,
                      "threeMonthReturnPct":  0.8187,
                      "annualizedYieldPct":  3.32,
                      "riskNote":  "CD 91일물 추종 · 1주 약 5.8만 원으로 소액 분할 매수에 유리",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=357870",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                  },
                  {
                      "ticker":  "455890",
@@ -1791,15 +1791,15 @@ window.__PARKING_ETFS__ = {
                      "type":  "mmf",
                      "typeLabel":  "머니마켓",
                      "ter":  0.05,
-                     "nowVal":  56045,
+                     "nowVal":  56042,
                      "nav":  56049,
-                     "aumEok":  33225,
+                     "aumEok":  33223,
                      "threeMonthReturnPct":  0.9185,
                      "annualizedYieldPct":  3.72,
                      "riskNote":  "국내 1세대 머니마켓 액티브 ETF, 유동성 우수",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=455890",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                  },
                  {
                      "ticker":  "481050",
@@ -1808,7 +1808,7 @@ window.__PARKING_ETFS__ = {
                      "type":  "cd",
                      "typeLabel":  "CD금리",
                      "ter":  0.03,
-                     "nowVal":  1022862,
+                     "nowVal":  1022860,
                      "nav":  1022892,
                      "aumEok":  27195,
                      "threeMonthReturnPct":  0.9187,
@@ -1816,7 +1816,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "양도성예금증서(CD) 금리 매일 복리 추종",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=481050",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                  },
                  {
                      "ticker":  "449170",
@@ -1825,15 +1825,15 @@ window.__PARKING_ETFS__ = {
                      "type":  "kofr",
                      "typeLabel":  "KOFR",
                      "ter":  0.03,
-                     "nowVal":  110745,
-                     "nav":  110700,
-                     "aumEok":  22585,
+                     "nowVal":  110740,
+                     "nav":  110740,
+                     "aumEok":  22584,
                      "threeMonthReturnPct":  0.7757,
                      "annualizedYieldPct":  3.14,
                      "riskNote":  "KOFR 익일물 금리 매일 복리 반영 · 총보수 연 0.03%",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=449170",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                  },
                  {
                      "ticker":  "477080",
@@ -1842,15 +1842,15 @@ window.__PARKING_ETFS__ = {
                      "type":  "cd",
                      "typeLabel":  "CD금리",
                      "ter":  0.02,
-                     "nowVal":  108440,
+                     "nowVal":  108450,
                      "nav":  108449,
-                     "aumEok":  16301,
+                     "aumEok":  16302,
                      "threeMonthReturnPct":  0.8088,
                      "annualizedYieldPct":  3.27,
                      "riskNote":  "CD 91일물 금리 추종 · 1주 약 10.8만 원",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=477080",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                  },
                  {
                      "ticker":  "157450",
@@ -1859,7 +1859,7 @@ window.__PARKING_ETFS__ = {
                      "type":  "short_bond",
                      "typeLabel":  "초단기채",
                      "ter":  0.05,
-                     "nowVal":  110800,
+                     "nowVal":  110795,
                      "nav":  110801,
                      "aumEok":  12796,
                      "threeMonthReturnPct":  0.7127,
@@ -1867,7 +1867,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "단기 통안채·초단기 우량채권 중심 파킹형 ETF",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=157450",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                  },
                  {
                      "ticker":  "475630",
@@ -1884,7 +1884,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "양도성예금증서(CD) 금리 매일 복리 추종",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=475630",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                  },
                  {
                      "ticker":  "487340",
@@ -1893,7 +1893,7 @@ window.__PARKING_ETFS__ = {
                      "type":  "mmf",
                      "typeLabel":  "머니마켓",
                      "ter":  0.05,
-                     "nowVal":  102515,
+                     "nowVal":  102512,
                      "nav":  102513,
                      "aumEok":  11752,
                      "threeMonthReturnPct":  0.9736,
@@ -1901,7 +1901,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "단기채·CP 적극 편입으로 높은 단기 수익률 추구",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=487340",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                  },
                  {
                      "ticker":  "469830",
@@ -1918,7 +1918,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "단기 통안채·초단기 우량채권 중심 파킹형 ETF",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=469830",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                  },
                  {
                      "ticker":  "479520",
@@ -1927,15 +1927,15 @@ window.__PARKING_ETFS__ = {
                      "type":  "kofr",
                      "typeLabel":  "KOFR",
                      "ter":  0.03,
-                     "nowVal":  107287,
-                     "nav":  107249,
-                     "aumEok":  9932,
+                     "nowVal":  107285,
+                     "nav":  107288,
+                     "aumEok":  9931,
                      "threeMonthReturnPct":  0.7749,
                      "annualizedYieldPct":  3.14,
                      "riskNote":  "한국 무위험지표금리(KOFR) 익일물 매일 복리 추종",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=479520",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                  },
                  {
                      "ticker":  "477050",
@@ -1952,7 +1952,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "초단기 국공채·CP·전단채 분산 운용 파킹형 ETF",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=477050",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                  },
                  {
                      "ticker":  "479080",
@@ -1961,15 +1961,15 @@ window.__PARKING_ETFS__ = {
                      "type":  "mmf",
                      "typeLabel":  "머니마켓",
                      "ter":  0.05,
-                     "nowVal":  52775,
+                     "nowVal":  52780,
                      "nav":  52780,
-                     "aumEok":  7482,
+                     "aumEok":  7483,
                      "threeMonthReturnPct":  0.9197,
                      "annualizedYieldPct":  3.73,
                      "riskNote":  "초단기 국공채·CP·전단채 분산 운용 파킹형 ETF",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=479080",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                  },
                  {
                      "ticker":  "0232A0",
@@ -1986,7 +1986,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "초단기 국공채·CP·전단채 분산 운용 파킹형 ETF",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=0232A0",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                  },
                  {
                      "ticker":  "499660",
@@ -2003,7 +2003,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "양도성예금증서(CD) 금리 매일 복리 추종",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=499660",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                  },
                  {
                      "ticker":  "497880",
@@ -2012,7 +2012,7 @@ window.__PARKING_ETFS__ = {
                      "type":  "cd",
                      "typeLabel":  "CD금리",
                      "ter":  0.03,
-                     "nowVal":  50097,
+                     "nowVal":  50095,
                      "nav":  50101,
                      "aumEok":  3319,
                      "threeMonthReturnPct":  0.9729,
@@ -2020,7 +2020,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "양도성예금증서(CD) 금리 매일 복리 추종",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=497880",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                  },
                  {
                      "ticker":  "190620",
@@ -2037,7 +2037,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "단기 통안채·초단기 우량채권 중심 파킹형 ETF",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=190620",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                  },
                  {
                      "ticker":  "476450",
@@ -2054,7 +2054,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "초단기 국공채·CP·전단채 분산 운용 파킹형 ETF",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=476450",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                  },
                  {
                      "ticker":  "196230",
@@ -2063,7 +2063,7 @@ window.__PARKING_ETFS__ = {
                      "type":  "short_bond",
                      "typeLabel":  "초단기채",
                      "ter":  0.05,
-                     "nowVal":  117805,
+                     "nowVal":  117810,
                      "nav":  117825,
                      "aumEok":  2192,
                      "threeMonthReturnPct":  0.6881,
@@ -2071,7 +2071,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "단기 통안채·초단기 우량채권 중심 파킹형 ETF",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=196230",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                  },
                  {
                      "ticker":  "486830",
@@ -2080,7 +2080,7 @@ window.__PARKING_ETFS__ = {
                      "type":  "mmf",
                      "typeLabel":  "머니마켓",
                      "ter":  0.05,
-                     "nowVal":  53815,
+                     "nowVal":  53810,
                      "nav":  53818,
                      "aumEok":  2160,
                      "threeMonthReturnPct":  0.8999,
@@ -2088,7 +2088,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "초단기 국공채·CP·전단채 분산 운용 파킹형 ETF",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=486830",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                  },
                  {
                      "ticker":  "458210",
@@ -2097,7 +2097,7 @@ window.__PARKING_ETFS__ = {
                      "type":  "cd",
                      "typeLabel":  "CD금리",
                      "ter":  0.03,
-                     "nowVal":  111610,
+                     "nowVal":  111600,
                      "nav":  111562,
                      "aumEok":  2001,
                      "threeMonthReturnPct":  0.8221,
@@ -2105,7 +2105,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "양도성예금증서(CD) 금리 매일 복리 추종",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=458210",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                  },
                  {
                      "ticker":  "0221V0",
@@ -2114,7 +2114,7 @@ window.__PARKING_ETFS__ = {
                      "type":  "short_bond",
                      "typeLabel":  "초단기채",
                      "ter":  0.05,
-                     "nowVal":  101505,
+                     "nowVal":  101502,
                      "nav":  101497,
                      "aumEok":  1490,
                      "threeMonthReturnPct":  0.9199,
@@ -2122,7 +2122,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "단기 통안채·초단기 우량채권 중심 파킹형 ETF",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=0221V0",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                  },
                  {
                      "ticker":  "484890",
@@ -2139,7 +2139,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "초단기 국공채·CP·전단채 분산 운용 파킹형 ETF",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=484890",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                  },
                  {
                      "ticker":  "491610",
@@ -2156,7 +2156,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "양도성예금증서(CD) 금리 매일 복리 추종",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=491610",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                  },
                  {
                      "ticker":  "491230",
@@ -2173,7 +2173,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "초단기 국공채·CP·전단채 분산 운용 파킹형 ETF",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=491230",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                  },
                  {
                      "ticker":  "458030",
@@ -2190,7 +2190,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "초단기 국공채·CP·전단채 분산 운용 파킹형 ETF",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=458030",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                  },
                  {
                      "ticker":  "0113P0",
@@ -2207,13 +2207,13 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "초단기 국공채·CP·전단채 분산 운용 파킹형 ETF",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=0113P0",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                  }
              ]
 };
 window.__PARKING_DEPOSITS__ = {
     "meta":  {
-                 "updatedAt":  "2026-12-11T10:46:11+09:00",
+                 "updatedAt":  "2026-12-11T12:30:04+09:00",
                  "source":  "curated-and-live-scanned",
                  "note":  "주요 1금융권·인터넷은행·저축은행 정기예금 12종 및 적금 10종의 기간별(6/12/24/36개월) 세전 금리 데이터입니다. 카카오뱅크·케이뱅크 공개 상품은 매일 실시간 스캔되며, FINLIFE_API_KEY 설정 시 금융감독원 공식 API와도 연동됩니다."
              },
@@ -2251,7 +2251,7 @@ window.__PARKING_DEPOSITS__ = {
                          "officialUrl":  "https://www.kakaobank.com/products/deposit",
                          "badgeColor":  "#E5C300",
                          "scanMode":  "live",
-                         "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                         "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                      },
                      {
                          "id":  "kbank-codek-deposit",
@@ -2662,7 +2662,7 @@ window.__PARKING_DEPOSITS__ = {
                         "officialUrl":  "https://www.kbanknow.com/ib20/mnu/FPMDPT050000",
                         "badgeColor":  "#0F1E6E",
                         "scanMode":  "live",
-                        "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                        "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                     },
                     {
                         "id":  "kakaobank-26weeks",
@@ -2697,7 +2697,7 @@ window.__PARKING_DEPOSITS__ = {
                         "officialUrl":  "https://www.kakaobank.com/products/26weeks",
                         "badgeColor":  "#E5C300",
                         "scanMode":  "live",
-                        "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                        "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                     },
                     {
                         "id":  "tossbank-free-saving",
@@ -3004,7 +3004,7 @@ window.__PARKING_DEPOSITS__ = {
                         "officialUrl":  "https://www.kakaobank.com/products/savings",
                         "badgeColor":  "#E5C300",
                         "scanMode":  "live",
-                        "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                        "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                     },
                     {
                         "id":  "kakaobank-m1savings",
@@ -3039,13 +3039,13 @@ window.__PARKING_DEPOSITS__ = {
                         "officialUrl":  "https://www.kakaobank.com/products/m1savings",
                         "badgeColor":  "#E5C300",
                         "scanMode":  "live",
-                        "lastScannedAt":  "2026-12-11T10:46:11+09:00"
+                        "lastScannedAt":  "2026-12-11T12:30:04+09:00"
                     }
                 ]
 };
 window.__PARKING_FX__ = {
     "meta":  {
-                 "updatedAt":  "2026-12-11T10:46:11+09:00",
+                 "updatedAt":  "2026-12-11T12:30:04+09:00",
                  "source":  "open.er-api.com",
                  "note":  "국제 시장 기준 환율(매매기준율 근사치)을 매일 2회(08:30·16:30 KST) 자동 스캔하며, 계산기에서 실시간 새로고침을 지원합니다. 실제 은행·카드사 결제 환율은 고시 회차 및 우대율에 따라 소폭 차이가 날 수 있습니다.",
                  "sourceUpdatedUtc":  "Fri, 11 Dec 2026 00:02:31 +0000"
@@ -3218,6 +3218,196 @@ window.__PARKING_FX__ = {
                            "flag":  "🇦🇪"
                        }
                    ]
+};
+window.__PARKING_DIVIDENDS__ = {
+    "meta":  {
+                 "version":  "2026.12.11",
+                 "updatedAt":  "2026-12-11T12:30:04+09:00",
+                 "source":  "naver-finance-etf-live",
+                 "disclaimer":  "국내 상장 인기 월배당 ETF의 실시간 시세(현재가·NAV·순자산)와 참고 연 분배율 기준 모의 계산입니다. 주식·ETF는 실적배당형 상품으로 원금 손실이 발생할 수 있으며 예금자보호 대상이 아닙니다. 분배금률은 시장 상황에 따라 변동될 수 있으며 본 정보는 투자 권유가 아닙니다."
+             },
+    "etfs":  [
+                 {
+                     "ticker":  "458730",
+                     "name":  "TIGER 미국배당다우존스",
+                     "issuer":  "미래에셋자산운용",
+                     "category":  "배당성장 (한국판 SCHD)",
+                     "estDividendYieldPct":  3.6,
+                     "estDividendGrowthPct":  7.0,
+                     "nowVal":  14560,
+                     "nav":  14565,
+                     "aumEok":  45682,
+                     "threeMonthReturnPct":  2.63,
+                     "note":  "미국 배당성장주 100종목 분산 투자, 매월 분배금 지급",
+                     "naverUrl":  "https://finance.naver.com/item/main.naver?code=458730",
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
+                 },
+                 {
+                     "ticker":  "446720",
+                     "name":  "SOL 미국배당다우존스",
+                     "issuer":  "신한자산운용",
+                     "category":  "배당성장 (한국판 SCHD)",
+                     "estDividendYieldPct":  3.6,
+                     "estDividendGrowthPct":  7.0,
+                     "nowVal":  13330,
+                     "nav":  13347,
+                     "aumEok":  10464,
+                     "threeMonthReturnPct":  2.49,
+                     "note":  "국내 최초 월배당 미국배당다우존스 ETF",
+                     "naverUrl":  "https://finance.naver.com/item/main.naver?code=446720",
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
+                 },
+                 {
+                     "ticker":  "402970",
+                     "name":  "ACE 미국배당다우존스",
+                     "issuer":  "한국투자신탁운용",
+                     "category":  "배당성장 (한국판 SCHD)",
+                     "estDividendYieldPct":  3.6,
+                     "estDividendGrowthPct":  7.0,
+                     "nowVal":  14820,
+                     "nav":  14829,
+                     "aumEok":  9840,
+                     "threeMonthReturnPct":  2.63,
+                     "note":  "장기 배당성장 추구 미국배당다우존스 추종",
+                     "naverUrl":  "https://finance.naver.com/item/main.naver?code=402970",
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
+                 },
+                 {
+                     "ticker":  "489250",
+                     "name":  "KODEX 미국배당다우존스",
+                     "issuer":  "삼성자산운용",
+                     "category":  "배당성장 (한국판 SCHD)",
+                     "estDividendYieldPct":  3.6,
+                     "estDividendGrowthPct":  7.0,
+                     "nowVal":  12560,
+                     "nav":  12562,
+                     "aumEok":  6180,
+                     "threeMonthReturnPct":  2.66,
+                     "note":  "매월 중순 분배금 지급으로 월초 상품과 조합 가능",
+                     "naverUrl":  "https://finance.naver.com/item/main.naver?code=489250",
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
+                 },
+                 {
+                     "ticker":  "161510",
+                     "name":  "PLUS 고배당주",
+                     "issuer":  "한화자산운용",
+                     "category":  "국내 고배당",
+                     "estDividendYieldPct":  5.5,
+                     "estDividendGrowthPct":  3.0,
+                     "nowVal":  21875,
+                     "nav":  21889,
+                     "aumEok":  21833,
+                     "threeMonthReturnPct":  -10.23,
+                     "note":  "국내 대표 고배당주 30종목, 월배당 지급",
+                     "naverUrl":  "https://finance.naver.com/item/main.naver?code=161510",
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
+                 },
+                 {
+                     "ticker":  "441640",
+                     "name":  "KODEX 미국배당커버드콜액티브",
+                     "issuer":  "삼성자산운용",
+                     "category":  "미국 커버드콜 (DIVO형)",
+                     "estDividendYieldPct":  8.5,
+                     "estDividendGrowthPct":  2.0,
+                     "nowVal":  11135,
+                     "nav":  11124,
+                     "aumEok":  15717,
+                     "threeMonthReturnPct":  -5.84,
+                     "note":  "탄력적 커버드콜 전략으로 주가 참여와 높은 분배율 균형 추구",
+                     "naverUrl":  "https://finance.naver.com/item/main.naver?code=441640",
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
+                 },
+                 {
+                     "ticker":  "458760",
+                     "name":  "TIGER 미국배당다우존스타겟커버드콜2호",
+                     "issuer":  "미래에셋자산운용",
+                     "category":  "타겟 커버드콜",
+                     "estDividendYieldPct":  10.0,
+                     "estDividendGrowthPct":  1.0,
+                     "nowVal":  10530,
+                     "nav":  10543,
+                     "aumEok":  6613,
+                     "threeMonthReturnPct":  3.18,
+                     "note":  "연 10% 수준 목표 프리미엄 분배금 추구 (상승장 일부 제한)",
+                     "naverUrl":  "https://finance.naver.com/item/main.naver?code=458760",
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
+                 },
+                 {
+                     "ticker":  "498400",
+                     "name":  "KODEX 200타겟위클리커버드콜",
+                     "issuer":  "삼성자산운용",
+                     "category":  "국내 위클리커버드콜",
+                     "estDividendYieldPct":  15.0,
+                     "estDividendGrowthPct":  0.0,
+                     "nowVal":  14410,
+                     "nav":  14405,
+                     "aumEok":  50176,
+                     "threeMonthReturnPct":  -24.93,
+                     "note":  "국내 장내옵션 프리미엄 비과세 특성, 변동성·원금하락 유의",
+                     "naverUrl":  "https://finance.naver.com/item/main.naver?code=498400",
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
+                 },
+                 {
+                     "ticker":  "498410",
+                     "name":  "KODEX 금융고배당TOP10타겟위클리커버드콜",
+                     "issuer":  "삼성자산운용",
+                     "category":  "국내 금융 커버드콜",
+                     "estDividendYieldPct":  15.0,
+                     "estDividendGrowthPct":  0.0,
+                     "nowVal":  9840,
+                     "nav":  9849,
+                     "aumEok":  7951,
+                     "threeMonthReturnPct":  -9.73,
+                     "note":  "국내 금융 고배당주 + 위클리 옵션 프리미엄 조합",
+                     "naverUrl":  "https://finance.naver.com/item/main.naver?code=498410",
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
+                 },
+                 {
+                     "ticker":  "329200",
+                     "name":  "TIGER 리츠부동산인프라",
+                     "issuer":  "미래에셋자산운용",
+                     "category":  "국내 리츠·인프라",
+                     "estDividendYieldPct":  7.0,
+                     "estDividendGrowthPct":  1.0,
+                     "nowVal":  3695,
+                     "nav":  3713,
+                     "aumEok":  14841,
+                     "threeMonthReturnPct":  -7.04,
+                     "note":  "맥쿼리인프라 및 국내 상장 리츠 분산 월배당",
+                     "naverUrl":  "https://finance.naver.com/item/main.naver?code=329200",
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
+                 },
+                 {
+                     "ticker":  "490600",
+                     "name":  "RISE 미국배당100데일리고정커버드콜",
+                     "issuer":  "KB자산운용",
+                     "category":  "데일리 커버드콜",
+                     "estDividendYieldPct":  12.0,
+                     "estDividendGrowthPct":  0.0,
+                     "nowVal":  8555,
+                     "nav":  8556,
+                     "aumEok":  1536,
+                     "threeMonthReturnPct":  2.03,
+                     "note":  "매일 고정 비중 콜옵션 매도로 고분배율 추구",
+                     "naverUrl":  "https://finance.naver.com/item/main.naver?code=490600",
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
+                 },
+                 {
+                     "ticker":  "251600",
+                     "name":  "PLUS 고배당주채권혼합",
+                     "issuer":  "한화자산운용",
+                     "category":  "채권혼합 (안전자산 30%)",
+                     "estDividendYieldPct":  4.5,
+                     "estDividendGrowthPct":  2.0,
+                     "nowVal":  14480,
+                     "nav":  14482,
+                     "aumEok":  5604,
+                     "threeMonthReturnPct":  -4.36,
+                     "note":  "퇴직연금(DC/IRP) 안전자산 30% 한도 내 편입 가능",
+                     "naverUrl":  "https://finance.naver.com/item/main.naver?code=251600",
+                     "lastScannedAt":  "2026-12-11T12:30:04+09:00"
+                 }
+             ]
 };
 window.__PARKING_CAR_INSURANCE__ = {
   "meta": {
