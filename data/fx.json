@@ -1,9 +1,9 @@
 {
   "meta": {
-    "updatedAt": "2026-12-10T18:34:36+09:00",
+    "updatedAt": "2026-12-11T09:35:48+09:00",
     "source": "open.er-api.com",
     "note": "국제 시장 기준 환율(매매기준율 근사치)을 매일 2회(08:30·16:30 KST) 자동 스캔하며, 계산기에서 실시간 새로고침을 지원합니다. 실제 은행·카드사 결제 환율은 고시 회차 및 우대율에 따라 소폭 차이가 날 수 있습니다.",
-    "sourceUpdatedUtc": "Thu, 10 Dec 2026 00:02:32 +0000"
+    "sourceUpdatedUtc": "Fri, 11 Dec 2026 00:02:31 +0000"
   },
   "currencies": [
     {
@@ -12,7 +12,7 @@
       "flag": "🇺🇸",
       "symbol": "$",
       "unit": 1,
-      "krwPerUnit": 1319.26,
+      "krwPerUnit": 1325.55,
       "cashSpreadPct": 1.75,
       "slug": "usd"
     },
@@ -22,7 +22,7 @@
       "flag": "🇯🇵",
       "symbol": "¥",
       "unit": 100,
-      "krwPerUnit": 818.82,
+      "krwPerUnit": 821.13,
       "cashSpreadPct": 1.75,
       "slug": "jpy"
     },
@@ -32,7 +32,7 @@
       "flag": "🇪🇺",
       "symbol": "€",
       "unit": 1,
-      "krwPerUnit": 1435.46,
+      "krwPerUnit": 1432.44,
       "cashSpreadPct": 1.99,
       "slug": "eur"
     },
@@ -42,7 +42,7 @@
       "flag": "🇨🇳",
       "symbol": "¥",
       "unit": 1,
-      "krwPerUnit": 197.33,
+      "krwPerUnit": 198.19,
       "cashSpreadPct": 5.0,
       "slug": "cny"
     },
@@ -52,7 +52,7 @@
       "flag": "🇬🇧",
       "symbol": "£",
       "unit": 1,
-      "krwPerUnit": 1720.67,
+      "krwPerUnit": 1719.53,
       "cashSpreadPct": 1.97
     },
     {
@@ -61,7 +61,7 @@
       "flag": "🇦🇺",
       "symbol": "A$",
       "unit": 1,
-      "krwPerUnit": 870.11,
+      "krwPerUnit": 865.61,
       "cashSpreadPct": 1.97
     },
     {
@@ -70,7 +70,7 @@
       "flag": "🇨🇦",
       "symbol": "C$",
       "unit": 1,
-      "krwPerUnit": 923.98,
+      "krwPerUnit": 922.64,
       "cashSpreadPct": 1.97
     },
     {
@@ -79,7 +79,7 @@
       "flag": "🇸🇬",
       "symbol": "S$",
       "unit": 1,
-      "krwPerUnit": 1020.69,
+      "krwPerUnit": 1023.95,
       "cashSpreadPct": 1.99
     },
     {
@@ -88,7 +88,7 @@
       "flag": "🇭🇰",
       "symbol": "HK$",
       "unit": 1,
-      "krwPerUnit": 168.52,
+      "krwPerUnit": 169.25,
       "cashSpreadPct": 1.97
     },
     {
@@ -97,7 +97,7 @@
       "flag": "🇹🇼",
       "symbol": "NT$",
       "unit": 1,
-      "krwPerUnit": 39.94,
+      "krwPerUnit": 40.08,
       "cashSpreadPct": 6.0
     },
     {
@@ -106,7 +106,7 @@
       "flag": "🇹🇭",
       "symbol": "฿",
       "unit": 1,
-      "krwPerUnit": 38.95,
+      "krwPerUnit": 39.05,
       "cashSpreadPct": 5.0
     },
     {

@@ -3,7 +3,7 @@
 window.__PARKING_DATA__ = {
   "meta": {
     "version": "2026.12.09",
-    "updatedAt": "2026-12-10T18:34:36+09:00",
+    "updatedAt": "2026-12-11T09:35:48+09:00",
     "source": "curated-and-scanned",
     "depositProtectionLimit": 100000000,
     "depositProtectionNote": "2025년 9월 1일부터 은행·저축은행·상호금융 예금자보호한도가 1인당 금융사별 원리금 합산 1억 원으로 상향 적용되었습니다.",
@@ -16,7 +16,7 @@ window.__PARKING_DATA__ = {
         "title": "광주은행 매일이자Wa파킹통장",
         "rateText": "연 2.50 ~ 7.00%",
         "description": "세전,이벤트우대금리포함,30만원이하최고금리",
-        "scannedAt": "2026-12-10T18:34:36+09:00"
+        "scannedAt": "2026-12-11T09:35:48+09:00"
       }
     ]
   },
@@ -488,7 +488,7 @@ window.__PARKING_DATA__ = {
       "officialUrl": "https://www.kbanknow.com",
       "badgeColor": "#0F1E6E",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-10T18:34:36+09:00"
+      "lastScannedAt": "2026-12-11T09:35:48+09:00"
     },
     {
       "id": "kakaobank-safebox",
@@ -530,7 +530,7 @@ window.__PARKING_DATA__ = {
       "officialUrl": "https://www.kakaobank.com",
       "badgeColor": "#E5C300",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-10T18:34:36+09:00"
+      "lastScannedAt": "2026-12-11T09:35:48+09:00"
     },
     {
       "id": "tossbank-account",
@@ -1086,7 +1086,7 @@ window.__PARKING_DATA__ = {
 };
 window.__PARKING_ETFS__ = {
   "meta": {
-    "updatedAt": "2026-12-10T18:34:36+09:00",
+    "updatedAt": "2026-12-11T09:35:48+09:00",
     "source": "naver-finance-etf-api",
     "note": "네이버 금융 실시간 ETF API의 3개월 기준가(NAV) 수익률을 연 복리 환산한 참고 수치입니다. ETF 기준가 수익률에는 운용 총보수(TER)가 이미 차감 반영되어 있으며, 실제 수익은 시장 금리 변동에 따라 달라집니다.",
     "isaTaxFreeNormal": 2000000,
@@ -1101,15 +1101,15 @@ window.__PARKING_ETFS__ = {
       "type": "mmf",
       "typeLabel": "머니마켓",
       "ter": 0.05,
-      "nowVal": 106455,
-      "nav": 106468.0,
-      "aumEok": 126655,
-      "threeMonthReturnPct": 0.9197,
-      "annualizedYieldPct": 3.73,
+      "nowVal": 106472,
+      "nav": 106482.0,
+      "aumEok": 125060,
+      "threeMonthReturnPct": 0.9243,
+      "annualizedYieldPct": 3.75,
       "riskNote": "초단기 국공채·CP·전단채 분산 운용 (국내 최대 머니마켓 ETF)",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=488770",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-10T18:34:36+09:00"
+      "lastScannedAt": "2026-12-11T09:35:48+09:00"
     },
     {
       "ticker": "0043B0",
@@ -1118,15 +1118,15 @@ window.__PARKING_ETFS__ = {
       "type": "mmf",
       "typeLabel": "머니마켓",
       "ter": 0.04,
-      "nowVal": 102140,
-      "nav": 102131.0,
-      "aumEok": 42327,
-      "threeMonthReturnPct": 0.9535,
+      "nowVal": 102152,
+      "nav": 102146.0,
+      "aumEok": 42332,
+      "threeMonthReturnPct": 0.9539,
       "annualizedYieldPct": 3.87,
       "riskNote": "저보수 액티브 초단기채·CP 포트폴리오로 CD/KOFR 대비 초과수익 추구",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=0043B0",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-10T18:34:36+09:00"
+      "lastScannedAt": "2026-12-11T09:35:48+09:00"
     },
     {
       "ticker": "455890",
@@ -1135,15 +1135,15 @@ window.__PARKING_ETFS__ = {
       "type": "mmf",
       "typeLabel": "머니마켓",
       "ter": 0.05,
-      "nowVal": 56035,
-      "nav": 56041.0,
-      "aumEok": 33702,
-      "threeMonthReturnPct": 0.9187,
-      "annualizedYieldPct": 3.73,
+      "nowVal": 56040,
+      "nav": 56049.0,
+      "aumEok": 33222,
+      "threeMonthReturnPct": 0.9185,
+      "annualizedYieldPct": 3.72,
       "riskNote": "국내 1세대 머니마켓 액티브 ETF, 유동성 우수",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=455890",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-10T18:34:36+09:00"
+      "lastScannedAt": "2026-12-11T09:35:48+09:00"
     },
     {
       "ticker": "487340",
@@ -1153,14 +1153,14 @@ window.__PARKING_ETFS__ = {
       "typeLabel": "머니마켓",
       "ter": 0.05,
       "nowVal": 102505,
-      "nav": 102501.0,
-      "aumEok": 11841,
-      "threeMonthReturnPct": 0.963,
-      "annualizedYieldPct": 3.91,
+      "nav": 102513.0,
+      "aumEok": 11751,
+      "threeMonthReturnPct": 0.9736,
+      "annualizedYieldPct": 3.95,
       "riskNote": "단기채·CP 적극 편입으로 높은 단기 수익률 추구",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=487340",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-10T18:34:36+09:00"
+      "lastScannedAt": "2026-12-11T09:35:48+09:00"
     },
     {
       "ticker": "459580",
@@ -1169,15 +1169,15 @@ window.__PARKING_ETFS__ = {
       "type": "cd",
       "typeLabel": "CD금리",
       "ter": 0.02,
-      "nowVal": 1074295,
-      "nav": 1074489.0,
-      "aumEok": 62711,
-      "threeMonthReturnPct": 0.8138,
+      "nowVal": 1074397,
+      "nav": 1074843.0,
+      "aumEok": 62636,
+      "threeMonthReturnPct": 0.8162,
       "annualizedYieldPct": 3.3,
       "riskNote": "CD 91일물 금리를 매일 복리 반영 · 초대형 유동성 (주당 단가 약 107만 원)",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=459580",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-10T18:34:36+09:00"
+      "lastScannedAt": "2026-12-11T09:35:48+09:00"
     },
     {
       "ticker": "357870",
@@ -1186,15 +1186,15 @@ window.__PARKING_ETFS__ = {
       "type": "cd",
       "typeLabel": "CD금리",
       "ter": 0.03,
-      "nowVal": 58315,
-      "nav": 58315.0,
-      "aumEok": 38119,
-      "threeMonthReturnPct": 0.8189,
+      "nowVal": 58325,
+      "nav": 58321.0,
+      "aumEok": 36959,
+      "threeMonthReturnPct": 0.8187,
       "annualizedYieldPct": 3.32,
       "riskNote": "CD 91일물 추종 · 1주 약 5.8만 원으로 소액 분할 매수에 유리",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=357870",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-10T18:34:36+09:00"
+      "lastScannedAt": "2026-12-11T09:35:48+09:00"
     },
     {
       "ticker": "477080",
@@ -1203,15 +1203,15 @@ window.__PARKING_ETFS__ = {
       "type": "cd",
       "typeLabel": "CD금리",
       "ter": 0.02,
-      "nowVal": 108430,
-      "nav": 108434.0,
-      "aumEok": 16299,
-      "threeMonthReturnPct": 0.8137,
-      "annualizedYieldPct": 3.29,
+      "nowVal": 108435,
+      "nav": 108449.0,
+      "aumEok": 16300,
+      "threeMonthReturnPct": 0.8088,
+      "annualizedYieldPct": 3.27,
       "riskNote": "CD 91일물 금리 추종 · 1주 약 10.8만 원",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=477080",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-10T18:34:36+09:00"
+      "lastScannedAt": "2026-12-11T09:35:48+09:00"
     },
     {
       "ticker": "423160",
@@ -1220,15 +1220,15 @@ window.__PARKING_ETFS__ = {
       "type": "kofr",
       "typeLabel": "KOFR",
       "ter": 0.05,
-      "nowVal": 110760,
+      "nowVal": 110790,
       "nav": 110751.0,
-      "aumEok": 37760,
-      "threeMonthReturnPct": 0.7747,
-      "annualizedYieldPct": 3.13,
+      "aumEok": 37732,
+      "threeMonthReturnPct": 0.7883,
+      "annualizedYieldPct": 3.19,
       "riskNote": "한국 무위험지표금리(국채·통안증권 익일물 RP) 추종 · 초저변동성",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=423160",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-10T18:34:36+09:00"
+      "lastScannedAt": "2026-12-11T09:35:48+09:00"
     },
     {
       "ticker": "449170",
@@ -1237,21 +1237,21 @@ window.__PARKING_ETFS__ = {
       "type": "kofr",
       "typeLabel": "KOFR",
       "ter": 0.03,
-      "nowVal": 110735,
-      "nav": 110717.0,
-      "aumEok": 22716,
-      "threeMonthReturnPct": 0.771,
-      "annualizedYieldPct": 3.12,
+      "nowVal": 110745,
+      "nav": 110700.0,
+      "aumEok": 22585,
+      "threeMonthReturnPct": 0.7757,
+      "annualizedYieldPct": 3.14,
       "riskNote": "KOFR 익일물 금리 매일 복리 반영 · 총보수 연 0.03%",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=449170",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-10T18:34:36+09:00"
+      "lastScannedAt": "2026-12-11T09:35:48+09:00"
     }
   ]
 };
 window.__PARKING_DEPOSITS__ = {
   "meta": {
-    "updatedAt": "2026-12-10T18:34:36+09:00",
+    "updatedAt": "2026-12-11T09:35:48+09:00",
     "source": "curated-and-live-scanned",
     "note": "주요 1금융권·인터넷은행·저축은행 정기예금 12종 및 적금 10종의 기간별(6/12/24/36개월) 세전 금리 데이터입니다. 카카오뱅크·케이뱅크 공개 상품은 매일 실시간 스캔되며, FINLIFE_API_KEY 설정 시 금융감독원 공식 API와도 연동됩니다."
   },
@@ -1289,7 +1289,7 @@ window.__PARKING_DEPOSITS__ = {
       "officialUrl": "https://www.kakaobank.com/products/deposit",
       "badgeColor": "#E5C300",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-10T18:34:36+09:00"
+      "lastScannedAt": "2026-12-11T09:35:48+09:00"
     },
     {
       "id": "kbank-codek-deposit",
@@ -1700,7 +1700,7 @@ window.__PARKING_DEPOSITS__ = {
       "officialUrl": "https://www.kbanknow.com/ib20/mnu/FPMDPT050000",
       "badgeColor": "#0F1E6E",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-10T18:34:36+09:00"
+      "lastScannedAt": "2026-12-11T09:35:48+09:00"
     },
     {
       "id": "kakaobank-26weeks",
@@ -1735,7 +1735,7 @@ window.__PARKING_DEPOSITS__ = {
       "officialUrl": "https://www.kakaobank.com/products/26weeks",
       "badgeColor": "#E5C300",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-10T18:34:36+09:00"
+      "lastScannedAt": "2026-12-11T09:35:48+09:00"
     },
     {
       "id": "tossbank-free-saving",
@@ -2013,10 +2013,10 @@ window.__PARKING_DEPOSITS__ = {
 };
 window.__PARKING_FX__ = {
   "meta": {
-    "updatedAt": "2026-12-10T18:34:36+09:00",
+    "updatedAt": "2026-12-11T09:35:48+09:00",
     "source": "open.er-api.com",
     "note": "국제 시장 기준 환율(매매기준율 근사치)을 매일 2회(08:30·16:30 KST) 자동 스캔하며, 계산기에서 실시간 새로고침을 지원합니다. 실제 은행·카드사 결제 환율은 고시 회차 및 우대율에 따라 소폭 차이가 날 수 있습니다.",
-    "sourceUpdatedUtc": "Thu, 10 Dec 2026 00:02:32 +0000"
+    "sourceUpdatedUtc": "Fri, 11 Dec 2026 00:02:31 +0000"
   },
   "currencies": [
     {
@@ -2025,7 +2025,7 @@ window.__PARKING_FX__ = {
       "flag": "🇺🇸",
       "symbol": "$",
       "unit": 1,
-      "krwPerUnit": 1319.26,
+      "krwPerUnit": 1325.55,
       "cashSpreadPct": 1.75,
       "slug": "usd"
     },
@@ -2035,7 +2035,7 @@ window.__PARKING_FX__ = {
       "flag": "🇯🇵",
       "symbol": "¥",
       "unit": 100,
-      "krwPerUnit": 818.82,
+      "krwPerUnit": 821.13,
       "cashSpreadPct": 1.75,
       "slug": "jpy"
     },
@@ -2045,7 +2045,7 @@ window.__PARKING_FX__ = {
       "flag": "🇪🇺",
       "symbol": "€",
       "unit": 1,
-      "krwPerUnit": 1435.46,
+      "krwPerUnit": 1432.44,
       "cashSpreadPct": 1.99,
       "slug": "eur"
     },
@@ -2055,7 +2055,7 @@ window.__PARKING_FX__ = {
       "flag": "🇨🇳",
       "symbol": "¥",
       "unit": 1,
-      "krwPerUnit": 197.33,
+      "krwPerUnit": 198.19,
       "cashSpreadPct": 5.0,
       "slug": "cny"
     },
@@ -2065,7 +2065,7 @@ window.__PARKING_FX__ = {
       "flag": "🇬🇧",
       "symbol": "£",
       "unit": 1,
-      "krwPerUnit": 1720.67,
+      "krwPerUnit": 1719.53,
       "cashSpreadPct": 1.97
     },
     {
@@ -2074,7 +2074,7 @@ window.__PARKING_FX__ = {
       "flag": "🇦🇺",
       "symbol": "A$",
       "unit": 1,
-      "krwPerUnit": 870.11,
+      "krwPerUnit": 865.61,
       "cashSpreadPct": 1.97
     },
     {
@@ -2083,7 +2083,7 @@ window.__PARKING_FX__ = {
       "flag": "🇨🇦",
       "symbol": "C$",
       "unit": 1,
-      "krwPerUnit": 923.98,
+      "krwPerUnit": 922.64,
       "cashSpreadPct": 1.97
     },
     {
@@ -2092,7 +2092,7 @@ window.__PARKING_FX__ = {
       "flag": "🇸🇬",
       "symbol": "S$",
       "unit": 1,
-      "krwPerUnit": 1020.69,
+      "krwPerUnit": 1023.95,
       "cashSpreadPct": 1.99
     },
     {
@@ -2101,7 +2101,7 @@ window.__PARKING_FX__ = {
       "flag": "🇭🇰",
       "symbol": "HK$",
       "unit": 1,
-      "krwPerUnit": 168.52,
+      "krwPerUnit": 169.25,
       "cashSpreadPct": 1.97
     },
     {
@@ -2110,7 +2110,7 @@ window.__PARKING_FX__ = {
       "flag": "🇹🇼",
       "symbol": "NT$",
       "unit": 1,
-      "krwPerUnit": 39.94,
+      "krwPerUnit": 40.08,
       "cashSpreadPct": 6.0
     },
     {
@@ -2119,7 +2119,7 @@ window.__PARKING_FX__ = {
       "flag": "🇹🇭",
       "symbol": "฿",
       "unit": 1,
-      "krwPerUnit": 38.95,
+      "krwPerUnit": 39.05,
       "cashSpreadPct": 5.0
     },
     {
