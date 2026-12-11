@@ -314,6 +314,10 @@ def main() -> int:
         sitemap_entries.append(
             f"  <url><loc>{site_url}/exchange.html</loc><lastmod>{date_ymd}</lastmod><changefreq>daily</changefreq><priority>0.95</priority></url>"
         )
+    if (ROOT / "car-insurance.html").exists():
+        sitemap_entries.append(
+            f"  <url><loc>{site_url}/car-insurance.html</loc><lastmod>{date_ymd}</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>"
+        )
 
     for item in cfg["amounts"]:
         amt = int(item["amount"])
@@ -441,6 +445,7 @@ def main() -> int:
         <a href="../deposit.html">예금 · 적금</a>
         <a href="../loan.html">대출 계산기</a>
         <a href="../exchange.html">환율 계산기</a>
+        <a href="../car-insurance.html">자동차보험</a>
         <a href="../guide/">심층 가이드</a>
       </nav>
       <div class="header-actions">
@@ -642,6 +647,7 @@ def main() -> int:
         <a href="../deposit.html">예금 · 적금</a>
         <a href="../loan.html">대출 계산기</a>
         <a href="../exchange.html" style="color:var(--brand);">환율 계산기</a>
+        <a href="../car-insurance.html">자동차보험</a>
         <a href="../guide/">심층 가이드</a>
       </nav>
       <div class="header-actions">

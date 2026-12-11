@@ -1,0 +1,242 @@
+{
+  "meta": {
+    "version": "2026.12.11",
+    "updatedAt": "2026-12-11T10:55:00+09:00",
+    "officialCompareUrl": "https://www.e-insmarket.or.kr",
+    "disclaimer": "각 손해보험사의 공개된 다이렉트 특약 공시 자료를 바탕으로 정리한 참고용 시뮬레이션입니다. 실제 보험료 원가, 특약 중복 가능 여부, 연령·차종별 세부 할인율은 본인인증 후 각 보험사 공식 다이렉트 또는 보험다모아에서 최종 확인하세요."
+  },
+  "insurers": [
+    {
+      "id": "samsung",
+      "name": "삼성화재 다이렉트 착",
+      "shortName": "삼성화재",
+      "badgeColor": "#1428A0",
+      "officialUrl": "https://direct.samsungfire.com",
+      "highlight": "전기·수소차 마일리지 우대 & 착한걷기 특약 강점",
+      "mileageMaxKm": 15000,
+      "evMileageBonus": 3.0,
+      "mileageTiers": [
+        { "maxKm": 2000, "rate": 34.0 },
+        { "maxKm": 3000, "rate": 32.0 },
+        { "maxKm": 5000, "rate": 23.0 },
+        { "maxKm": 7000, "rate": 18.0 },
+        { "maxKm": 10000, "rate": 12.0 },
+        { "maxKm": 12000, "rate": 8.0 },
+        { "maxKm": 15000, "rate": 4.0 }
+      ],
+      "childDiscount": { "none": 0, "fetus": 20.0, "age0to1": 15.0, "age2to6": 10.0, "age7to12": 4.0 },
+      "ubiDiscount": { "none": 0, "score90": 16.0, "score80": 11.0, "score70": 5.0 },
+      "blackboxPct": 3.0,
+      "adasPct": 6.0,
+      "noAccident3YrPct": 12.0,
+      "extraSpecial": { "label": "착한걷기/커넥티드", "pct": 5.0 },
+      "notes": [
+        "마일리지(후할인) 15,000km 이하 구간 적용, 전기·수소차는 구간별 추가 우대",
+        "티맵·네이버·착한드라이브 중 가장 유리한 안전운전 특약 1종 선택 가능"
+      ]
+    },
+    {
+      "id": "hyundai",
+      "name": "현대해상 하이카 다이렉트",
+      "shortName": "현대해상",
+      "badgeColor": "#F37021",
+      "officialUrl": "https://direct.hi.co.kr",
+      "highlight": "18,000km까지 넉넉한 마일리지 & 3~5천km 구간 최상위",
+      "mileageMaxKm": 18000,
+      "evMileageBonus": 2.0,
+      "mileageTiers": [
+        { "maxKm": 2000, "rate": 39.0 },
+        { "maxKm": 3000, "rate": 36.3 },
+        { "maxKm": 5000, "rate": 29.3 },
+        { "maxKm": 7000, "rate": 23.0 },
+        { "maxKm": 10000, "rate": 17.8 },
+        { "maxKm": 12000, "rate": 11.0 },
+        { "maxKm": 15000, "rate": 7.0 },
+        { "maxKm": 18000, "rate": 4.0 }
+      ],
+      "childDiscount": { "none": 0, "fetus": 17.0, "age0to1": 14.0, "age2to6": 10.0, "age7to12": 4.0 },
+      "ubiDiscount": { "none": 0, "score90": 18.0, "score80": 12.0, "score70": 6.0 },
+      "blackboxPct": 3.0,
+      "adasPct": 7.0,
+      "noAccident3YrPct": 11.5,
+      "extraSpecial": { "label": "커넥티드카 연동", "pct": 7.0 },
+      "notes": [
+        "연간 18,000km 이하까지 마일리지 환급 구간 확대 운영",
+        "현대·기아 커넥티드카 연동 시 사진 등록 없이 자동 정산 및 추가 우대"
+      ]
+    },
+    {
+      "id": "db",
+      "name": "DB손해보험 프로미 다이렉트",
+      "shortName": "DB손해보험",
+      "badgeColor": "#008752",
+      "officialUrl": "https://www.directdb.co.kr",
+      "highlight": "초단거리 마일리지 최대폭 & 티맵·카카오내비 안전운전 강점",
+      "mileageMaxKm": 15000,
+      "evMileageBonus": 2.0,
+      "mileageTiers": [
+        { "maxKm": 2000, "rate": 38.0 },
+        { "maxKm": 3000, "rate": 34.1 },
+        { "maxKm": 5000, "rate": 23.8 },
+        { "maxKm": 7000, "rate": 19.0 },
+        { "maxKm": 10000, "rate": 13.2 },
+        { "maxKm": 12000, "rate": 8.0 },
+        { "maxKm": 15000, "rate": 4.0 }
+      ],
+      "childDiscount": { "none": 0, "fetus": 19.0, "age0to1": 14.0, "age2to6": 9.0, "age7to12": 4.0 },
+      "ubiDiscount": { "none": 0, "score90": 18.0, "score80": 13.0, "score70": 6.0 },
+      "blackboxPct": 2.5,
+      "adasPct": 6.5,
+      "noAccident3YrPct": 12.0,
+      "extraSpecial": { "label": "걸음수/어라운드뷰", "pct": 5.0 },
+      "notes": [
+        "주행거리 2,000~3,000km 이하 단거리 환급률과 안전운전 특약 조합 우수",
+        "티맵·카카오내비·네이버지도 중 최고 점수 플랫폼 1개 선택 적용"
+      ]
+    },
+    {
+      "id": "kb",
+      "name": "KB손해보험 다이렉트",
+      "shortName": "KB손해보험",
+      "badgeColor": "#FFB300",
+      "officialUrl": "https://direct.kbinsure.co.kr",
+      "highlight": "자녀 할인·대중교통 이용·블랙박스 특약 최상위권",
+      "mileageMaxKm": 15000,
+      "evMileageBonus": 2.0,
+      "mileageTiers": [
+        { "maxKm": 2000, "rate": 35.5 },
+        { "maxKm": 3000, "rate": 33.6 },
+        { "maxKm": 5000, "rate": 26.5 },
+        { "maxKm": 7000, "rate": 21.0 },
+        { "maxKm": 10000, "rate": 16.5 },
+        { "maxKm": 12000, "rate": 9.0 },
+        { "maxKm": 15000, "rate": 4.5 }
+      ],
+      "childDiscount": { "none": 0, "fetus": 22.0, "age0to1": 16.0, "age2to6": 11.0, "age7to12": 5.0 },
+      "ubiDiscount": { "none": 0, "score90": 19.0, "score80": 13.0, "score70": 6.0 },
+      "blackboxPct": 4.5,
+      "adasPct": 7.0,
+      "noAccident3YrPct": 12.0,
+      "extraSpecial": { "label": "대중교통/걸음수", "pct": 8.0 },
+      "notes": [
+        "태아·영유아 자녀 할인과 대중교통 이용(직전 3개월 실적) 특약 혜택이 뛰어남",
+        "블랙박스·첨단안전장치(ADAS) 중복 할인 폭이 넓은 편"
+      ]
+    },
+    {
+      "id": "meritz",
+      "name": "메리츠화재 다이렉트",
+      "shortName": "메리츠화재",
+      "badgeColor": "#E31937",
+      "officialUrl": "https://store.meritzfire.com",
+      "highlight": "무사고 경력 할인과 단거리 마일리지 강점",
+      "mileageMaxKm": 15000,
+      "evMileageBonus": 1.5,
+      "mileageTiers": [
+        { "maxKm": 2000, "rate": 37.0 },
+        { "maxKm": 3000, "rate": 34.0 },
+        { "maxKm": 5000, "rate": 25.0 },
+        { "maxKm": 7000, "rate": 19.5 },
+        { "maxKm": 10000, "rate": 14.0 },
+        { "maxKm": 12000, "rate": 8.0 },
+        { "maxKm": 15000, "rate": 4.0 }
+      ],
+      "childDiscount": { "none": 0, "fetus": 15.0, "age0to1": 12.0, "age2to6": 8.0, "age7to12": 3.0 },
+      "ubiDiscount": { "none": 0, "score90": 15.0, "score80": 10.0, "score70": 4.0 },
+      "blackboxPct": 2.5,
+      "adasPct": 5.5,
+      "noAccident3YrPct": 14.0,
+      "extraSpecial": { "label": "무사고 우대 추가", "pct": 4.0 },
+      "notes": [
+        "3년 이상 무사고 운전자의 기본 할인 폭이 경쟁력 있는 편",
+        "단거리 마일리지 최대 환급 구간(초단거리) 할인 폭 우수"
+      ]
+    },
+    {
+      "id": "hanwha",
+      "name": "한화손해보험 다이렉트 (캐롯 통합)",
+      "shortName": "한화/캐롯",
+      "badgeColor": "#FF6600",
+      "officialUrl": "https://www.hanwhadirect.com",
+      "highlight": "자녀·여성 운전자 우대 & 주행거리 비례(퍼마일) 특화",
+      "mileageMaxKm": 15000,
+      "evMileageBonus": 2.0,
+      "mileageTiers": [
+        { "maxKm": 2000, "rate": 38.0 },
+        { "maxKm": 3000, "rate": 34.0 },
+        { "maxKm": 5000, "rate": 26.0 },
+        { "maxKm": 7000, "rate": 20.0 },
+        { "maxKm": 10000, "rate": 14.5 },
+        { "maxKm": 12000, "rate": 8.5 },
+        { "maxKm": 15000, "rate": 4.0 }
+      ],
+      "childDiscount": { "none": 0, "fetus": 21.0, "age0to1": 15.0, "age2to6": 10.0, "age7to12": 4.5 },
+      "ubiDiscount": { "none": 0, "score90": 17.0, "score80": 11.5, "score70": 5.0 },
+      "blackboxPct": 3.5,
+      "adasPct": 6.0,
+      "noAccident3YrPct": 11.0,
+      "extraSpecial": { "label": "안전운전/다자녀 우대", "pct": 5.0 },
+      "notes": [
+        "태아~만 10세 자녀 및 다자녀 구간 할인 구조가 넓은 편",
+        "월 주행거리가 적은 운전자는 퍼마일 월정산 구조도 함께 비교 추천"
+      ]
+    },
+    {
+      "id": "axa",
+      "name": "AXA 다이렉트 (악사손해보험)",
+      "shortName": "AXA다이렉트",
+      "badgeColor": "#00008F",
+      "officialUrl": "https://www.axa.co.kr",
+      "highlight": "초단거리(2천km 이하) 마일리지 최상위 & 친환경차 우대",
+      "mileageMaxKm": 15000,
+      "evMileageBonus": 4.0,
+      "mileageTiers": [
+        { "maxKm": 2000, "rate": 42.0 },
+        { "maxKm": 3000, "rate": 36.0 },
+        { "maxKm": 5000, "rate": 27.0 },
+        { "maxKm": 7000, "rate": 21.0 },
+        { "maxKm": 10000, "rate": 15.0 },
+        { "maxKm": 12000, "rate": 9.0 },
+        { "maxKm": 15000, "rate": 4.0 }
+      ],
+      "childDiscount": { "none": 0, "fetus": 6.0, "age0to1": 4.0, "age2to6": 2.4, "age7to12": 0.9 },
+      "ubiDiscount": { "none": 0, "score90": 14.0, "score80": 9.0, "score70": 4.5 },
+      "blackboxPct": 3.5,
+      "adasPct": 6.0,
+      "noAccident3YrPct": 11.0,
+      "extraSpecial": { "label": "커넥티드/친환경", "pct": 4.5 },
+      "notes": [
+        "연간 2,000~3,000km 이하 초단거리 주행 + 전기·하이브리드 차량 마일리지 환급률 최상위권",
+        "자녀 할인보다는 단거리 출퇴근·주말용 세컨드카에 유리한 구조"
+      ]
+    },
+    {
+      "id": "lotte",
+      "name": "롯데손해보험 let:direct",
+      "shortName": "롯데손해보험",
+      "badgeColor": "#DA291C",
+      "officialUrl": "https://www.letclick.co.kr",
+      "highlight": "단순 깔끔한 다이렉트 특약 구성",
+      "mileageMaxKm": 15000,
+      "evMileageBonus": 1.5,
+      "mileageTiers": [
+        { "maxKm": 2000, "rate": 33.0 },
+        { "maxKm": 3000, "rate": 30.0 },
+        { "maxKm": 5000, "rate": 22.0 },
+        { "maxKm": 7000, "rate": 17.0 },
+        { "maxKm": 10000, "rate": 12.0 },
+        { "maxKm": 12000, "rate": 7.0 },
+        { "maxKm": 15000, "rate": 3.0 }
+      ],
+      "childDiscount": { "none": 0, "fetus": 7.0, "age0to1": 6.0, "age2to6": 5.0, "age7to12": 1.5 },
+      "ubiDiscount": { "none": 0, "score90": 12.0, "score80": 8.0, "score70": 4.0 },
+      "blackboxPct": 2.5,
+      "adasPct": 5.0,
+      "noAccident3YrPct": 10.5,
+      "extraSpecial": { "label": "다이렉트 추가 특약", "pct": 3.5 },
+      "notes": [
+        "다이렉트 기본 보험료 원가가 유리하게 나오는 차종·연령대가 있어 비교군 포함 권장"
+      ]
+    }
+  ]
+}

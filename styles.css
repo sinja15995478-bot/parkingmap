@@ -2168,3 +2168,45 @@ table.rate-table tbody tr:hover {
     font-size: 1rem;
   }
 }
+
+/* Car Insurance Responsive KPI Grids */
+.ci-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ci-kpi-box {
+  background: var(--bg-subtle, var(--surface-subtle));
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.ci-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 640px) {
+  .ci-kpi-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .ci-kpi-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 11px 14px;
+  }
+  .ci-kpi-box .num {
+    margin-top: 0 !important;
+    white-space: nowrap;
+  }
+  .ci-compare-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}

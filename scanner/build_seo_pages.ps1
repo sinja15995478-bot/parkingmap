@@ -310,6 +310,9 @@ if (Test-Path (Join-Path $root 'loan.html')) {
 if (Test-Path (Join-Path $root 'exchange.html')) {
     $sitemapEntries.Add("  <url><loc>$siteUrl/exchange.html</loc><lastmod>$dateYmd</lastmod><changefreq>daily</changefreq><priority>0.95</priority></url>")
 }
+if (Test-Path (Join-Path $root 'car-insurance.html')) {
+    $sitemapEntries.Add("  <url><loc>$siteUrl/car-insurance.html</loc><lastmod>$dateYmd</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>")
+}
 
 foreach ($item in $cfg.amounts) {
     $amt        = [long]$item.amount
@@ -449,6 +452,7 @@ foreach ($item in $cfg.amounts) {
         <a href="../deposit.html">예금 · 적금</a>
         <a href="../loan.html">대출 계산기</a>
         <a href="../exchange.html">환율 계산기</a>
+        <a href="../car-insurance.html">자동차보험</a>
         <a href="../guide/">심층 가이드</a>
       </nav>
       <div class="header-actions">
@@ -729,6 +733,7 @@ if (Test-Path $fxJsonPath) {
         <a href="../deposit.html">예금 · 적금</a>
         <a href="../loan.html">대출 계산기</a>
         <a href="../exchange.html" style="color:var(--brand);">환율 계산기</a>
+        <a href="../car-insurance.html">자동차보험</a>
         <a href="../guide/">심층 가이드</a>
       </nav>
       <div class="header-actions">

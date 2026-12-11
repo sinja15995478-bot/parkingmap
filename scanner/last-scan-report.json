@@ -1,42 +1,14 @@
 {
-    "scannedAt":  "2026-12-11T10:46:11+09:00",
+    "scannedAt":  "2026-12-11T10:56:29+09:00",
     "productCount":  35,
     "etfCount":  30,
-    "etfLiveCount":  30,
-    "fetchLive":  true,
+    "etfLiveCount":  0,
+    "fetchLive":  false,
     "bankTargets":  [
-                        {
-                            "productId":  "kakaobank-safebox",
-                            "name":  "카카오뱅크 세이프박스",
-                            "adapter":  "kakaobank_safebox",
-                            "status":  "live_synced",
-                            "changed":  false,
-                            "detail":  "연 1.8% (2026.12.11 기준)"
-                        },
-                        {
-                            "productId":  "kbank-plusbox",
-                            "name":  "케이뱅크 플러스박스",
-                            "adapter":  "kbank_plusbox",
-                            "status":  "live_synced",
-                            "changed":  false,
-                            "detail":  "5천만 이하 연 1.81% / 초과 연 2.5% · 한도 무제한"
-                        },
-                        {
-                            "productId":  "tossbank-account",
-                            "name":  "토스뱅크 통장",
-                            "adapter":  "regex_flat",
-                            "status":  "spa_fallback_kept",
-                            "changed":  false,
-                            "detail":  "동적 SPA 페이지 — 기존 공시값 유지"
-                        }
+
                     ],
     "livePromos":  [
-                       {
-                           "title":  "광주은행 매일이자Wa파킹통장",
-                           "rateText":  "연 2.50 ~ 7.00%",
-                           "description":  "세전,이벤트우대금리포함,30만원이하최고금리",
-                           "scannedAt":  "2026-12-11T10:46:11+09:00"
-                       }
+
                    ],
     "status":  "ok"
 }
