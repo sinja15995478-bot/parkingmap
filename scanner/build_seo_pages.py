@@ -182,24 +182,61 @@ def optimize_split(products: List[Dict[str, Any]], total_amt: float, max_k: int,
             single_best = r
 
     overall = single_best
+    top_k3: List[Tuple[Dict[str, Any], ...]] = []
     top_k4: List[Tuple[Dict[str, Any], ...]] = []
-    for k in range(2, min(max_k, 4) + 1):
+    use_beam_for_4 = len(pool) > 18
+    direct_max_k = min(max_k, 3) if use_beam_for_4 else min(max_k, 4)
+
+    for k in range(2, direct_max_k + 1):
         scored = []
         best_k = None
+        collect_3 = k == 3 and use_beam_for_4 and max_k >= 4
+        collect_4 = k == 4 and not use_beam_for_4 and max_k >= 5
         for combo in itertools.combinations(pool, k):
             r = allocate_subset(combo, total_amt, tax_rate, prot_limit)
             if best_k is None or (r["totalAllocated"], r["totalNet"]) > (best_k["totalAllocated"], best_k["totalNet"]):
                 best_k = r
-            if k == 4 and max_k == 5:
+            if collect_3 or collect_4:
                 scored.append((r["totalAllocated"], r["totalNet"], combo))
         if scored:
             scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
-            top_k4 = [x[2] for x in scored[:50]]
+            if collect_3:
+                top_k3 = [x[2] for x in scored[:80]]
+            elif collect_4:
+                top_k4 = [x[2] for x in scored[:50]]
         if best_k and (
             best_k["totalAllocated"] > overall["totalAllocated"]
             or (best_k["totalAllocated"] == overall["totalAllocated"] and best_k["totalNet"] - overall["totalNet"] >= 1000)
         ):
             overall = best_k
+
+    if use_beam_for_4 and max_k >= 4 and top_k3:
+        seen4 = set()
+        scored4 = []
+        best_4 = None
+        for base in top_k3:
+            base_ids = {p["id"] for p in base}
+            for cand in pool:
+                if cand["id"] in base_ids:
+                    continue
+                combo4 = base + (cand,)
+                key = tuple(sorted(p["id"] for p in combo4))
+                if key in seen4:
+                    continue
+                seen4.add(key)
+                r = allocate_subset(combo4, total_amt, tax_rate, prot_limit)
+                if best_4 is None or (r["totalAllocated"], r["totalNet"]) > (best_4["totalAllocated"], best_4["totalNet"]):
+                    best_4 = r
+                if max_k >= 5:
+                    scored4.append((r["totalAllocated"], r["totalNet"], combo4))
+        if scored4:
+            scored4.sort(key=lambda x: (x[0], x[1]), reverse=True)
+            top_k4 = [x[2] for x in scored4[:50]]
+        if best_4 and (
+            best_4["totalAllocated"] > overall["totalAllocated"]
+            or (best_4["totalAllocated"] == overall["totalAllocated"] and best_4["totalNet"] - overall["totalNet"] >= 1000)
+        ):
+            overall = best_4
 
     if max_k >= 5 and top_k4:
         seen = set()

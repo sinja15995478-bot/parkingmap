@@ -3,7 +3,7 @@
 window.__PARKING_DATA__ = {
     "meta":  {
                  "version":  "2026.12.09",
-                 "updatedAt":  "2026-12-11T09:44:51+09:00",
+                 "updatedAt":  "2026-12-11T10:46:11+09:00",
                  "source":  "curated-and-scanned",
                  "depositProtectionLimit":  100000000,
                  "depositProtectionNote":  "2025년 9월 1일부터 은행·저축은행·상호금융 예금자보호한도가 1인당 금융사별 원리금 합산 1억 원으로 상향 적용되었습니다.",
@@ -16,7 +16,7 @@ window.__PARKING_DATA__ = {
                                         "title":  "광주은행 매일이자Wa파킹통장",
                                         "rateText":  "연 2.50 ~ 7.00%",
                                         "description":  "세전,이벤트우대금리포함,30만원이하최고금리",
-                                        "scannedAt":  "2026-12-11T09:44:51+09:00"
+                                        "scannedAt":  "2026-12-11T10:46:11+09:00"
                                     }
                                 ]
              },
@@ -488,7 +488,7 @@ window.__PARKING_DATA__ = {
                          "officialUrl":  "https://www.kbanknow.com",
                          "badgeColor":  "#0F1E6E",
                          "scanMode":  "live",
-                         "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                         "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                      },
                      {
                          "id":  "kakaobank-safebox",
@@ -530,7 +530,7 @@ window.__PARKING_DATA__ = {
                          "officialUrl":  "https://www.kakaobank.com",
                          "badgeColor":  "#E5C300",
                          "scanMode":  "live",
-                         "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                         "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                      },
                      {
                          "id":  "tossbank-account",
@@ -1081,12 +1081,617 @@ window.__PARKING_DATA__ = {
                                   ],
                          "officialUrl":  "https://www.kbsec.com",
                          "badgeColor":  "#8C7355"
+                     },
+                     {
+                         "id":  "gwangju-maeil-wa",
+                         "bank":  "광주은행",
+                         "institutionId":  "kjbank",
+                         "name":  "매일이자Wa파킹통장",
+                         "category":  "tier1_bank",
+                         "categoryLabel":  "1금융권",
+                         "depositProtected":  true,
+                         "payoutCycle":  "daily",
+                         "payoutLabel":  "매일 이자 지급 (일복리)",
+                         "dailyCompound":  true,
+                         "noConditionBase":  true,
+                         "maxDepositLimit":  null,
+                         "baseTiers":  [
+                                           {
+                                               "min":  0,
+                                               "max":  300000,
+                                               "rate":  2.5
+                                           },
+                                           {
+                                               "min":  300000,
+                                               "max":  null,
+                                               "rate":  2.5
+                                           }
+                                       ],
+                         "maxTiers":  [
+                                          {
+                                              "min":  0,
+                                              "max":  300000,
+                                              "rate":  7
+                                          },
+                                          {
+                                              "min":  300000,
+                                              "max":  null,
+                                              "rate":  3
+                                          }
+                                      ],
+                         "conditions":  [
+                                            "매일 이자 지급(일복리) 지원, 30만 원 이하 이벤트 우대 포함 최고 연 7.0%(3개월)",
+                                            "30만 원 초과 구간도 우대조건 충족 시 최고 연 3.0% 적용"
+                                        ],
+                         "tags":  [
+                                      "일복리",
+                                      "소액초고금리",
+                                      "1금융권"
+                                  ],
+                         "officialUrl":  "https://www.kjbank.com",
+                         "badgeColor":  "#005BAC"
+                     },
+                     {
+                         "id":  "hana-npay-money",
+                         "bank":  "하나은행",
+                         "institutionId":  "hana-bank",
+                         "name":  "네이버페이 머니 하나 통장",
+                         "category":  "tier1_bank",
+                         "categoryLabel":  "1금융권",
+                         "depositProtected":  true,
+                         "payoutCycle":  "monthly",
+                         "payoutLabel":  "매월 이자 지급",
+                         "dailyCompound":  false,
+                         "noConditionBase":  false,
+                         "maxDepositLimit":  null,
+                         "baseTiers":  [
+                                           {
+                                               "min":  0,
+                                               "max":  2000000,
+                                               "rate":  0.1
+                                           },
+                                           {
+                                               "min":  2000000,
+                                               "max":  null,
+                                               "rate":  0.1
+                                           }
+                                       ],
+                         "maxTiers":  [
+                                          {
+                                              "min":  0,
+                                              "max":  2000000,
+                                              "rate":  4
+                                          },
+                                          {
+                                              "min":  2000000,
+                                              "max":  null,
+                                              "rate":  0.1
+                                          }
+                                      ],
+                         "conditions":  [
+                                            "200만 원 이하 구간 네이버페이 머니 연동 시 최고 연 4.0%",
+                                            "네이버페이 결제 시 포인트 적립 혜택 병행, 한도 초과분은 기본금리 적용"
+                                        ],
+                         "tags":  [
+                                      "네이버페이",
+                                      "200만한도",
+                                      "1금융권"
+                                  ],
+                         "officialUrl":  "https://www.kebhana.com",
+                         "badgeColor":  "#008485"
+                     },
+                     {
+                         "id":  "bnk-kn-parking",
+                         "bank":  "BNK경남은행",
+                         "institutionId":  "bnk-kn",
+                         "name":  "BNK파킹통장",
+                         "category":  "tier1_bank",
+                         "categoryLabel":  "1금융권",
+                         "depositProtected":  true,
+                         "payoutCycle":  "monthly",
+                         "payoutLabel":  "매월 이자 지급",
+                         "dailyCompound":  false,
+                         "noConditionBase":  true,
+                         "maxDepositLimit":  null,
+                         "baseTiers":  [
+                                           {
+                                               "min":  0,
+                                               "max":  1000000,
+                                               "rate":  2
+                                           },
+                                           {
+                                               "min":  1000000,
+                                               "max":  50000000,
+                                               "rate":  2
+                                           },
+                                           {
+                                               "min":  50000000,
+                                               "max":  null,
+                                               "rate":  1
+                                           }
+                                       ],
+                         "maxTiers":  [
+                                          {
+                                              "min":  0,
+                                              "max":  1000000,
+                                              "rate":  5.2
+                                          },
+                                          {
+                                              "min":  1000000,
+                                              "max":  50000000,
+                                              "rate":  3
+                                          },
+                                          {
+                                              "min":  50000000,
+                                              "max":  null,
+                                              "rate":  1
+                                          }
+                                      ],
+                         "conditions":  [
+                                            "100만 원 이하 첫거래 이벤트 우대 포함 최고 연 5.2%(3개월)",
+                                            "100만~5,000만 원 구간 우대 충족 시 최고 연 3.0%"
+                                        ],
+                         "tags":  [
+                                      "1금융권",
+                                      "5천만한도",
+                                      "소액초고금리"
+                                  ],
+                         "officialUrl":  "https://www.knbank.co.kr",
+                         "badgeColor":  "#C8102E"
+                     },
+                     {
+                         "id":  "jb-seedmore",
+                         "bank":  "전북은행",
+                         "institutionId":  "jbbank",
+                         "name":  "씨드모아 통장",
+                         "category":  "tier1_bank",
+                         "categoryLabel":  "1금융권",
+                         "depositProtected":  true,
+                         "payoutCycle":  "monthly",
+                         "payoutLabel":  "매월 이자 지급",
+                         "dailyCompound":  false,
+                         "noConditionBase":  true,
+                         "maxDepositLimit":  null,
+                         "baseTiers":  [
+                                           {
+                                               "min":  0,
+                                               "max":  null,
+                                               "rate":  2.2
+                                           }
+                                       ],
+                         "maxTiers":  [
+                                          {
+                                              "min":  0,
+                                              "max":  null,
+                                              "rate":  3.4
+                                          }
+                                      ],
+                         "conditions":  [
+                                            "예치 한도 제한 없이 전 구간 동일 금리 적용",
+                                            "첫거래 및 마케팅 동의 우대금리(가입 후 3개월) 포함 최고 연 3.4%"
+                                        ],
+                         "tags":  [
+                                      "1금융권",
+                                      "한도없음",
+                                      "목돈추천"
+                                  ],
+                         "officialUrl":  "https://www.jbbank.co.kr",
+                         "badgeColor":  "#0052A5"
+                     },
+                     {
+                         "id":  "im-emergency-box",
+                         "bank":  "iM뱅크",
+                         "institutionId":  "imbank",
+                         "name":  "비상금박스",
+                         "category":  "tier1_bank",
+                         "categoryLabel":  "1금융권",
+                         "depositProtected":  true,
+                         "payoutCycle":  "monthly",
+                         "payoutLabel":  "매월 이자 지급",
+                         "dailyCompound":  false,
+                         "noConditionBase":  true,
+                         "maxDepositLimit":  null,
+                         "baseTiers":  [
+                                           {
+                                               "min":  0,
+                                               "max":  10000000,
+                                               "rate":  1.5
+                                           },
+                                           {
+                                               "min":  10000000,
+                                               "max":  null,
+                                               "rate":  0.5
+                                           }
+                                       ],
+                         "maxTiers":  [
+                                          {
+                                              "min":  0,
+                                              "max":  10000000,
+                                              "rate":  3
+                                          },
+                                          {
+                                              "min":  10000000,
+                                              "max":  null,
+                                              "rate":  0.5
+                                          }
+                                      ],
+                         "conditions":  [
+                                            "1,000만 원 이하 구간 우대조건(첫거래·마케팅·자동이체 등) 충족 시 최고 연 3.0%",
+                                            "iM뱅크 앱 내 공간 분리 파킹 기능 제공"
+                                        ],
+                         "tags":  [
+                                      "1금융권",
+                                      "1천만한도",
+                                      "시중은행"
+                                  ],
+                         "officialUrl":  "https://www.imbank.co.kr",
+                         "badgeColor":  "#00C7A9"
+                     },
+                     {
+                         "id":  "bnk-bs-parking",
+                         "bank":  "BNK부산은행",
+                         "institutionId":  "bnk-bs",
+                         "name":  "BNK파킹통장",
+                         "category":  "tier1_bank",
+                         "categoryLabel":  "1금융권",
+                         "depositProtected":  true,
+                         "payoutCycle":  "monthly",
+                         "payoutLabel":  "매월 이자 지급",
+                         "dailyCompound":  false,
+                         "noConditionBase":  true,
+                         "maxDepositLimit":  null,
+                         "baseTiers":  [
+                                           {
+                                               "min":  0,
+                                               "max":  10000000,
+                                               "rate":  2
+                                           },
+                                           {
+                                               "min":  10000000,
+                                               "max":  null,
+                                               "rate":  0.5
+                                           }
+                                       ],
+                         "maxTiers":  [
+                                          {
+                                              "min":  0,
+                                              "max":  10000000,
+                                              "rate":  3
+                                          },
+                                          {
+                                              "min":  10000000,
+                                              "max":  null,
+                                              "rate":  0.5
+                                          }
+                                      ],
+                         "conditions":  [
+                                            "1,000만 원 이하 구간 기본 연 2.0%, 우대 충족 시 최고 연 3.0%",
+                                            "모바일 앱 비대면 간편 개설 가능"
+                                        ],
+                         "tags":  [
+                                      "1금융권",
+                                      "1천만한도"
+                                  ],
+                         "officialUrl":  "https://www.busanbank.co.kr",
+                         "badgeColor":  "#D91920"
+                     },
+                     {
+                         "id":  "shinhan-supersol",
+                         "bank":  "신한은행",
+                         "institutionId":  "shinhan-bank",
+                         "name":  "신한 슈퍼SOL 통장",
+                         "category":  "tier1_bank",
+                         "categoryLabel":  "1금융권",
+                         "depositProtected":  true,
+                         "payoutCycle":  "monthly",
+                         "payoutLabel":  "매월 이자 지급",
+                         "dailyCompound":  false,
+                         "noConditionBase":  false,
+                         "maxDepositLimit":  null,
+                         "baseTiers":  [
+                                           {
+                                               "min":  0,
+                                               "max":  3000000,
+                                               "rate":  0.1
+                                           },
+                                           {
+                                               "min":  3000000,
+                                               "max":  null,
+                                               "rate":  0.1
+                                           }
+                                       ],
+                         "maxTiers":  [
+                                          {
+                                              "min":  0,
+                                              "max":  3000000,
+                                              "rate":  3
+                                          },
+                                          {
+                                              "min":  3000000,
+                                              "max":  null,
+                                              "rate":  0.1
+                                          }
+                                      ],
+                         "conditions":  [
+                                            "300만 원 이하 구간 신한카드 결제계좌·신한투자증권 계좌 연동·슈퍼SOL 앱 이용 시 최고 연 3.0%",
+                                            "300만 원 초과분은 기본금리 적용"
+                                        ],
+                         "tags":  [
+                                      "1금융권",
+                                      "300만한도",
+                                      "시중은행"
+                                  ],
+                         "officialUrl":  "https://www.shinhan.com",
+                         "badgeColor":  "#0046FF"
+                     },
+                     {
+                         "id":  "db-dreambig",
+                         "bank":  "DB저축은행",
+                         "institutionId":  "db-sb",
+                         "name":  "DreamBig 보통예금",
+                         "category":  "savings_bank",
+                         "categoryLabel":  "저축은행",
+                         "depositProtected":  true,
+                         "payoutCycle":  "monthly",
+                         "payoutLabel":  "매월 이자 지급",
+                         "dailyCompound":  false,
+                         "noConditionBase":  true,
+                         "maxDepositLimit":  null,
+                         "baseTiers":  [
+                                           {
+                                               "min":  0,
+                                               "max":  100000000,
+                                               "rate":  3.3
+                                           },
+                                           {
+                                               "min":  100000000,
+                                               "max":  null,
+                                               "rate":  1
+                                           }
+                                       ],
+                         "maxTiers":  [
+                                          {
+                                              "min":  0,
+                                              "max":  100000000,
+                                              "rate":  3.3
+                                          },
+                                          {
+                                              "min":  100000000,
+                                              "max":  null,
+                                              "rate":  1
+                                          }
+                                      ],
+                         "conditions":  [
+                                            "별도 우대조건 없이 1억 원 이하 연 3.3% 단일 고금리 적용",
+                                            "예금자보호 1억 원 한도와 맞물려 목돈 거치 효율 우수"
+                                        ],
+                         "tags":  [
+                                      "조건없음",
+                                      "1억한도",
+                                      "목돈추천"
+                                  ],
+                         "officialUrl":  "https://www.dbsb.co.kr",
+                         "badgeColor":  "#008752"
+                     },
+                     {
+                         "id":  "ki-sb-parking",
+                         "bank":  "한국투자저축은행",
+                         "institutionId":  "ki-sb",
+                         "name":  "한투 파킹통장",
+                         "category":  "savings_bank",
+                         "categoryLabel":  "저축은행",
+                         "depositProtected":  true,
+                         "payoutCycle":  "quarterly",
+                         "payoutLabel":  "분기별 지급",
+                         "dailyCompound":  false,
+                         "noConditionBase":  true,
+                         "maxDepositLimit":  null,
+                         "baseTiers":  [
+                                           {
+                                               "min":  0,
+                                               "max":  50000000,
+                                               "rate":  2.7
+                                           },
+                                           {
+                                               "min":  50000000,
+                                               "max":  null,
+                                               "rate":  1
+                                           }
+                                       ],
+                         "maxTiers":  [
+                                          {
+                                              "min":  0,
+                                              "max":  50000000,
+                                              "rate":  3
+                                          },
+                                          {
+                                              "min":  50000000,
+                                              "max":  null,
+                                              "rate":  1
+                                          }
+                                      ],
+                         "conditions":  [
+                                            "5,000만 원 이하 구간 기본 연 2.7%, 마케팅 동의 등 우대 충족 시 최고 연 3.0%",
+                                            "한국금융지주 계열 대형 저축은행 상품"
+                                        ],
+                         "tags":  [
+                                      "저축은행",
+                                      "5천만한도"
+                                  ],
+                         "officialUrl":  "https://www.kisb.co.kr",
+                         "badgeColor":  "#003876"
+                     },
+                     {
+                         "id":  "sangsangin-369",
+                         "bank":  "상상인저축은행",
+                         "institutionId":  "sangsangin-sb",
+                         "name":  "뱅뱅뱅 파킹통장369",
+                         "category":  "savings_bank",
+                         "categoryLabel":  "저축은행",
+                         "depositProtected":  true,
+                         "payoutCycle":  "quarterly",
+                         "payoutLabel":  "분기별 지급",
+                         "dailyCompound":  false,
+                         "noConditionBase":  true,
+                         "maxDepositLimit":  null,
+                         "baseTiers":  [
+                                           {
+                                               "min":  0,
+                                               "max":  50000000,
+                                               "rate":  2.8
+                                           },
+                                           {
+                                               "min":  50000000,
+                                               "max":  null,
+                                               "rate":  1
+                                           }
+                                       ],
+                         "maxTiers":  [
+                                          {
+                                              "min":  0,
+                                              "max":  50000000,
+                                              "rate":  2.8
+                                          },
+                                          {
+                                              "min":  50000000,
+                                              "max":  null,
+                                              "rate":  1
+                                          }
+                                      ],
+                         "conditions":  [
+                                            "우대조건 없이 5,000만 원 이하 연 2.8% 적용",
+                                            "뱅뱅뱅 앱을 통한 비대면 개설 및 수시 입출금 가능"
+                                        ],
+                         "tags":  [
+                                      "조건없음",
+                                      "5천만한도",
+                                      "저축은행"
+                                  ],
+                         "officialUrl":  "https://www.sangsanginsb.com",
+                         "badgeColor":  "#5F259F"
+                     },
+                     {
+                         "id":  "samsung-rp-cma",
+                         "bank":  "삼성증권",
+                         "institutionId":  "samsungpop",
+                         "name":  "CMA+ (RP형)",
+                         "category":  "cma",
+                         "categoryLabel":  "증권사 CMA",
+                         "depositProtected":  false,
+                         "payoutCycle":  "daily",
+                         "payoutLabel":  "매일 재투자 (일복리)",
+                         "dailyCompound":  true,
+                         "noConditionBase":  true,
+                         "maxDepositLimit":  null,
+                         "baseTiers":  [
+                                           {
+                                               "min":  0,
+                                               "max":  null,
+                                               "rate":  2.65
+                                           }
+                                       ],
+                         "maxTiers":  [
+                                          {
+                                              "min":  0,
+                                              "max":  null,
+                                              "rate":  2.65
+                                          }
+                                      ],
+                         "conditions":  [
+                                            "예금자보호 비대상(국공채·우량채 RP 투자), 한도 제한 없음",
+                                            "삼성증권 계좌 연동 주식·ETF 매수 대기 자금 운용에 적합"
+                                        ],
+                         "tags":  [
+                                      "일복리",
+                                      "한도없음",
+                                      "비보호"
+                                  ],
+                         "officialUrl":  "https://www.samsungpop.com",
+                         "badgeColor":  "#1428A0"
+                     },
+                     {
+                         "id":  "shinhansec-cma",
+                         "bank":  "신한투자증권",
+                         "institutionId":  "shinhansec",
+                         "name":  "CMA (발행어음/RP형)",
+                         "category":  "cma",
+                         "categoryLabel":  "증권사 CMA",
+                         "depositProtected":  false,
+                         "payoutCycle":  "daily",
+                         "payoutLabel":  "매일 재투자 (일복리)",
+                         "dailyCompound":  true,
+                         "noConditionBase":  true,
+                         "maxDepositLimit":  null,
+                         "baseTiers":  [
+                                           {
+                                               "min":  0,
+                                               "max":  null,
+                                               "rate":  2.85
+                                           }
+                                       ],
+                         "maxTiers":  [
+                                          {
+                                              "min":  0,
+                                              "max":  null,
+                                              "rate":  2.85
+                                          }
+                                      ],
+                         "conditions":  [
+                                            "예금자보호 비대상, 한도 제한 없이 매일 일복리 수익 재투자",
+                                            "신한 SOL증권 앱에서 간편 개설 및 수시 입출금 지원"
+                                        ],
+                         "tags":  [
+                                      "일복리",
+                                      "한도없음",
+                                      "비보호"
+                                  ],
+                         "officialUrl":  "https://www.shinhansec.com",
+                         "badgeColor":  "#0046FF"
+                     },
+                     {
+                         "id":  "kiwoom-cma",
+                         "bank":  "키움증권",
+                         "institutionId":  "kiwoom",
+                         "name":  "CMA (발행어음/RP형)",
+                         "category":  "cma",
+                         "categoryLabel":  "증권사 CMA",
+                         "depositProtected":  false,
+                         "payoutCycle":  "daily",
+                         "payoutLabel":  "매일 재투자 (일복리)",
+                         "dailyCompound":  true,
+                         "noConditionBase":  true,
+                         "maxDepositLimit":  null,
+                         "baseTiers":  [
+                                           {
+                                               "min":  0,
+                                               "max":  null,
+                                               "rate":  2.85
+                                           }
+                                       ],
+                         "maxTiers":  [
+                                          {
+                                              "min":  0,
+                                              "max":  null,
+                                              "rate":  2.85
+                                          }
+                                      ],
+                         "conditions":  [
+                                            "예금자보호 비대상, 한도 제한 없이 매일 일복리 수익 재투자",
+                                            "영웅문S# 연동 주식·채권 투자 대기 자금 파킹에 적합"
+                                        ],
+                         "tags":  [
+                                      "일복리",
+                                      "한도없음",
+                                      "비보호"
+                                  ],
+                         "officialUrl":  "https://www.kiwoom.com",
+                         "badgeColor":  "#EC008C"
                      }
                  ]
 };
 window.__PARKING_ETFS__ = {
     "meta":  {
-                 "updatedAt":  "2026-12-11T09:44:51+09:00",
+                 "updatedAt":  "2026-12-11T10:46:11+09:00",
                  "source":  "naver-finance-etf-api",
                  "note":  "네이버 금융 실시간 ETF API의 3개월 기준가(NAV) 수익률을 연 복리 환산한 참고 수치입니다. ETF 기준가 수익률에는 운용 총보수(TER)가 이미 차감 반영되어 있으며, 실제 수익은 시장 금리 변동에 따라 달라집니다.",
                  "isaTaxFreeNormal":  2000000,
@@ -1109,7 +1714,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "초단기 국공채·CP·전단채 분산 운용 (국내 최대 머니마켓 ETF)",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=488770",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                  },
                  {
                      "ticker":  "459580",
@@ -1118,7 +1723,7 @@ window.__PARKING_ETFS__ = {
                      "type":  "cd",
                      "typeLabel":  "CD금리",
                      "ter":  0.02,
-                     "nowVal":  1074397,
+                     "nowVal":  1074395,
                      "nav":  1074843,
                      "aumEok":  62636,
                      "threeMonthReturnPct":  0.8162,
@@ -1126,7 +1731,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "CD 91일물 금리를 매일 복리 반영 · 초대형 유동성 (주당 단가 약 107만 원)",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=459580",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                  },
                  {
                      "ticker":  "0043B0",
@@ -1143,7 +1748,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "저보수 액티브 초단기채·CP 포트폴리오로 CD/KOFR 대비 초과수익 추구",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=0043B0",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                  },
                  {
                      "ticker":  "423160",
@@ -1160,7 +1765,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "한국 무위험지표금리(국채·통안증권 익일물 RP) 추종 · 초저변동성",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=423160",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                  },
                  {
                      "ticker":  "357870",
@@ -1169,15 +1774,15 @@ window.__PARKING_ETFS__ = {
                      "type":  "cd",
                      "typeLabel":  "CD금리",
                      "ter":  0.03,
-                     "nowVal":  58325,
+                     "nowVal":  58320,
                      "nav":  58321,
-                     "aumEok":  36959,
+                     "aumEok":  36956,
                      "threeMonthReturnPct":  0.8187,
                      "annualizedYieldPct":  3.32,
                      "riskNote":  "CD 91일물 추종 · 1주 약 5.8만 원으로 소액 분할 매수에 유리",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=357870",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                  },
                  {
                      "ticker":  "455890",
@@ -1186,15 +1791,15 @@ window.__PARKING_ETFS__ = {
                      "type":  "mmf",
                      "typeLabel":  "머니마켓",
                      "ter":  0.05,
-                     "nowVal":  56042,
+                     "nowVal":  56045,
                      "nav":  56049,
-                     "aumEok":  33223,
+                     "aumEok":  33225,
                      "threeMonthReturnPct":  0.9185,
                      "annualizedYieldPct":  3.72,
                      "riskNote":  "국내 1세대 머니마켓 액티브 ETF, 유동성 우수",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=455890",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                  },
                  {
                      "ticker":  "481050",
@@ -1203,7 +1808,7 @@ window.__PARKING_ETFS__ = {
                      "type":  "cd",
                      "typeLabel":  "CD금리",
                      "ter":  0.03,
-                     "nowVal":  1022860,
+                     "nowVal":  1022862,
                      "nav":  1022892,
                      "aumEok":  27195,
                      "threeMonthReturnPct":  0.9187,
@@ -1211,7 +1816,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "양도성예금증서(CD) 금리 매일 복리 추종",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=481050",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                  },
                  {
                      "ticker":  "449170",
@@ -1228,7 +1833,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "KOFR 익일물 금리 매일 복리 반영 · 총보수 연 0.03%",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=449170",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                  },
                  {
                      "ticker":  "477080",
@@ -1237,7 +1842,7 @@ window.__PARKING_ETFS__ = {
                      "type":  "cd",
                      "typeLabel":  "CD금리",
                      "ter":  0.02,
-                     "nowVal":  108445,
+                     "nowVal":  108440,
                      "nav":  108449,
                      "aumEok":  16301,
                      "threeMonthReturnPct":  0.8088,
@@ -1245,7 +1850,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "CD 91일물 금리 추종 · 1주 약 10.8만 원",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=477080",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                  },
                  {
                      "ticker":  "157450",
@@ -1262,7 +1867,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "단기 통안채·초단기 우량채권 중심 파킹형 ETF",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=157450",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                  },
                  {
                      "ticker":  "475630",
@@ -1271,7 +1876,7 @@ window.__PARKING_ETFS__ = {
                      "type":  "cd",
                      "typeLabel":  "CD금리",
                      "ter":  0.03,
-                     "nowVal":  1067920,
+                     "nowVal":  1067915,
                      "nav":  1067916,
                      "aumEok":  12624,
                      "threeMonthReturnPct":  0.9075,
@@ -1279,7 +1884,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "양도성예금증서(CD) 금리 매일 복리 추종",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=475630",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                  },
                  {
                      "ticker":  "487340",
@@ -1288,7 +1893,7 @@ window.__PARKING_ETFS__ = {
                      "type":  "mmf",
                      "typeLabel":  "머니마켓",
                      "ter":  0.05,
-                     "nowVal":  102512,
+                     "nowVal":  102515,
                      "nav":  102513,
                      "aumEok":  11752,
                      "threeMonthReturnPct":  0.9736,
@@ -1296,7 +1901,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "단기채·CP 적극 편입으로 높은 단기 수익률 추구",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=487340",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                  },
                  {
                      "ticker":  "469830",
@@ -1305,15 +1910,15 @@ window.__PARKING_ETFS__ = {
                      "type":  "short_bond",
                      "typeLabel":  "초단기채",
                      "ter":  0.05,
-                     "nowVal":  54952,
+                     "nowVal":  54950,
                      "nav":  54956,
-                     "aumEok":  10338,
+                     "aumEok":  10337,
                      "threeMonthReturnPct":  0.9461,
                      "annualizedYieldPct":  3.84,
                      "riskNote":  "단기 통안채·초단기 우량채권 중심 파킹형 ETF",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=469830",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                  },
                  {
                      "ticker":  "479520",
@@ -1322,15 +1927,15 @@ window.__PARKING_ETFS__ = {
                      "type":  "kofr",
                      "typeLabel":  "KOFR",
                      "ter":  0.03,
-                     "nowVal":  107285,
+                     "nowVal":  107287,
                      "nav":  107249,
-                     "aumEok":  9931,
+                     "aumEok":  9932,
                      "threeMonthReturnPct":  0.7749,
                      "annualizedYieldPct":  3.14,
                      "riskNote":  "한국 무위험지표금리(KOFR) 익일물 매일 복리 추종",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=479520",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                  },
                  {
                      "ticker":  "477050",
@@ -1347,7 +1952,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "초단기 국공채·CP·전단채 분산 운용 파킹형 ETF",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=477050",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                  },
                  {
                      "ticker":  "479080",
@@ -1364,7 +1969,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "초단기 국공채·CP·전단채 분산 운용 파킹형 ETF",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=479080",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                  },
                  {
                      "ticker":  "0232A0",
@@ -1381,7 +1986,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "초단기 국공채·CP·전단채 분산 운용 파킹형 ETF",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=0232A0",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                  },
                  {
                      "ticker":  "499660",
@@ -1390,7 +1995,7 @@ window.__PARKING_ETFS__ = {
                      "type":  "cd",
                      "typeLabel":  "CD금리",
                      "ter":  0.03,
-                     "nowVal":  1001662,
+                     "nowVal":  1001660,
                      "nav":  1001661,
                      "aumEok":  4426,
                      "threeMonthReturnPct":  0.8534,
@@ -1398,7 +2003,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "양도성예금증서(CD) 금리 매일 복리 추종",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=499660",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                  },
                  {
                      "ticker":  "497880",
@@ -1407,15 +2012,15 @@ window.__PARKING_ETFS__ = {
                      "type":  "cd",
                      "typeLabel":  "CD금리",
                      "ter":  0.03,
-                     "nowVal":  50100,
+                     "nowVal":  50097,
                      "nav":  50101,
-                     "aumEok":  3320,
+                     "aumEok":  3319,
                      "threeMonthReturnPct":  0.9729,
                      "annualizedYieldPct":  3.95,
                      "riskNote":  "양도성예금증서(CD) 금리 매일 복리 추종",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=497880",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                  },
                  {
                      "ticker":  "190620",
@@ -1432,7 +2037,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "단기 통안채·초단기 우량채권 중심 파킹형 ETF",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=190620",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                  },
                  {
                      "ticker":  "476450",
@@ -1441,7 +2046,7 @@ window.__PARKING_ETFS__ = {
                      "type":  "mmf",
                      "typeLabel":  "머니마켓",
                      "ter":  0.05,
-                     "nowVal":  53340,
+                     "nowVal":  53345,
                      "nav":  53344,
                      "aumEok":  2601,
                      "threeMonthReturnPct":  0.9655,
@@ -1449,7 +2054,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "초단기 국공채·CP·전단채 분산 운용 파킹형 ETF",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=476450",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                  },
                  {
                      "ticker":  "196230",
@@ -1466,7 +2071,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "단기 통안채·초단기 우량채권 중심 파킹형 ETF",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=196230",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                  },
                  {
                      "ticker":  "486830",
@@ -1483,7 +2088,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "초단기 국공채·CP·전단채 분산 운용 파킹형 ETF",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=486830",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                  },
                  {
                      "ticker":  "458210",
@@ -1500,7 +2105,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "양도성예금증서(CD) 금리 매일 복리 추종",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=458210",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                  },
                  {
                      "ticker":  "0221V0",
@@ -1509,7 +2114,7 @@ window.__PARKING_ETFS__ = {
                      "type":  "short_bond",
                      "typeLabel":  "초단기채",
                      "ter":  0.05,
-                     "nowVal":  101500,
+                     "nowVal":  101505,
                      "nav":  101497,
                      "aumEok":  1490,
                      "threeMonthReturnPct":  0.9199,
@@ -1517,7 +2122,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "단기 통안채·초단기 우량채권 중심 파킹형 ETF",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=0221V0",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                  },
                  {
                      "ticker":  "484890",
@@ -1534,7 +2139,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "초단기 국공채·CP·전단채 분산 운용 파킹형 ETF",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=484890",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                  },
                  {
                      "ticker":  "491610",
@@ -1551,7 +2156,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "양도성예금증서(CD) 금리 매일 복리 추종",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=491610",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                  },
                  {
                      "ticker":  "491230",
@@ -1560,7 +2165,7 @@ window.__PARKING_ETFS__ = {
                      "type":  "mmf",
                      "typeLabel":  "머니마켓",
                      "ter":  0.05,
-                     "nowVal":  53015,
+                     "nowVal":  53010,
                      "nav":  53009,
                      "aumEok":  1297,
                      "threeMonthReturnPct":  0.8657,
@@ -1568,7 +2173,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "초단기 국공채·CP·전단채 분산 운용 파킹형 ETF",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=491230",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                  },
                  {
                      "ticker":  "458030",
@@ -1585,7 +2190,7 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "초단기 국공채·CP·전단채 분산 운용 파킹형 ETF",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=458030",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                  },
                  {
                      "ticker":  "0113P0",
@@ -1602,13 +2207,13 @@ window.__PARKING_ETFS__ = {
                      "riskNote":  "초단기 국공채·CP·전단채 분산 운용 파킹형 ETF",
                      "officialUrl":  "https://finance.naver.com/item/main.naver?code=0113P0",
                      "scanMode":  "live",
-                     "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                     "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                  }
              ]
 };
 window.__PARKING_DEPOSITS__ = {
     "meta":  {
-                 "updatedAt":  "2026-12-11T09:44:51+09:00",
+                 "updatedAt":  "2026-12-11T10:46:11+09:00",
                  "source":  "curated-and-live-scanned",
                  "note":  "주요 1금융권·인터넷은행·저축은행 정기예금 12종 및 적금 10종의 기간별(6/12/24/36개월) 세전 금리 데이터입니다. 카카오뱅크·케이뱅크 공개 상품은 매일 실시간 스캔되며, FINLIFE_API_KEY 설정 시 금융감독원 공식 API와도 연동됩니다."
              },
@@ -1646,7 +2251,7 @@ window.__PARKING_DEPOSITS__ = {
                          "officialUrl":  "https://www.kakaobank.com/products/deposit",
                          "badgeColor":  "#E5C300",
                          "scanMode":  "live",
-                         "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                         "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                      },
                      {
                          "id":  "kbank-codek-deposit",
@@ -2057,7 +2662,7 @@ window.__PARKING_DEPOSITS__ = {
                         "officialUrl":  "https://www.kbanknow.com/ib20/mnu/FPMDPT050000",
                         "badgeColor":  "#0F1E6E",
                         "scanMode":  "live",
-                        "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                        "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                     },
                     {
                         "id":  "kakaobank-26weeks",
@@ -2092,7 +2697,7 @@ window.__PARKING_DEPOSITS__ = {
                         "officialUrl":  "https://www.kakaobank.com/products/26weeks",
                         "badgeColor":  "#E5C300",
                         "scanMode":  "live",
-                        "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                        "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                     },
                     {
                         "id":  "tossbank-free-saving",
@@ -2399,7 +3004,7 @@ window.__PARKING_DEPOSITS__ = {
                         "officialUrl":  "https://www.kakaobank.com/products/savings",
                         "badgeColor":  "#E5C300",
                         "scanMode":  "live",
-                        "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                        "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                     },
                     {
                         "id":  "kakaobank-m1savings",
@@ -2434,13 +3039,13 @@ window.__PARKING_DEPOSITS__ = {
                         "officialUrl":  "https://www.kakaobank.com/products/m1savings",
                         "badgeColor":  "#E5C300",
                         "scanMode":  "live",
-                        "lastScannedAt":  "2026-12-11T09:44:51+09:00"
+                        "lastScannedAt":  "2026-12-11T10:46:11+09:00"
                     }
                 ]
 };
 window.__PARKING_FX__ = {
     "meta":  {
-                 "updatedAt":  "2026-12-11T09:44:51+09:00",
+                 "updatedAt":  "2026-12-11T10:46:11+09:00",
                  "source":  "open.er-api.com",
                  "note":  "국제 시장 기준 환율(매매기준율 근사치)을 매일 2회(08:30·16:30 KST) 자동 스캔하며, 계산기에서 실시간 새로고침을 지원합니다. 실제 은행·카드사 결제 환율은 고시 회차 및 우대율에 따라 소폭 차이가 날 수 있습니다.",
                  "sourceUpdatedUtc":  "Fri, 11 Dec 2026 00:02:31 +0000"

@@ -396,11 +396,14 @@
     const maxK = Math.min(Math.max(1, options.maxAccounts), nonDominated.length, 5);
 
     // 4. k = 2 .. maxK 전역 최적해 탐색
-    //    k <= 4: nonDominated 전체 전수 탐색 (100% 전역 최적해 보장)
-    //    k == 5: k=4 상위 60개 조합에 나머지 모든 상품을 1개씩 결합 (완벽한 단조성 보장)
+    //    k <= 3 (및 후보 <= 18일 때 k == 4): nonDominated 전체 전수 탐색
+    //    후보 > 18일 때 k == 4: k=3 상위 80개 조합에 나머지 모든 상품을 1개씩 결합 (모바일 10ms 이내 & 단조성 유지)
+    //    k == 5: k=4 상위 60개 조합에 나머지 모든 상품을 1개씩 결합
     let overallBest = singleBest;
     const MIN_GAIN_PER_EXTRA_ACCOUNT = 1000;
+    let topK3Subsets = [];
     let topK4Subsets = [];
+    const useBeamFor4 = nonDominated.length > 18;
 
     function evaluateCandidate(res, currentBest) {
       if (
@@ -413,22 +416,29 @@
       return currentBest;
     }
 
-    for (let k = 2; k <= Math.min(maxK, 4); k++) {
+    const directMaxK = useBeamFor4 ? Math.min(maxK, 3) : Math.min(maxK, 4);
+    for (let k = 2; k <= directMaxK; k++) {
       const combos = combinations(nonDominated, k);
       let bestForK = null;
-      const scoredFor4 = k === 4 && maxK === 5 ? [] : null;
+      const collectFor3 = k === 3 && useBeamFor4 && maxK >= 4;
+      const collectFor4 = k === 4 && !useBeamFor4 && maxK === 5;
+      const scored = collectFor3 || collectFor4 ? [] : null;
 
       for (let c = 0; c < combos.length; c++) {
         const res = allocateSubsetBest(combos[c], safeTotal, options);
         bestForK = evaluateCandidate(res, bestForK);
-        if (scoredFor4) {
-          scoredFor4.push({ combo: combos[c], totalAllocated: res.totalAllocated, net: res.totalAnnualNet });
+        if (scored) {
+          scored.push({ combo: combos[c], totalAllocated: res.totalAllocated, net: res.totalAnnualNet });
         }
       }
 
-      if (scoredFor4) {
-        scoredFor4.sort((a, b) => b.totalAllocated - a.totalAllocated || b.net - a.net);
-        topK4Subsets = scoredFor4.slice(0, 60).map((s) => s.combo);
+      if (scored) {
+        scored.sort((a, b) => b.totalAllocated - a.totalAllocated || b.net - a.net);
+        if (collectFor3) {
+          topK3Subsets = scored.slice(0, 80).map((s) => s.combo);
+        } else if (collectFor4) {
+          topK4Subsets = scored.slice(0, 60).map((s) => s.combo);
+        }
       }
 
       if (bestForK) {
@@ -440,6 +450,46 @@
             gain >= extraAccounts * MIN_GAIN_PER_EXTRA_ACCOUNT)
         ) {
           overallBest = bestForK;
+        }
+      }
+    }
+
+    if (useBeamFor4 && maxK >= 4 && topK3Subsets.length > 0) {
+      const seen4 = new Set();
+      let bestFor4 = null;
+      const scoredFor4 = maxK === 5 ? [] : null;
+      for (let i = 0; i < topK3Subsets.length; i++) {
+        const baseCombo = topK3Subsets[i];
+        const baseIds = new Set(baseCombo.map((p) => p.id));
+        for (let j = 0; j < nonDominated.length; j++) {
+          const cand = nonDominated[j];
+          if (baseIds.has(cand.id)) continue;
+          const combo4 = baseCombo.concat([cand]);
+          const key = combo4.map((p) => p.id).sort().join('|');
+          if (seen4.has(key)) continue;
+          seen4.add(key);
+          const res = allocateSubsetBest(combo4, safeTotal, options);
+          bestFor4 = evaluateCandidate(res, bestFor4);
+          if (scoredFor4) {
+            scoredFor4.push({ combo: combo4, totalAllocated: res.totalAllocated, net: res.totalAnnualNet });
+          }
+        }
+      }
+
+      if (scoredFor4) {
+        scoredFor4.sort((a, b) => b.totalAllocated - a.totalAllocated || b.net - a.net);
+        topK4Subsets = scoredFor4.slice(0, 60).map((s) => s.combo);
+      }
+
+      if (bestFor4) {
+        const extraAccounts = Math.max(0, bestFor4.allocations.length - overallBest.allocations.length);
+        const gain = bestFor4.totalAnnualNet - overallBest.totalAnnualNet;
+        if (
+          bestFor4.totalAllocated > overallBest.totalAllocated ||
+          (bestFor4.totalAllocated === overallBest.totalAllocated &&
+            gain >= extraAccounts * MIN_GAIN_PER_EXTRA_ACCOUNT)
+        ) {
+          overallBest = bestFor4;
         }
       }
     }
