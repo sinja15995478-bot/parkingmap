@@ -1,6 +1,7 @@
 /**
- * 파킹맵(ParkingMap) 월배당 ETF 시뮬레이터 & 목표 월배당 역산 계산기
- * - 기존 파킹형 ETF 실시간 스캔(네이버 금융 API)과 연동된 12종 시세 활용
+ * 파킹맵(ParkingMap) 국내 상장 월배당 ETF 12종 + 미국 직투 배당주·ETF 10종 시뮬레이터
+ * - 국내 12종: 네이버 금융 실시간 API 연동
+ * - 미국 10종: Yahoo Finance v8 실시간 달러 현재가 + 최근 12개월 실제 배당률(TTM) + 실시간 원/달러 환율 연동
  */
 (function () {
   'use strict';
@@ -9,16 +10,17 @@
 
   const state = {
     data: null,
+    usdKrw: 1450,
+    market: 'kr', // 'kr' | 'us'
     mode: 'invest', // 'invest' | 'target'
     selectedTicker: '458730',
     customYieldPct: 3.6,
-    customGrowthPct: 5.0,
+    customGrowthPct: 7.0,
     principal: 100000000,
     monthlyAdd: 500000,
     years: 10,
     accountType: 'isa_normal', // general | isa_normal | isa_low | pension
     reinvest: true,
-    // 목표 월배당 역산 모드
     targetMonthlyNet: 1000000
   };
 
@@ -48,15 +50,27 @@
     if (el) el.textContent = txt;
   }
 
-  /**
-   * 계좌 유형별 연간 배당소득세 계산
-   * - general: 15.4%
-   * - isa_normal: 연 200만 원 비과세, 초과 9.9% (단순 연환산 기준 참고)
-   * - isa_low: 연 400만 원 비과세, 초과 9.9%
-   * - pension: 과세이연 0% (연금 수령 시 3.3~5.5% 연금소득세 별도)
-   */
-  function calcAnnualTax(annualGross, accountType) {
+  function getActiveList() {
+    if (!state.data) return [];
+    return state.market === 'us' ? (state.data.usEtfs || []) : (state.data.etfs || []);
+  }
+
+  function getItemYieldPct(item) {
+    if (!item) return 3.6;
+    return state.market === 'us' ? Number(item.ttmYieldPct || 3.5) : Number(item.estDividendYieldPct || 3.6);
+  }
+
+  function getItemPriceKrw(item) {
+    if (!item) return 0;
+    return state.market === 'us' ? Math.round(Number(item.priceUsd || 0) * state.usdKrw) : Number(item.nowVal || 0);
+  }
+
+  function calcAnnualTax(annualGross, accountType, isUsMarket) {
     if (annualGross <= 0) return 0;
+    if (isUsMarket) {
+      // 미국 직투 배당: 미국 원천징수 15%
+      return Math.floor(annualGross * 0.15);
+    }
     if (accountType === 'pension') return 0;
     if (accountType === 'isa_normal') {
       return Math.floor(Math.max(0, annualGross - 2000000) * 0.099);
@@ -67,30 +81,30 @@
     return Math.floor(annualGross * 0.154);
   }
 
-  function getSelectedEtf() {
-    if (!state.data || !state.data.etfs) return null;
-    return state.data.etfs.find((e) => e.ticker === state.selectedTicker) || state.data.etfs[0];
+  function getSelectedItem() {
+    const list = getActiveList();
+    return list.find((e) => e.ticker === state.selectedTicker) || list[0] || null;
   }
 
   function renderInvestMode() {
-    const etf = getSelectedEtf();
+    const isUs = state.market === 'us';
+    const etf = getSelectedItem();
     const yPct = Math.max(0.1, state.customYieldPct);
     const gPct = Math.max(0, state.customGrowthPct);
     const yDec = yPct / 100;
     const gDec = gPct / 100;
 
-    // 1년차 (초기 원금 기준)
     const year1Gross = Math.round(state.principal * yDec);
-    const year1Tax = calcAnnualTax(year1Gross, state.accountType);
+    const year1Tax = calcAnnualTax(year1Gross, state.accountType, isUs);
     const year1Net = Math.max(0, year1Gross - year1Tax);
     const year1MonthlyNet = Math.round(year1Net / 12);
 
-    const genTax1 = calcAnnualTax(year1Gross, 'general');
+    const genTax1 = calcAnnualTax(year1Gross, 'general', false);
     const taxSaved1 = Math.max(0, genTax1 - year1Tax);
 
-    const sharesNow = etf && etf.nowVal > 0 ? Math.floor(state.principal / etf.nowVal) : 0;
+    const unitPriceKrw = getItemPriceKrw(etf);
+    const sharesNow = unitPriceKrw > 0 ? Math.floor(state.principal / unitPriceKrw) : 0;
 
-    // 다년간 DRIP 시뮬레이션 (보수적으로 주가 등락 0% 가정, 배당 재투자 + 월 적립 + 배당성장 반영)
     let balance = state.principal;
     let totalContributed = state.principal;
     const milestones = [];
@@ -100,13 +114,13 @@
       for (let m = 1; m <= 12; m++) {
         const mGross = balance * (curYield / 12);
         yrGross += mGross;
-        const mTaxRate = yrGross > 0 ? (calcAnnualTax(yrGross, state.accountType) / yrGross) : 0;
+        const mTaxRate = yrGross > 0 ? (calcAnnualTax(yrGross, state.accountType, isUs) / yrGross) : 0;
         const mNet = mGross * (1 - mTaxRate);
         balance += state.monthlyAdd;
         totalContributed += state.monthlyAdd;
         if (state.reinvest) balance += mNet;
       }
-      const yrTax = calcAnnualTax(yrGross, state.accountType);
+      const yrTax = calcAnnualTax(yrGross, state.accountType, isUs);
       const yrNet = Math.max(0, yrGross - yrTax);
       milestones.push({
         year: yr,
@@ -118,15 +132,21 @@
     }
 
     const targetRow = milestones[Math.min(milestones.length - 1, Math.max(0, state.years - 1))];
+    const monthlyUsdStr = isUs ? ` (약 $${(year1MonthlyNet / state.usdKrw).toFixed(1)}/월)` : '';
 
-    setTxt('divHeroMonthly', fmtWon(year1MonthlyNet));
-    setTxt('divHeroSub', `${etf ? etf.name : '직접 입력'} (추정 연 ${yPct.toFixed(1)}%) · 초기 투자 ${fmtMan(state.principal)} 기준`);
-    setTxt('divKpiAnnualNet', fmtWon(year1Net));
-    setTxt('divKpiTaxSaved', taxSaved1 > 0 ? `연 +${fmtWon(taxSaved1)} 절세` : '일반과세 15.4%');
-    setTxt('divKpiShares', sharesNow > 0 ? `약 ${sharesNow.toLocaleString('ko-KR')}주 (현재가 ${etf.nowVal.toLocaleString('ko-KR')}원)` : '-');
+    setTxt('divHeroMonthly', fmtWon(year1MonthlyNet) + monthlyUsdStr);
+    setTxt('divHeroSub', `${etf ? etf.name : '직접 입력'} (연 ${yPct.toFixed(2)}%) · 초기 투자 ${fmtMan(state.principal)}${isUs ? ` (약 $${Math.round(state.principal / state.usdKrw).toLocaleString('ko-KR')})` : ''} 기준`);
+    setTxt('divKpiAnnualNet', fmtWon(year1Net) + (isUs ? ` ($${Math.round(year1Net / state.usdKrw).toLocaleString('ko-KR')})` : ''));
+    setTxt('divKpiTaxSaved', isUs
+      ? '미국 원천징수 15%'
+      : (taxSaved1 > 0 ? `연 +${fmtWon(taxSaved1)} 절세` : '일반과세 15.4%'));
+    setTxt('divKpiShares', sharesNow > 0
+      ? (isUs
+        ? `약 ${sharesNow.toLocaleString('ko-KR')}주 ($${Number(etf.priceUsd).toFixed(2)})`
+        : `약 ${sharesNow.toLocaleString('ko-KR')}주 (${etf.nowVal.toLocaleString('ko-KR')}원)`)
+      : '-');
     setTxt('divFutureBadge', `${state.years}년 후 예상 월배당: ${fmtWon(targetRow.monthlyNet)}`);
 
-    // 연차별 마일스톤 표
     const msBody = document.getElementById('divMilestoneBody');
     if (msBody) {
       const pickYears = [1, 3, 5, 10, 15, 20].filter((y) => y <= Math.max(10, state.years) || y === state.years);
@@ -147,15 +167,14 @@
     }
   }
 
-  function solveRequiredPrincipal(targetAnnualNet, yieldPct, accountType) {
+  function solveRequiredPrincipal(targetAnnualNet, yieldPct, accountType, isUs) {
     const yDec = Math.max(0.001, yieldPct / 100);
-    // 이분 탐색으로 정확히 목표 세후 연배당을 만드는 원금 산출
     let lo = 0;
     let hi = 50000000000;
     for (let i = 0; i < 45; i++) {
       const mid = (lo + hi) / 2;
       const gross = mid * yDec;
-      const net = gross - calcAnnualTax(gross, accountType);
+      const net = gross - calcAnnualTax(gross, accountType, isUs);
       if (net < targetAnnualNet) lo = mid;
       else hi = mid;
     }
@@ -163,24 +182,33 @@
   }
 
   function renderTargetMode() {
-    if (!state.data || !state.data.etfs) return;
+    const isUs = state.market === 'us';
+    const list = getActiveList();
+    if (!list.length) return;
     const targetAnnualNet = state.targetMonthlyNet * 12;
-    setTxt('divTargetTitle', `세후 월배당 ${fmtWon(state.targetMonthlyNet)} (연 ${fmtMan(targetAnnualNet)}) 만들기`);
+    setTxt('divTargetTitle', `${isUs ? '🇺🇸 미국 직투(원천징수 15%)' : '🇰🇷 국내 상장 ETF'} — 세후 월배당 ${fmtWon(state.targetMonthlyNet)} 만들기`);
 
     const tbody = document.getElementById('divTargetBody');
     if (tbody) {
-      tbody.innerHTML = state.data.etfs.map((e) => {
-        const reqPrincipal = solveRequiredPrincipal(targetAnnualNet, e.estDividendYieldPct, state.accountType);
-        const reqShares = e.nowVal > 0 ? Math.ceil(reqPrincipal / e.nowVal) : 0;
+      tbody.innerHTML = list.map((e) => {
+        const yPct = getItemYieldPct(e);
+        const reqPrincipal = solveRequiredPrincipal(targetAnnualNet, yPct, state.accountType, isUs);
+        const unitPriceKrw = getItemPriceKrw(e);
+        const reqShares = unitPriceKrw > 0 ? Math.ceil(reqPrincipal / unitPriceKrw) : 0;
+        const priceLabel = isUs ? `$${Number(e.priceUsd).toFixed(2)}` : `${e.nowVal.toLocaleString('ko-KR')}원`;
+        const subMeta = isUs
+          ? `${esc(e.category)} · 연 $${Number(e.ttmDivUsd || 0).toFixed(2)}/주`
+          : `${esc(e.category)} · 순자산 ${Number(e.aumEok || 0).toLocaleString('ko-KR')}억`;
+        const reqSub = isUs ? `<div style="font-size:0.74rem;color:var(--text-muted);">약 $${Math.round(reqPrincipal / state.usdKrw).toLocaleString('ko-KR')}</div>` : '';
         return `
           <tr>
             <td>
               <strong>${esc(e.name)}</strong>
-              <div style="font-size:0.75rem;color:var(--text-muted);">${esc(e.category)} · 순자산 ${Number(e.aumEok || 0).toLocaleString('ko-KR')}억</div>
+              <div style="font-size:0.75rem;color:var(--text-muted);">${subMeta}</div>
             </td>
-            <td class="td-right num">${e.nowVal.toLocaleString('ko-KR')}원</td>
-            <td class="td-right num" style="font-weight:700;color:var(--brand);">연 ${e.estDividendYieldPct.toFixed(1)}%</td>
-            <td class="td-right num" style="font-weight:800;">${fmtMan(reqPrincipal)}</td>
+            <td class="td-right num">${priceLabel}</td>
+            <td class="td-right num" style="font-weight:700;color:var(--brand);">연 ${yPct.toFixed(2)}%</td>
+            <td class="td-right num" style="font-weight:800;">${fmtMan(reqPrincipal)}${reqSub}</td>
             <td class="td-right num">${reqShares.toLocaleString('ko-KR')}주</td>
           </tr>
         `;
@@ -189,21 +217,48 @@
   }
 
   function renderEtfCatalog() {
-    if (!state.data || !state.data.etfs) return;
+    const isUs = state.market === 'us';
+    const list = getActiveList();
+    if (!list.length) return;
+
     const sel = document.getElementById('divEtfSelect');
-    if (sel && sel.options.length === 0) {
-      sel.innerHTML = state.data.etfs.map((e) =>
-        `<option value="${esc(e.ticker)}">${esc(e.name)} (연 ${e.estDividendYieldPct.toFixed(1)}% · ${e.nowVal.toLocaleString('ko-KR')}원)</option>`
-      ).join('');
+    if (sel) {
+      sel.innerHTML = list.map((e) => {
+        const yPct = getItemYieldPct(e);
+        const pStr = isUs ? `$${Number(e.priceUsd).toFixed(2)}` : `${e.nowVal.toLocaleString('ko-KR')}원`;
+        return `<option value="${esc(e.ticker)}">${esc(e.name)} (연 ${yPct.toFixed(2)}% · ${pStr})</option>`;
+      }).join('');
       sel.value = state.selectedTicker;
     }
 
+    setTxt('divCatalogHeading', isUs
+      ? `미국 직투 인기 배당주 · ETF ${list.length}종 실시간 시세`
+      : `국내 상장 인기 월배당 ETF ${list.length}종 실시간 시세`);
+    setTxt('divCatalogDesc', isUs
+      ? `행(종목)을 클릭하면 위 계산기에 즉시 반영됩니다. 달러 현재가와 최근 12개월 실제 배당률(TTM)이 Yahoo Finance API로 매일 2회 자동 갱신됩니다.`
+      : `행(종목)을 클릭하면 위 계산기에 즉시 반영됩니다. 현재가·순자산·3개월 수익률은 파킹형 ETF 스캔 시 매일 2회 함께 갱신됩니다.`);
+
     const tbody = document.getElementById('divCatalogBody');
     if (tbody) {
-      tbody.innerHTML = state.data.etfs.map((e) => {
+      tbody.innerHTML = list.map((e) => {
+        const isSel = e.ticker === state.selectedTicker;
+        if (isUs) {
+          return `
+            <tr ${isSel ? 'style="background:#EFF6FF;"' : ''} data-pick-etf="${esc(e.ticker)}" style="cursor:pointer;">
+              <td>
+                <strong>${esc(e.name)}</strong> <span class="pill pill-blue" style="font-size:0.7rem;">${esc(e.payoutFreq || '배당')}</span>
+                <div style="font-size:0.75rem;color:var(--text-muted);">${esc(e.fullName || e.category)} · ${esc(e.note)}</div>
+              </td>
+              <td class="td-right num">$${Number(e.priceUsd).toFixed(2)}</td>
+              <td class="td-right num" style="color:var(--brand);font-weight:800;">연 ${Number(e.ttmYieldPct).toFixed(2)}%</td>
+              <td class="td-right num">$${Number(e.ttmDivUsd || 0).toFixed(2)}/년</td>
+              <td class="td-right num">${esc(e.ticker)}</td>
+              <td class="td-right"><a href="${esc(e.yahooUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:700;">시세 ↗</a></td>
+            </tr>
+          `;
+        }
         const r3 = Number(e.threeMonthReturnPct || 0);
         const rColor = r3 >= 0 ? 'var(--accent-green)' : 'var(--accent-red)';
-        const isSel = e.ticker === state.selectedTicker;
         return `
           <tr ${isSel ? 'style="background:#EFF6FF;"' : ''} data-pick-etf="${esc(e.ticker)}" style="cursor:pointer;">
             <td>
@@ -230,19 +285,42 @@
 
   function selectEtf(ticker) {
     state.selectedTicker = ticker;
-    const etf = getSelectedEtf();
+    const etf = getSelectedItem();
     if (etf) {
-      state.customYieldPct = etf.estDividendYieldPct;
-      state.customGrowthPct = etf.estDividendGrowthPct;
+      state.customYieldPct = getItemYieldPct(etf);
+      state.customGrowthPct = Number(etf.estDividendGrowthPct || 0);
       const sel = document.getElementById('divEtfSelect');
       if (sel) sel.value = ticker;
       const yi = document.getElementById('divYieldInput');
-      if (yi) yi.value = state.customYieldPct.toFixed(1);
+      if (yi) yi.value = state.customYieldPct.toFixed(2);
       const gi = document.getElementById('divGrowthInput');
       if (gi) gi.value = state.customGrowthPct.toFixed(1);
     }
     renderEtfCatalog();
     renderAll();
+  }
+
+  function switchMarket(market) {
+    state.market = market === 'us' ? 'us' : 'kr';
+    const isUs = state.market === 'us';
+    document.querySelectorAll('[data-div-market]').forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-div-market') === state.market);
+    });
+    const accWrap = document.getElementById('divAccountWrap');
+    const usNotice = document.getElementById('divUsTaxNotice');
+    const tAccSel = document.getElementById('divTargetAccountSelect');
+    if (accWrap) accWrap.style.display = isUs ? 'none' : '';
+    if (usNotice) usNotice.style.display = isUs ? '' : 'none';
+    if (tAccSel) tAccSel.disabled = isUs;
+
+    setTxt('divMarketFxBadge', isUs
+      ? `적용 환율 1 USD = ${state.usdKrw.toLocaleString('ko-KR')}원 · 미국 원천징수 15%`
+      : '원화(KRW) 기준 · ISA / 연금저축 절세 비교');
+
+    const list = getActiveList();
+    if (list.length > 0) {
+      selectEtf(list[0].ticker);
+    }
   }
 
   function renderAll() {
@@ -265,6 +343,9 @@
   }
 
   function bindEvents() {
+    document.querySelectorAll('[data-div-market]').forEach((btn) => {
+      btn.addEventListener('click', () => switchMarket(btn.getAttribute('data-div-market')));
+    });
     document.querySelectorAll('[data-div-mode]').forEach((btn) => {
       btn.addEventListener('click', () => switchMode(btn.getAttribute('data-div-mode')));
     });
@@ -349,20 +430,23 @@
         const res = await fetch('data/dividends.json');
         state.data = await res.json();
       }
+      if (window.__PARKING_FX__ && window.__PARKING_FX__.currencies) {
+        const usd = window.__PARKING_FX__.currencies.find((c) => c.code === 'USD');
+        if (usd && usd.krwPerUnit > 0) state.usdKrw = Number(usd.krwPerUnit);
+      }
     } catch (err) {
       console.error('월배당 ETF 데이터 로드 오류:', err);
       return;
     }
 
     if (state.data && state.data.meta && state.data.meta.updatedAt) {
-      setTxt('divFreshnessText', `${state.data.meta.updatedAt.slice(0, 10)} 시세 연동`);
+      setTxt('divFreshnessText', `${state.data.meta.updatedAt.slice(0, 10)} 국내·미국 시세`);
     }
 
     bindEvents();
-    renderEtfCatalog();
-    selectEtf(state.selectedTicker);
-    const modeParam = new URLSearchParams(window.location.search).get('mode');
-    switchMode(modeParam === 'target' ? 'target' : 'invest');
+    const qs = new URLSearchParams(window.location.search);
+    switchMarket(qs.get('market') === 'us' ? 'us' : 'kr');
+    switchMode(qs.get('mode') === 'target' ? 'target' : 'invest');
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

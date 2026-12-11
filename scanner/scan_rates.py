@@ -18,6 +18,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -295,6 +296,43 @@ def scan_naver_etfs(etf_data: Dict[str, Any], sources: Dict[str, Any], apply_cha
     return updated
 
 
+def scan_us_etfs_yahoo(etf_data: Optional[Dict[str, Any]], div_data: Optional[Dict[str, Any]], apply_changes: bool, now_iso: str) -> int:
+    """미국 달러 파킹 ETF(6종) + 미국 배당주·ETF(10종) 실시간 달러 시세 및 최근 1년 배당률(TTM) 무중단 스캔."""
+    updated = 0
+    targets: List[Dict[str, Any]] = []
+    if etf_data and isinstance(etf_data.get("usEtfs"), list):
+        targets.extend(etf_data["usEtfs"])
+    if div_data and isinstance(div_data.get("usEtfs"), list):
+        targets.extend(div_data["usEtfs"])
+
+    for item in targets:
+        sym = str(item.get("ticker", "")).strip()
+        if not sym:
+            continue
+        url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range=1y&interval=1mo&events=div"
+        try:
+            payload = json.loads(http_get_text(url, timeout=10))
+            res0 = payload["chart"]["result"][0]
+            price = round(float(res0["meta"]["regularMarketPrice"]), 2)
+            if price > 0:
+                divs = (res0.get("events") or {}).get("dividends") or {}
+                sum_div = sum(float(v.get("amount") or 0.0) for v in divs.values())
+                ttm_yield = round((sum_div / price) * 100.0, 2)
+                if apply_changes:
+                    item["priceUsd"] = price
+                    if sum_div > 0 and 0.1 <= ttm_yield <= 35.0:
+                        item["ttmDivUsd"] = round(sum_div, 3)
+                        item["ttmYieldPct"] = ttm_yield
+                    item["scanMode"] = "live"
+                    item["lastScannedAt"] = now_iso
+                updated += 1
+        except Exception:  # noqa: BLE001
+            # 일시적 429/네트워크 오류 시 기존 값 안전 유지
+            pass
+        time.sleep(0.3)
+    return updated
+
+
 def scan_live_deposits_and_savings(dep_data: Dict[str, Any], apply_changes: bool, now_iso: str) -> int:
     updated = 0
     try:
@@ -478,6 +516,7 @@ def main() -> int:
 
         if etf_data:
             report["etfLiveCount"] = scan_naver_etfs(etf_data, sources, not args.dry_run, now_iso, div_data=div_data)
+        report["usEtfLiveCount"] = scan_us_etfs_yahoo(etf_data, div_data, not args.dry_run, now_iso)
         if dep_data:
             report["depositLiveCount"] = scan_live_deposits_and_savings(dep_data, not args.dry_run, now_iso)
         if fx_data:

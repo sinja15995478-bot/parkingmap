@@ -81,6 +81,7 @@ if (Test-Path $dividendsPath) {
 $bankScanLogs = @()
 $etfScanCount = 0
 $divEtfLiveCount = 0
+$usEtfLiveCount = 0
 $depositLiveCount = 0
 $fxLiveCount = 0
 $livePromos   = @()
@@ -316,6 +317,45 @@ if ($FetchLive -and (Test-Path $sourcesPath)) {
         }
     }
 
+    # C-3. 해외(미국) 달러 파킹 ETF 6종 + 미국 배당주·ETF 10종 실시간 스캔 (Yahoo Finance v8, 무중단)
+    $yfHeaders = @{ 'User-Agent' = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/128.0.0.0' }
+    $usLists = @()
+    if ($etfData -and $etfData.usEtfs) { $usLists += ,@($etfData.usEtfs) }
+    if ($dividendsData -and $dividendsData.usEtfs) { $usLists += ,@($dividendsData.usEtfs) }
+    foreach ($uList in $usLists) {
+        foreach ($uItem in $uList) {
+            try {
+                $sym = [string]$uItem.ticker
+                $uUrl = "https://query1.finance.yahoo.com/v8/finance/chart/${sym}?range=1y&interval=1mo&events=div"
+                $yResp = Invoke-RestMethod -Uri $uUrl -Headers $yfHeaders -TimeoutSec 10
+                $res0 = $yResp.chart.result[0]
+                $price = [math]::Round([double]$res0.meta.regularMarketPrice, 2)
+                if ($price -gt 0) {
+                    $sumDiv = 0.0
+                    if ($res0.events -and $res0.events.dividends) {
+                        foreach ($dp in $res0.events.dividends.PSObject.Properties) {
+                            $sumDiv += [double]$dp.Value.amount
+                        }
+                    }
+                    $ttmYield = [math]::Round(($sumDiv / $price) * 100.0, 2)
+                    if (-not $DryRun) {
+                        $uItem.priceUsd = $price
+                        if ($sumDiv -gt 0 -and $ttmYield -ge 0.1 -and $ttmYield -le 35.0) {
+                            $uItem.ttmDivUsd = [math]::Round($sumDiv, 3)
+                            $uItem.ttmYieldPct = $ttmYield
+                        }
+                        Ensure-Prop $uItem 'scanMode' 'live'
+                        Ensure-Prop $uItem 'lastScannedAt' $nowKst
+                    }
+                    $usEtfLiveCount++
+                }
+            } catch {
+                # 개별 미국 종목 일시 오류 시 기존 시세 유지 (무중단)
+            }
+            Start-Sleep -Milliseconds 250
+        }
+    }
+
     # D. 정기예금·적금 실시간 은행 공시 스캔 (카카오뱅크 정기예금, 카카오뱅크 26주적금, 케이뱅크 자유적금)
     if ($depositData) {
         try {
@@ -539,7 +579,7 @@ $report = [pscustomobject]@{
 }
 [System.IO.File]::WriteAllText($reportPath, ($report | ConvertTo-Json -Depth 8), $utf8NoBom)
 
-Write-Output "[OK] 파킹통장 $($data.products.Count)개 | 파킹ETF 실시간 ${etfScanCount}건 | 월배당ETF 실시간 ${divEtfLiveCount}건 | 예금·적금 실시간 ${depositLiveCount}건 | 환율 실시간 ${fxLiveCount}통화 -> data/products-bundle.js 생성 완료"
+Write-Output "[OK] 파킹통장 $($data.products.Count)개 | 파킹ETF 실시간 ${etfScanCount}건 | 월배당ETF 실시간 ${divEtfLiveCount}건 | 미국ETF 실시간 ${usEtfLiveCount}건 | 예금·적금 실시간 ${depositLiveCount}건 | 환율 실시간 ${fxLiveCount}통화 -> data/products-bundle.js 생성 완료"
 foreach ($b in $bankScanLogs) {
     Write-Output "  - [은행] $($b.name): $($b.status) ($($b.detail))"
 }

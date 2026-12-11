@@ -442,9 +442,17 @@
     </section>
       </div><!-- /.bank-view -->
 
-      <!-- [탭 2] 파킹형 ETF (CD·KOFR·머니마켓) 비교 & ISA 절세 뷰 -->
+      <!-- [탭 2] 파킹형 ETF (국내 CD·KOFR + 미국 달러 파킹 SGOV·BIL) 비교 뷰 -->
       <section class="etf-view" id="etfView" aria-label="파킹형 ETF 비교">
         <div class="card etf-top-bar" id="etfSection">
+          <div style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--border);">
+            <div class="segmented" style="grid-template-columns:repeat(2,auto);" role="group" aria-label="파킹형 ETF 시장 선택">
+              <button type="button" class="seg-btn active" data-etf-market="kr">🇰🇷 국내 원화 파킹 ETF</button>
+              <button type="button" class="seg-btn" data-etf-market="us">🇺🇸 미국 달러 파킹 (SGOV·BIL)</button>
+            </div>
+            <span style="font-size:0.8rem;color:var(--text-muted);" id="etfFxHint">실시간 환율 연동</span>
+          </div>
+
           <div class="etf-amount-inline">
             <span style="font-weight:800;font-size:0.92rem;color:var(--text-secondary);">비교 금액</span>
             <input type="text" id="etfAmountInput" class="num" inputmode="numeric" value="30,000,000" aria-label="ETF 비교 금액" />
@@ -454,7 +462,8 @@
             <button type="button" class="quick-btn" data-etf-set="50000000">5,000만</button>
             <button type="button" class="quick-btn" data-etf-set="100000000">1억</button>
           </div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+
+          <div id="etfKrAccountBar" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <span style="font-size:0.82rem;font-weight:700;color:var(--text-secondary);">ETF 계좌 유형</span>
             <div class="segmented" style="grid-template-columns:repeat(3,auto);" role="group" aria-label="ETF 계좌 유형">
               <button type="button" class="seg-btn" data-isa-mode="general">일반계좌 (15.4%)</button>
@@ -462,8 +471,25 @@
               <button type="button" class="seg-btn" data-isa-mode="isa_low">ISA 서민형 (400만 비과세)</button>
             </div>
           </div>
+
+          <div id="etfUsFxBar" style="display:none;width:100%;padding-top:10px;border-top:1px dashed var(--border);">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+              <span style="font-size:0.84rem;font-weight:700;color:var(--text-secondary);">1년 뒤 원/달러 환율 변동 시나리오</span>
+              <span class="num" id="etfUsFxDeltaLabel" style="font-size:0.88rem;font-weight:800;color:var(--brand);">변동 없음 (0원)</span>
+            </div>
+            <input type="range" id="etfUsFxSlider" class="range-slider" min="-150" max="150" step="10" value="0" aria-label="1년 뒤 환율 변동 시나리오" />
+            <div class="quick-add-row" style="margin-top:8px;">
+              <button type="button" class="quick-btn" data-fx-delta="-100">-100원 하락</button>
+              <button type="button" class="quick-btn" data-fx-delta="-50">-50원 하락</button>
+              <button type="button" class="quick-btn" data-fx-delta="0">변동 없음</button>
+              <button type="button" class="quick-btn" data-fx-delta="50">+50원 상승</button>
+              <button type="button" class="quick-btn" data-fx-delta="100">+100원 상승</button>
+            </div>
+          </div>
         </div>
 
+        <!-- 국내 파킹형 ETF 영역 -->
+        <div id="etfKrPane">
         <!-- 3자 정면 대결 카드 -->
         <div class="etf-vs-grid" id="etfVsGrid"></div>
 
@@ -511,6 +537,41 @@
             </table>
           </div>
         </div>
+        </div><!-- /#etfKrPane -->
+
+        <!-- 미국 달러 파킹 ETF (SGOV·BIL 등 6종) 영역 -->
+        <div id="etfUsPane" style="display:none;">
+          <div class="etf-vs-grid" id="etfUsVsGrid"></div>
+
+          <div class="card directory-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">미국 달러 파킹(초단기 국채) ETF 6종 실시간 비교표</h2>
+                <div class="card-subtitle" id="etfUsSubtitle">Yahoo Finance 실시간 달러 시세 · 최근 12개월 실제 배당 합계(TTM) · 미국 원천징수 15% 및 환율 시나리오 반영</div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="rate-table">
+                <thead>
+                  <tr>
+                    <th style="width:44px;">순위</th>
+                    <th>종목명 · 티커</th>
+                    <th>유형</th>
+                    <th class="td-right">현재가(USD) · 매수가능</th>
+                    <th class="td-right">총보수(TER)</th>
+                    <th class="td-right">최근 1년 배당률</th>
+                    <th class="td-right">세후 월/연 배당 (15% 공제)</th>
+                    <th class="td-right">환율 반영 1년 실질수익</th>
+                  </tr>
+                </thead>
+                <tbody id="etfUsTableBody"></tbody>
+              </table>
+            </div>
+            <div style="margin-top:12px;padding:12px 14px;border-radius:10px;background:#FFFBEB;border:1px solid #FDE68A;font-size:0.8rem;color:#92400E;line-height:1.55;">
+              <strong>해외 ETF 투자 유의사항:</strong> 미국 직투 달러 파킹 ETF는 예금자보호 대상이 아니며 ISA 계좌 편입이 불가합니다. 달러 배당금에 미국 원천징수세 15%가 부과되며, <strong>환율 하락 시 원화 기준 원금 손실(환차손)</strong>이 발생할 수 있습니다. 연간 해외주식 매매차익 250만 원 초과분은 양도소득세 22% 대상입니다.
+            </div>
+          </div>
+        </div><!-- /#etfUsPane -->
 
         <!-- 파킹통장 vs 파킹형 ETF 핵심 차이 -->
         <div class="etf-diff-grid">

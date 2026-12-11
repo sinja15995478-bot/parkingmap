@@ -15,6 +15,10 @@
     products: [],
     etfMeta: null,
     etfs: [],
+    usEtfs: [],
+    usdKrw: 1450,
+    etfMarket: 'kr', // 'kr' | 'us'
+    usFxDelta: 0, // -150 ~ +150 원
     activeTab: 'bank', // 'bank' | 'etf'
     amount: 30000000,
     maxAccounts: 3,
@@ -61,7 +65,9 @@
       'toastEl',
       'tabBankCount', 'tabEtfCount', 'livePromoTicker', 'bankView', 'etfView',
       'etfAmountInput', 'etfAmountReadout', 'etfVsGrid', 'etfTypeTabs',
-      'etfSort', 'etfTableBody', 'etfNetColHeader', 'etfTableSubtitle'
+      'etfSort', 'etfTableBody', 'etfNetColHeader', 'etfTableSubtitle',
+      'etfFxHint', 'etfKrAccountBar', 'etfUsFxBar', 'etfKrPane', 'etfUsPane',
+      'etfUsFxSlider', 'etfUsFxDeltaLabel', 'etfUsVsGrid', 'etfUsTableBody'
     ];
     ids.forEach((id) => {
       dom[id] = document.getElementById(id);
@@ -198,6 +204,121 @@
     renderSwitchCalculator(optResult, taxRate);
     renderDirectoryTable(taxRate);
     renderEtfTab(optResult);
+    renderUsEtfTab(optResult);
+  }
+
+  function renderUsEtfTab(bankOptResult) {
+    if (!dom.etfUsTableBody || !state.usEtfs || state.usEtfs.length === 0) return;
+
+    const fxNow = state.usdKrw || 1450;
+    const fxAfter = Math.max(800, fxNow + state.usFxDelta);
+    const usdPrincipal = state.amount / fxNow;
+
+    if (dom.etfFxHint) {
+      dom.etfFxHint.textContent = `적용 환율 1 USD = ${fxNow.toLocaleString('ko-KR')}원 (약 $${Math.round(usdPrincipal).toLocaleString('ko-KR')})`;
+    }
+    if (dom.etfUsFxDeltaLabel) {
+      const sign = state.usFxDelta > 0 ? '+' : '';
+      dom.etfUsFxDeltaLabel.textContent = state.usFxDelta === 0
+        ? `변동 없음 (${fxNow.toLocaleString('ko-KR')}원 유지)`
+        : `${sign}${state.usFxDelta}원 → 1년 뒤 ${fxAfter.toLocaleString('ko-KR')}원`;
+    }
+
+    const sortedUs = state.usEtfs.slice().sort((a, b) => b.ttmYieldPct - a.ttmYieldPct);
+    const topUs = sortedUs[0];
+    const topKr = state.etfs.slice().sort((a, b) => b.annualizedYieldPct - a.annualizedYieldPct)[0];
+    const stdTax = state.meta ? state.meta.taxRateStandard : 0.154;
+    const krIsa = topKr ? E.calculateEtfYield(topKr, state.amount, { accountType: 'isa_normal', taxRateStandard: stdTax }) : null;
+
+    // 미국 직투 달러 배당 (미국 원천징수 15%) + 1년 뒤 환율 반영 원화 실질수익
+    const calcUsItem = (u) => {
+      const annualDivUsdNet = usdPrincipal * (u.ttmYieldPct / 100) * 0.85;
+      const monthlyDivUsdNet = annualDivUsdNet / 12;
+      const endTotalUsd = usdPrincipal + annualDivUsdNet;
+      const endTotalKrw = Math.round(endTotalUsd * fxAfter);
+      const totalNetProfitKrw = endTotalKrw - state.amount;
+      const divOnlyKrw = Math.round(annualDivUsdNet * fxNow);
+      const shares = u.priceUsd > 0 ? Math.floor(usdPrincipal / u.priceUsd) : 0;
+      return { annualDivUsdNet, monthlyDivUsdNet, divOnlyKrw, totalNetProfitKrw, shares };
+    };
+
+    const topUsCalc = calcUsItem(topUs);
+    const bankNet = bankOptResult ? bankOptResult.totalAnnualNet : 0;
+    const krBestNet = Math.max(bankNet, krIsa ? krIsa.annualNet : 0);
+    // 손익분기 환율: (usdPrincipal + annualDivUsdNet) * fxBE - amount = krBestNet
+    const breakEvenFx = (usdPrincipal + topUsCalc.annualDivUsdNet) > 0
+      ? Math.round((state.amount + krBestNet) / (usdPrincipal + topUsCalc.annualDivUsdNet))
+      : fxNow;
+
+    if (dom.etfUsVsGrid) {
+      dom.etfUsVsGrid.innerHTML = `
+        <div class="vs-card">
+          <div class="vs-card-eyebrow">
+            <span>🏦 국내 파킹통장 최적 조합</span>
+            <span class="badge badge-protected">예금자보호</span>
+          </div>
+          <div class="vs-card-name">환율 위험 없음 · 원화 15.4% 과세</div>
+          <div class="vs-card-annual num">연 ${E.formatWon(bankNet)}</div>
+          <div class="vs-card-meta num">월 ${E.formatWon(bankNet / 12)} · 실효 연 ${(bankOptResult ? bankOptResult.effectiveRate : 0).toFixed(2)}%</div>
+        </div>
+        <div class="vs-card">
+          <div class="vs-card-eyebrow">
+            <span>🇰🇷 국내 파킹 ETF 1위 (ISA)</span>
+            <span class="badge badge-daily">200만 비과세</span>
+          </div>
+          <div class="vs-card-name">${topKr ? escapeHtml(topKr.name) : '-'}</div>
+          <div class="vs-card-annual num">연 ${E.formatWon(krIsa ? krIsa.annualNet : 0)}</div>
+          <div class="vs-card-meta num">월 ${E.formatWon(krIsa ? krIsa.monthlyNet : 0)} · 원화 투자</div>
+        </div>
+        <div class="vs-card highlight">
+          <div class="vs-card-eyebrow">
+            <span>🇺🇸 미국 달러 파킹 1위 (${escapeHtml(topUs.ticker)})</span>
+            <span class="badge badge-live">실시간 TTM ${topUs.ttmYieldPct.toFixed(2)}%</span>
+          </div>
+          <div class="vs-card-name">배당 세후 연 $${topUsCalc.annualDivUsdNet.toFixed(1)} · 손익분기 환율 ${breakEvenFx.toLocaleString('ko-KR')}원</div>
+          <div class="vs-card-annual num" style="color:${topUsCalc.totalNetProfitKrw >= 0 ? 'var(--brand)' : 'var(--accent-red)'};">
+            ${topUsCalc.totalNetProfitKrw >= 0 ? '+' : ''}${E.formatWon(topUsCalc.totalNetProfitKrw)}
+          </div>
+          <div class="vs-card-meta num">
+            배당만 월 약 ${E.formatWon(topUsCalc.divOnlyKrw / 12)} ($${topUsCalc.monthlyDivUsdNet.toFixed(1)}) · 환율 ${fxAfter.toLocaleString('ko-KR')}원 가정
+          </div>
+        </div>
+      `;
+    }
+
+    dom.etfUsTableBody.innerHTML = sortedUs.map((u, idx) => {
+      const c = calcUsItem(u);
+      const profitColor = c.totalNetProfitKrw >= 0 ? 'var(--profit)' : 'var(--accent-red)';
+      return `
+        <tr onclick="window.open('${escapeHtml(u.officialUrl)}','_blank','noopener')" style="cursor:pointer;">
+          <td><span class="rank-num ${idx < 3 ? 'top3' : ''} num">${idx + 1}</span></td>
+          <td>
+            <div style="font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span>${escapeHtml(u.koName)}</span>
+              <span class="badge badge-live">실시간</span>
+            </div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(u.name)} · ${escapeHtml(u.riskNote)}</div>
+          </td>
+          <td><span class="badge badge-etf-cd">${escapeHtml(u.typeLabel)}</span></td>
+          <td class="td-right num">
+            <div style="font-weight:700;">$${u.priceUsd.toFixed(2)}</div>
+            <div class="rate-base">약 ${c.shares.toLocaleString('ko-KR')}주</div>
+          </td>
+          <td class="td-right num">${u.ter.toFixed(2)}%</td>
+          <td class="td-right num">
+            <div class="rate-strong">연 ${u.ttmYieldPct.toFixed(2)}%</div>
+            <div class="rate-base">연 $${u.ttmDivUsd.toFixed(2)}/주</div>
+          </td>
+          <td class="td-right num">
+            <div class="my-yield-main">월 ${E.formatWon(c.divOnlyKrw / 12)}</div>
+            <div class="my-yield-sub">$${c.monthlyDivUsdNet.toFixed(1)}/월 · $${c.annualDivUsdNet.toFixed(1)}/년</div>
+          </td>
+          <td class="td-right num" style="font-weight:800;color:${profitColor};">
+            ${c.totalNetProfitKrw >= 0 ? '+' : ''}${E.formatWon(c.totalNetProfitKrw)}
+          </td>
+        </tr>
+      `;
+    }).join('');
   }
 
   function renderLivePromos() {
@@ -778,6 +899,37 @@
       });
     });
 
+    // 국내 vs 미국 달러 파킹 ETF 시장 전환 & 환율 시나리오
+    document.querySelectorAll('[data-etf-market]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.etfMarket = btn.dataset.etfMarket;
+        document.querySelectorAll('[data-etf-market]').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+        });
+        const isUs = state.etfMarket === 'us';
+        if (dom.etfKrPane) dom.etfKrPane.style.display = isUs ? 'none' : '';
+        if (dom.etfUsPane) dom.etfUsPane.style.display = isUs ? '' : 'none';
+        if (dom.etfKrAccountBar) dom.etfKrAccountBar.style.display = isUs ? 'none' : 'flex';
+        if (dom.etfUsFxBar) dom.etfUsFxBar.style.display = isUs ? '' : 'none';
+        renderAll();
+      });
+    });
+
+    if (dom.etfUsFxSlider) {
+      dom.etfUsFxSlider.addEventListener('input', () => {
+        state.usFxDelta = Number(dom.etfUsFxSlider.value) || 0;
+        renderAll();
+      });
+    }
+
+    document.querySelectorAll('[data-fx-delta]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.usFxDelta = Number(btn.dataset.fxDelta) || 0;
+        if (dom.etfUsFxSlider) dom.etfUsFxSlider.value = String(state.usFxDelta);
+        renderAll();
+      });
+    });
+
     if (dom.etfTypeTabs) {
       dom.etfTypeTabs.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-etf-type]');
@@ -1009,6 +1161,11 @@
       state.products = productsData.products;
       state.etfMeta = etfData ? etfData.meta : null;
       state.etfs = etfData ? etfData.etfs : [];
+      state.usEtfs = (etfData && etfData.usEtfs) ? etfData.usEtfs : [];
+      if (window.__PARKING_FX__ && window.__PARKING_FX__.currencies) {
+        const usd = window.__PARKING_FX__.currencies.find((c) => c.code === 'USD');
+        if (usd && usd.krwPerUnit > 0) state.usdKrw = Number(usd.krwPerUnit);
+      }
 
       const updatedDate = (productsData.meta.updatedAt || '').slice(0, 10).replace(/-/g, '.');
       dom.freshnessText.textContent = `${updatedDate} 스캔 · 통장 ${state.products.length} · ETF ${state.etfs.length}`;
