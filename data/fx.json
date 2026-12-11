@@ -1,176 +1,176 @@
 {
-    "meta":  {
-                 "updatedAt":  "2026-12-11T14:56:20+09:00",
-                 "source":  "open.er-api.com",
-                 "note":  "국제 시장 기준 환율(매매기준율 근사치)을 매일 2회(08:30·16:30 KST) 자동 스캔하며, 계산기에서 실시간 새로고침을 지원합니다. 실제 은행·카드사 결제 환율은 고시 회차 및 우대율에 따라 소폭 차이가 날 수 있습니다.",
-                 "sourceUpdatedUtc":  "Fri, 11 Dec 2026 00:02:31 +0000"
-             },
-    "currencies":  [
-                       {
-                           "code":  "USD",
-                           "name":  "미국 달러",
-                           "flag":  "🇺🇸",
-                           "symbol":  "$",
-                           "unit":  1,
-                           "krwPerUnit":  1325.55,
-                           "cashSpreadPct":  1.75,
-                           "slug":  "usd"
-                       },
-                       {
-                           "code":  "JPY",
-                           "name":  "일본 엔 (100)",
-                           "flag":  "🇯🇵",
-                           "symbol":  "¥",
-                           "unit":  100,
-                           "krwPerUnit":  821.13,
-                           "cashSpreadPct":  1.75,
-                           "slug":  "jpy"
-                       },
-                       {
-                           "code":  "EUR",
-                           "name":  "유럽 유로",
-                           "flag":  "🇪🇺",
-                           "symbol":  "€",
-                           "unit":  1,
-                           "krwPerUnit":  1432.44,
-                           "cashSpreadPct":  1.99,
-                           "slug":  "eur"
-                       },
-                       {
-                           "code":  "CNY",
-                           "name":  "중국 위안",
-                           "flag":  "🇨🇳",
-                           "symbol":  "¥",
-                           "unit":  1,
-                           "krwPerUnit":  198.19,
-                           "cashSpreadPct":  5.0,
-                           "slug":  "cny"
-                       },
-                       {
-                           "code":  "GBP",
-                           "name":  "영국 파운드",
-                           "flag":  "🇬🇧",
-                           "symbol":  "£",
-                           "unit":  1,
-                           "krwPerUnit":  1719.53,
-                           "cashSpreadPct":  1.97
-                       },
-                       {
-                           "code":  "AUD",
-                           "name":  "호주 달러",
-                           "flag":  "🇦🇺",
-                           "symbol":  "A$",
-                           "unit":  1,
-                           "krwPerUnit":  865.61,
-                           "cashSpreadPct":  1.97
-                       },
-                       {
-                           "code":  "CAD",
-                           "name":  "캐나다 달러",
-                           "flag":  "🇨🇦",
-                           "symbol":  "C$",
-                           "unit":  1,
-                           "krwPerUnit":  922.64,
-                           "cashSpreadPct":  1.97
-                       },
-                       {
-                           "code":  "SGD",
-                           "name":  "싱가포르 달러",
-                           "flag":  "🇸🇬",
-                           "symbol":  "S$",
-                           "unit":  1,
-                           "krwPerUnit":  1023.95,
-                           "cashSpreadPct":  1.99
-                       },
-                       {
-                           "code":  "HKD",
-                           "name":  "홍콩 달러",
-                           "flag":  "🇭🇰",
-                           "symbol":  "HK$",
-                           "unit":  1,
-                           "krwPerUnit":  169.25,
-                           "cashSpreadPct":  1.97
-                       },
-                       {
-                           "code":  "TWD",
-                           "name":  "대만 달러",
-                           "flag":  "🇹🇼",
-                           "symbol":  "NT$",
-                           "unit":  1,
-                           "krwPerUnit":  40.08,
-                           "cashSpreadPct":  6.0
-                       },
-                       {
-                           "code":  "THB",
-                           "name":  "태국 바트",
-                           "flag":  "🇹🇭",
-                           "symbol":  "฿",
-                           "unit":  1,
-                           "krwPerUnit":  39.05,
-                           "cashSpreadPct":  5.0
-                       },
-                       {
-                           "code":  "VND",
-                           "name":  "베트남 동 (100)",
-                           "flag":  "🇻🇳",
-                           "symbol":  "₫",
-                           "unit":  100,
-                           "krwPerUnit":  5.09,
-                           "cashSpreadPct":  11.8
-                       },
-                       {
-                           "name":  "스위스 프랑",
-                           "code":  "CHF",
-                           "cashSpreadPct":  1.97,
-                           "krwPerUnit":  1536.29,
-                           "symbol":  "Fr",
-                           "unit":  1,
-                           "flag":  "🇨🇭"
-                       },
-                       {
-                           "name":  "뉴질랜드 달러",
-                           "code":  "NZD",
-                           "cashSpreadPct":  1.97,
-                           "krwPerUnit":  712.06,
-                           "symbol":  "NZ$",
-                           "unit":  1,
-                           "flag":  "🇳🇿"
-                       },
-                       {
-                           "name":  "말레이시아 링깃",
-                           "code":  "MYR",
-                           "cashSpreadPct":  7,
-                           "krwPerUnit":  319.68,
-                           "symbol":  "RM",
-                           "unit":  1,
-                           "flag":  "🇲🇾"
-                       },
-                       {
-                           "name":  "필리핀 페소",
-                           "code":  "PHP",
-                           "cashSpreadPct":  10,
-                           "krwPerUnit":  20.66,
-                           "symbol":  "₱",
-                           "unit":  1,
-                           "flag":  "🇵🇭"
-                       },
-                       {
-                           "name":  "인도네시아 루피아 (100)",
-                           "code":  "IDR",
-                           "cashSpreadPct":  10,
-                           "krwPerUnit":  7.2,
-                           "symbol":  "Rp",
-                           "unit":  100,
-                           "flag":  "🇮🇩"
-                       },
-                       {
-                           "name":  "UAE 디르함",
-                           "code":  "AED",
-                           "cashSpreadPct":  7,
-                           "krwPerUnit":  360.94,
-                           "symbol":  "د.إ",
-                           "unit":  1,
-                           "flag":  "🇦🇪"
-                       }
-                   ]
+  "meta": {
+    "updatedAt": "2026-12-11T18:20:08+09:00",
+    "source": "open.er-api.com",
+    "note": "국제 시장 기준 환율(매매기준율 근사치)을 매일 2회(08:30·16:30 KST) 자동 스캔하며, 계산기에서 실시간 새로고침을 지원합니다. 실제 은행·카드사 결제 환율은 고시 회차 및 우대율에 따라 소폭 차이가 날 수 있습니다.",
+    "sourceUpdatedUtc": "Fri, 11 Dec 2026 00:02:31 +0000"
+  },
+  "currencies": [
+    {
+      "code": "USD",
+      "name": "미국 달러",
+      "flag": "🇺🇸",
+      "symbol": "$",
+      "unit": 1,
+      "krwPerUnit": 1325.55,
+      "cashSpreadPct": 1.75,
+      "slug": "usd"
+    },
+    {
+      "code": "JPY",
+      "name": "일본 엔 (100)",
+      "flag": "🇯🇵",
+      "symbol": "¥",
+      "unit": 100,
+      "krwPerUnit": 821.13,
+      "cashSpreadPct": 1.75,
+      "slug": "jpy"
+    },
+    {
+      "code": "EUR",
+      "name": "유럽 유로",
+      "flag": "🇪🇺",
+      "symbol": "€",
+      "unit": 1,
+      "krwPerUnit": 1432.44,
+      "cashSpreadPct": 1.99,
+      "slug": "eur"
+    },
+    {
+      "code": "CNY",
+      "name": "중국 위안",
+      "flag": "🇨🇳",
+      "symbol": "¥",
+      "unit": 1,
+      "krwPerUnit": 198.19,
+      "cashSpreadPct": 5.0,
+      "slug": "cny"
+    },
+    {
+      "code": "GBP",
+      "name": "영국 파운드",
+      "flag": "🇬🇧",
+      "symbol": "£",
+      "unit": 1,
+      "krwPerUnit": 1719.53,
+      "cashSpreadPct": 1.97
+    },
+    {
+      "code": "AUD",
+      "name": "호주 달러",
+      "flag": "🇦🇺",
+      "symbol": "A$",
+      "unit": 1,
+      "krwPerUnit": 865.61,
+      "cashSpreadPct": 1.97
+    },
+    {
+      "code": "CAD",
+      "name": "캐나다 달러",
+      "flag": "🇨🇦",
+      "symbol": "C$",
+      "unit": 1,
+      "krwPerUnit": 922.64,
+      "cashSpreadPct": 1.97
+    },
+    {
+      "code": "SGD",
+      "name": "싱가포르 달러",
+      "flag": "🇸🇬",
+      "symbol": "S$",
+      "unit": 1,
+      "krwPerUnit": 1023.95,
+      "cashSpreadPct": 1.99
+    },
+    {
+      "code": "HKD",
+      "name": "홍콩 달러",
+      "flag": "🇭🇰",
+      "symbol": "HK$",
+      "unit": 1,
+      "krwPerUnit": 169.25,
+      "cashSpreadPct": 1.97
+    },
+    {
+      "code": "TWD",
+      "name": "대만 달러",
+      "flag": "🇹🇼",
+      "symbol": "NT$",
+      "unit": 1,
+      "krwPerUnit": 40.08,
+      "cashSpreadPct": 6.0
+    },
+    {
+      "code": "THB",
+      "name": "태국 바트",
+      "flag": "🇹🇭",
+      "symbol": "฿",
+      "unit": 1,
+      "krwPerUnit": 39.05,
+      "cashSpreadPct": 5.0
+    },
+    {
+      "code": "VND",
+      "name": "베트남 동 (100)",
+      "flag": "🇻🇳",
+      "symbol": "₫",
+      "unit": 100,
+      "krwPerUnit": 5.09,
+      "cashSpreadPct": 11.8
+    },
+    {
+      "name": "스위스 프랑",
+      "code": "CHF",
+      "cashSpreadPct": 1.97,
+      "krwPerUnit": 1536.29,
+      "symbol": "Fr",
+      "unit": 1,
+      "flag": "🇨🇭"
+    },
+    {
+      "name": "뉴질랜드 달러",
+      "code": "NZD",
+      "cashSpreadPct": 1.97,
+      "krwPerUnit": 712.06,
+      "symbol": "NZ$",
+      "unit": 1,
+      "flag": "🇳🇿"
+    },
+    {
+      "name": "말레이시아 링깃",
+      "code": "MYR",
+      "cashSpreadPct": 7,
+      "krwPerUnit": 319.68,
+      "symbol": "RM",
+      "unit": 1,
+      "flag": "🇲🇾"
+    },
+    {
+      "name": "필리핀 페소",
+      "code": "PHP",
+      "cashSpreadPct": 10,
+      "krwPerUnit": 20.66,
+      "symbol": "₱",
+      "unit": 1,
+      "flag": "🇵🇭"
+    },
+    {
+      "name": "인도네시아 루피아 (100)",
+      "code": "IDR",
+      "cashSpreadPct": 10,
+      "krwPerUnit": 7.2,
+      "symbol": "Rp",
+      "unit": 100,
+      "flag": "🇮🇩"
+    },
+    {
+      "name": "UAE 디르함",
+      "code": "AED",
+      "cashSpreadPct": 7,
+      "krwPerUnit": 360.94,
+      "symbol": "د.إ",
+      "unit": 1,
+      "flag": "🇦🇪"
+    }
+  ]
 }
