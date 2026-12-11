@@ -105,12 +105,12 @@
       <!-- 정기예금 vs 적금 탭 -->
       <div class="mode-tabs-bar" role="tablist" aria-label="예금·적금 선택">
         <button type="button" class="mode-tab-btn active" role="tab" aria-selected="true" data-dep-tab="deposit">
-          <span>🏦 정기예금 (목돈 굴리기)</span>
+          <span>🏦 정기예금</span>
           <span class="mode-tab-count" id="tabDepositCount">12</span>
         </button>
         <button type="button" class="mode-tab-btn" role="tab" aria-selected="false" data-dep-tab="saving">
-          <span>🐷 적금 (매달 모으기)</span>
-          <span class="mode-tab-count" id="tabSavingCount">10</span>
+          <span>🐷 적금</span>
+          <span class="mode-tab-count" id="tabSavingCount">12</span>
         </button>
       </div>
     </section>
@@ -225,29 +225,37 @@
           </div>
 
           <!-- 정기예금 상품별 실수령 랭킹 테이블 -->
-          <div class="card directory-card">
-            <div class="card-head">
-              <div>
-                <h2 class="card-title">정기예금 상품별 만기 세후 실수령 순위</h2>
-                <div class="card-subtitle" id="depTableSub">입력하신 원금과 기간 기준으로 세후 만기 이자를 실시간 정렬했습니다.</div>
+          <details class="m-fold" open style="margin-top:14px;">
+            <summary class="m-fold-summary">
+              <span>📊 정기예금 12종 만기 실수령 순위표</span>
+              <span class="m-fold-arrow"></span>
+            </summary>
+            <div class="m-fold-body">
+              <div class="card directory-card">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title">정기예금 상품별 만기 세후 실수령 순위</h2>
+                    <div class="card-subtitle" id="depTableSub">입력하신 원금과 기간 기준으로 세후 만기 이자를 실시간 정렬했습니다.</div>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="rate-table">
+                    <thead>
+                      <tr>
+                        <th style="width:44px;">순위</th>
+                        <th>금융사 / 상품명</th>
+                        <th>구분 · 조건</th>
+                        <th class="td-right">최고 / 기본</th>
+                        <th class="td-right">만기 세후 이자</th>
+                        <th class="td-right">만기 총 수령액</th>
+                      </tr>
+                    </thead>
+                    <tbody id="depTableBody"></tbody>
+                  </table>
+                </div>
               </div>
             </div>
-            <div class="table-wrap">
-              <table class="rate-table">
-                <thead>
-                  <tr>
-                    <th style="width:44px;">순위</th>
-                    <th>금융사 / 상품명</th>
-                    <th>구분 · 조건</th>
-                    <th class="td-right">최고 / 기본</th>
-                    <th class="td-right">만기 세후 이자</th>
-                    <th class="td-right">만기 총 수령액</th>
-                  </tr>
-                </thead>
-                <tbody id="depTableBody"></tbody>
-              </table>
-            </div>
-          </div>
+          </details>
         </div>
       </div>
     </section>
@@ -364,29 +372,37 @@
           </div>
 
           <!-- 적금 상품별 실수령 랭킹 테이블 -->
-          <div class="card directory-card">
-            <div class="card-head">
-              <div>
-                <h2 class="card-title">적금 상품별 실제 만기 세후 실수령 순위</h2>
-                <div class="card-subtitle" id="savTableSub">월 납입한도를 초과하는 상품은 한도까지만 계산해 실제 손에 쥐는 이자를 정확히 보여드립니다.</div>
+          <details class="m-fold" open style="margin-top:14px;">
+            <summary class="m-fold-summary">
+              <span>📊 적금 12종 실제 만기 실수령 순위표</span>
+              <span class="m-fold-arrow"></span>
+            </summary>
+            <div class="m-fold-body">
+              <div class="card directory-card">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title">적금 상품별 실제 만기 세후 실수령 순위</h2>
+                    <div class="card-subtitle" id="savTableSub">월 납입한도를 초과하는 상품은 한도까지만 계산해 실제 손에 쥐는 이자를 정확히 보여드립니다.</div>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="rate-table">
+                    <thead>
+                      <tr>
+                        <th style="width:44px;">순위</th>
+                        <th>금융사 / 상품명</th>
+                        <th class="td-right">월 납입한도</th>
+                        <th class="td-right">최고 / 기본</th>
+                        <th class="td-right">실제 만기 세후 이자</th>
+                        <th class="td-right">만기 수령액</th>
+                      </tr>
+                    </thead>
+                    <tbody id="savTableBody"></tbody>
+                  </table>
+                </div>
               </div>
             </div>
-            <div class="table-wrap">
-              <table class="rate-table">
-                <thead>
-                  <tr>
-                    <th style="width:44px;">순위</th>
-                    <th>금융사 / 상품명</th>
-                    <th class="td-right">월 납입한도</th>
-                    <th class="td-right">최고 / 기본</th>
-                    <th class="td-right">실제 만기 세후 이자</th>
-                    <th class="td-right">만기 수령액</th>
-                  </tr>
-                </thead>
-                <tbody id="savTableBody"></tbody>
-              </table>
-            </div>
-          </div>
+          </details>
         </div>
       </div>
     </section>

@@ -245,43 +245,59 @@
           </div>
 
           <!-- 3가지 상환방식 정면 비교 -->
-          <div class="card allocation-card">
-            <div class="card-head">
-              <div>
-                <h2 class="card-title">상환방식 3종 총 이자 한눈에 비교</h2>
-                <div class="card-subtitle">같은 금액·금리라도 상환방식에 따라 총 대출이자가 수천만 원까지 차이 납니다.</div>
+          <details class="m-fold" open style="margin-top:14px;">
+            <summary class="m-fold-summary">
+              <span>⚖️ 상환방식 3종 총 이자 한눈에 비교</span>
+              <span class="m-fold-arrow"></span>
+            </summary>
+            <div class="m-fold-body">
+              <div class="card allocation-card">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title">상환방식 3종 총 이자 한눈에 비교</h2>
+                    <div class="card-subtitle">같은 금액·금리라도 상환방식에 따라 총 대출이자가 수천만 원까지 차이 납니다.</div>
+                  </div>
+                </div>
+                <div class="etf-vs-grid" id="loanMethodCompareGrid" style="margin-bottom:0;"></div>
               </div>
             </div>
-            <div class="etf-vs-grid" id="loanMethodCompareGrid" style="margin-bottom:0;"></div>
-          </div>
+          </details>
 
           <!-- 회차별 상환 스케줄표 -->
-          <div class="card directory-card">
-            <div class="card-head">
-              <div>
-                <h2 class="card-title">회차별 상환 스케줄표</h2>
-                <div class="card-subtitle" id="scheduleSubtitle">초기에는 이자 비중이 크고, 후반으로 갈수록 원금 상환 비중이 커집니다.</div>
-              </div>
-              <div class="segmented two-col" style="width:170px;">
-                <button type="button" class="seg-btn active" data-sched-view="yearly">연도별 요약</button>
-                <button type="button" class="seg-btn" data-sched-view="monthly">월별 상세</button>
+          <details class="m-fold" open style="margin-top:14px;">
+            <summary class="m-fold-summary">
+              <span>📅 연도별 · 월별 상환 스케줄표 보기</span>
+              <span class="m-fold-arrow"></span>
+            </summary>
+            <div class="m-fold-body">
+              <div class="card directory-card">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title">회차별 상환 스케줄표</h2>
+                    <div class="card-subtitle" id="scheduleSubtitle">초기에는 이자 비중이 크고, 후반으로 갈수록 원금 상환 비중이 커집니다.</div>
+                  </div>
+                  <div class="segmented two-col" style="width:170px;">
+                    <button type="button" class="seg-btn active" data-sched-view="yearly">연도별 요약</button>
+                    <button type="button" class="seg-btn" data-sched-view="monthly">월별 상세</button>
+                  </div>
+                </div>
+                <div class="table-wrap" style="max-height:420px;overflow-y:auto;">
+                  <table class="rate-table">
+                    <thead>
+                      <tr>
+                        <th style="width:70px;" id="schedCol1">연차</th>
+                        <th class="td-right" id="schedColTotal">총 납입액</th>
+                        <th class="td-right">납입 원금</th>
+                        <th class="td-right">납입 이자</th>
+                        <th class="td-right">남은 대출원금</th>
+                      </tr>
+                    </thead>
+                    <tbody id="scheduleTableBody"></tbody>
+                  </table>
+                </div>
               </div>
             </div>
-            <div class="table-wrap" style="max-height:420px;overflow-y:auto;">
-              <table class="rate-table">
-                <thead>
-                  <tr>
-                    <th style="width:70px;" id="schedCol1">연차</th>
-                    <th class="td-right" id="schedColTotal">총 납입액</th>
-                    <th class="td-right">납입 원금</th>
-                    <th class="td-right">납입 이자</th>
-                    <th class="td-right">남은 대출원금</th>
-                  </tr>
-                </thead>
-                <tbody id="scheduleTableBody"></tbody>
-              </table>
-            </div>
-          </div>
+          </details>
         </div>
       </div>
     </section>

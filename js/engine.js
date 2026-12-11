@@ -724,6 +724,69 @@
           activeLink.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'auto' });
         }
       }
+
+      // 모바일 하단 실시간 결과 미니 바 (입력 패널 조작 중 결과 카드가 화면 밖에 있을 때만 자동 표시)
+      const stickyConfigs = [
+        { valId: 'kpiMonthlyNet', label: '예상 월 세후 실수령 이자' },
+        { valId: 'depTopNet', label: '정기예금 1위 만기 세후 이자' },
+        { valId: 'loanMonthlyValue', label: '매월 상환금액' },
+        { valId: 'divHeroMonthly', label: '1년차 예상 세후 월배당' },
+        { valId: 'salMonthlyNet', label: '월 예상 실수령액' },
+        { valId: 'ciBestNet', label: '특약 할인 1위 실질 보험료' },
+        { valId: 'reJeonseMonthly', label: '전세 월 실질 주거비' }
+      ];
+      const matched = stickyConfigs.find(function (c) { return document.getElementById(c.valId); });
+      if (matched && typeof IntersectionObserver !== 'undefined') {
+        const valEl = document.getElementById(matched.valId);
+        const cardEl = valEl.closest('.card') || valEl;
+        const bar = document.createElement('div');
+        bar.className = 'mobile-sticky-result';
+        bar.id = 'mobileStickyResultBar';
+        bar.innerHTML =
+          '<div class="msr-info">' +
+            '<span class="msr-label">' + matched.label + '</span>' +
+            '<span class="msr-value num" id="msrValueText">-</span>' +
+          '</div>' +
+          '<button type="button" class="msr-btn" id="msrJumpBtn">결과 보기 ↓</button>';
+        document.body.appendChild(bar);
+
+        const msrText = document.getElementById('msrValueText');
+        const msrBtn = document.getElementById('msrJumpBtn');
+
+        function syncBarValue() {
+          const raw = (valEl.textContent || '').replace(/\s+/g, ' ').trim();
+          if (msrText) msrText.textContent = raw || '-';
+        }
+        syncBarValue();
+
+        const mo = new MutationObserver(syncBarValue);
+        mo.observe(valEl, { childList: true, subtree: true, characterData: true });
+
+        let cardVisible = false;
+        function updateBarVisibility() {
+          const isMobile = mql.matches;
+          const cardHiddenByTab = cardEl.offsetParent === null;
+          const rect = cardEl.getBoundingClientRect();
+          const isBelowViewport = rect.top > window.innerHeight - 60;
+          bar.classList.toggle('visible', isMobile && !cardHiddenByTab && !cardVisible && isBelowViewport);
+        }
+
+        const io = new IntersectionObserver(function (entries) {
+          cardVisible = entries[0] && entries[0].isIntersecting;
+          updateBarVisibility();
+        }, { threshold: 0.15 });
+        io.observe(cardEl);
+
+        window.addEventListener('scroll', updateBarVisibility, { passive: true });
+        window.addEventListener('resize', updateBarVisibility, { passive: true });
+        if (msrBtn) {
+          msrBtn.addEventListener('click', function () {
+            cardEl.style.scrollMarginTop = '118px';
+            cardEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+        setTimeout(updateBarVisibility, 250);
+      }
     });
   }
 })(window);

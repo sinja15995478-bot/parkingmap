@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     파킹맵(ParkingMap) 금액대별 SEO 랜딩 페이지(/calc/*.html) + sitemap.xml + robots.txt 자동 생성기
 .DESCRIPTION
@@ -484,7 +484,7 @@ foreach ($item in $cfg.amounts) {
     </nav>
 
     <section class="card seo-hero-card">
-      <div class="hero-eyebrow">$dateDot 최신 스캔 · 이자소득세 15.4% · 예금자보호 1억 반영</div>
+      <div class="hero-eyebrow">$dateDot 스캔 · 세후 15.4% · 예금자보호 1억</div>
       <h1 class="seo-h1">$label 파킹통장 계산기 — 한달 이자 얼마일까?</h1>
       <p class="seo-summary">
         $label 을 구간별 최고 효율의 <strong>$($best.items.Count)개 통장으로 쪼개 넣으면</strong> 세후 월 <strong class="num" style="color:var(--brand);">$monthlyStr</strong> (연 <strong class="num">$annualStr</strong>, 하루 약 <strong class="num">$dailyStr</strong>)을 받을 수 있습니다.
@@ -593,36 +593,52 @@ $splitRowsHtml
       </p>
     </section>
 
-    <section class="card seo-section-card">
-      <h2 class="card-title">3. $label 을 1개 통장에 몰아넣을 때 실수령 TOP 10</h2>
-      <p class="seo-body-text">
-        광고 속 최고금리가 높아도 소액 한도 제한이 걸려 있으면 $label 전체에 적용되는 실효금리는 크게 낮아집니다. 실제 $label 전액 예치 기준 세후 실수령 순위입니다.
-      </p>
-      <div class="table-wrap">
-        <table class="rate-table">
-          <thead>
-            <tr>
-              <th style="width:44px;">순위</th>
-              <th>금융사 / 상품명</th>
-              <th class="td-right">광고 최고금리</th>
-              <th class="td-right">$shortLabel 실효금리</th>
-              <th class="td-right">세후 월 이자</th>
-              <th class="td-right">세후 연 이자</th>
-            </tr>
-          </thead>
-          <tbody>
+    <details class="m-fold" open style="margin-bottom:14px;">
+      <summary class="m-fold-summary">
+        <span>🏆 $label 단일 통장 실수령 TOP 10</span>
+        <span class="m-fold-arrow"></span>
+      </summary>
+      <div class="m-fold-body">
+        <section class="card seo-section-card">
+          <h2 class="card-title">3. $label 을 1개 통장에 몰아넣을 때 실수령 TOP 10</h2>
+          <p class="seo-body-text">
+            광고 속 최고금리가 높아도 소액 한도 제한이 걸려 있으면 $label 전체에 적용되는 실효금리는 크게 낮아집니다. 실제 $label 전액 예치 기준 세후 실수령 순위입니다.
+          </p>
+          <div class="table-wrap">
+            <table class="rate-table">
+              <thead>
+                <tr>
+                  <th style="width:44px;">순위</th>
+                  <th>금융사 / 상품명</th>
+                  <th class="td-right">광고 최고금리</th>
+                  <th class="td-right">$shortLabel 실효금리</th>
+                  <th class="td-right">세후 월 이자</th>
+                  <th class="td-right">세후 연 이자</th>
+                </tr>
+              </thead>
+              <tbody>
 $top10RowsHtml
-          </tbody>
-        </table>
+              </tbody>
+            </table>
+          </div>
+        </section>
       </div>
-    </section>
+    </details>
 
-    <section class="card seo-section-card">
-      <h2 class="card-title">다른 금액대 파킹통장 이자 바로보기</h2>
-      <div class="amount-links-grid">
+    <details class="m-fold" open>
+      <summary class="m-fold-summary">
+        <span>📌 다른 금액대 파킹통장 이자 바로보기</span>
+        <span class="m-fold-arrow"></span>
+      </summary>
+      <div class="m-fold-body">
+        <section class="card seo-section-card">
+          <h2 class="card-title">다른 금액대 파킹통장 이자 바로보기</h2>
+          <div class="amount-links-grid">
 $otherLinksHtml
+          </div>
+        </section>
       </div>
-    </section>
+    </details>
   </main>
 
   <footer class="site-footer">
@@ -641,6 +657,7 @@ $otherLinksHtml
       </div>
     </div>
   </footer>
+  <script src="../js/engine.js"></script>
 </body>
 </html>
 "@
