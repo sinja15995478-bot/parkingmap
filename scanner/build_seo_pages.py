@@ -461,7 +461,7 @@ def main() -> int:
           </div>
         </div>
         <a href="../deposit.html">예금·적금</a>
-        <a href="../loan.html">대출</a>
+        <a href="../loan.html">대출계산기</a>
         <a href="../exchange.html">환율</a>
         <a href="../salary.html">연봉·퇴직금</a>
         <a href="../realestate.html">전세·월세</a>
@@ -672,7 +672,7 @@ def main() -> int:
           </div>
         </div>
         <a href="../deposit.html">예금·적금</a>
-        <a href="../loan.html">대출</a>
+        <a href="../loan.html">대출계산기</a>
         <a href="../exchange.html" style="color:var(--brand);">환율</a>
         <a href="../salary.html">연봉·퇴직금</a>
         <a href="../realestate.html">전세·월세</a>
