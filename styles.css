@@ -2301,3 +2301,122 @@ table.rate-table tbody tr:hover {
     padding: 0;
   }
 }
+
+/* =========================================================
+   Responsive Mobile Accordion (.m-fold) & Table More Button
+   - PC(>768px): summary 숨김, 본문 100% 펼침 (기존 화면과 동일)
+   - Mobile(<=768px): 보조 영역 기본 접힘 -> 스크롤 길이 대폭 단축
+   ========================================================= */
+.m-fold {
+  display: block;
+}
+
+.m-fold > summary.m-fold-summary {
+  display: none;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.m-fold > summary.m-fold-summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-more-wrap {
+  display: none;
+  margin-top: 12px;
+}
+
+.mobile-more-btn {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--brand);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.mobile-more-btn:hover {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+}
+
+@media (max-width: 768px) {
+  .m-fold > summary.m-fold-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 15px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+  }
+
+  .m-fold.m-fold-inline > summary.m-fold-summary {
+    margin-top: 14px;
+    padding: 11px 13px;
+    border-radius: 11px;
+    background: var(--surface-subtle);
+    font-size: 0.85rem;
+    box-shadow: none;
+  }
+
+  .m-fold > summary.m-fold-summary .m-fold-arrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--brand);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .m-fold > summary.m-fold-summary .m-fold-arrow::before {
+    content: "펼치기 ▾";
+  }
+
+  .m-fold[open] > summary.m-fold-summary {
+    border-color: rgba(27, 100, 218, 0.3);
+    background: #f8fbff;
+    margin-bottom: 10px;
+  }
+
+  .m-fold[open] > summary.m-fold-summary .m-fold-arrow::before {
+    content: "접기 ▴";
+  }
+
+  .m-fold:not(.m-fold-inline) > .m-fold-body > .section-header {
+    display: none;
+  }
+
+  .mobile-more-wrap.has-more {
+    display: block;
+  }
+
+  /* 모바일에서 히어로 설명 문구·메타 칩 간소화로 핵심 계산기 즉시 노출 */
+  .hero-section {
+    padding: 14px 0 12px;
+  }
+  .hero-subtitle {
+    font-size: 0.86rem;
+    margin-top: 6px;
+  }
+  .hero-meta-badges {
+    margin-top: 10px;
+    gap: 6px;
+  }
+  .meta-chip {
+    padding: 4px 9px;
+    font-size: 0.74rem;
+  }
+}

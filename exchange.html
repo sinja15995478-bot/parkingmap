@@ -228,48 +228,64 @@
           </div>
         </div>
 
-        <!-- 주요 12개국 실시간 환율표 -->
-        <div class="card directory-card">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">주요 18개국 실시간 환율표</h2>
-              <div class="card-subtitle">행을 클릭하면 위 계산기가 해당 통화로 바로 전환됩니다.</div>
+        <!-- 주요 18개국 실시간 환율표 -->
+        <details class="m-fold" open style="margin-top:14px;">
+          <summary class="m-fold-summary">
+            <span>🌍 주요 18개국 실시간 환율표 보기</span>
+            <span class="m-fold-arrow"></span>
+          </summary>
+          <div class="m-fold-body">
+            <div class="card directory-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">주요 18개국 실시간 환율표</h2>
+                  <div class="card-subtitle">행을 클릭하면 위 계산기가 해당 통화로 바로 전환됩니다.</div>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="rate-table">
+                  <thead>
+                    <tr>
+                      <th>국가 / 통화</th>
+                      <th class="td-right">매매기준율</th>
+                      <th class="td-right">현찰 살 때 (추정)</th>
+                      <th class="td-right">현찰 팔 때 (추정)</th>
+                      <th class="td-right">90% 우대 살 때</th>
+                    </tr>
+                  </thead>
+                  <tbody id="fxAllTableBody"></tbody>
+                </table>
+              </div>
             </div>
           </div>
-          <div class="table-wrap">
-            <table class="rate-table">
-              <thead>
-                <tr>
-                  <th>국가 / 통화</th>
-                  <th class="td-right">매매기준율</th>
-                  <th class="td-right">현찰 살 때 (추정)</th>
-                  <th class="td-right">현찰 팔 때 (추정)</th>
-                  <th class="td-right">90% 우대 살 때</th>
-                </tr>
-              </thead>
-              <tbody id="fxAllTableBody"></tbody>
-            </table>
-          </div>
-        </div>
+        </details>
       </div>
     </section>
 
     <!-- 주요 통화별 SEO 환산표 바로가기 -->
     <section class="section-block">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">주요 통화별 상세 환산표 바로보기</h2>
-          <p class="section-desc">달러·엔화·유로·위안화별 자주 찾는 금액 환산표와 환전 절약 가이드를 정리했습니다.</p>
+      <details class="m-fold" open>
+        <summary class="m-fold-summary">
+          <span>📌 달러·엔화·유로·위안화 상세 환산표</span>
+          <span class="m-fold-arrow"></span>
+        </summary>
+        <div class="m-fold-body">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">주요 통화별 상세 환산표 바로보기</h2>
+              <p class="section-desc">달러·엔화·유로·위안화별 자주 찾는 금액 환산표와 환전 절약 가이드를 정리했습니다.</p>
+            </div>
+          </div>
+          <div class="card" style="padding:20px 22px;">
+            <div class="amount-links-grid" style="margin-top:0;">
+              <a class="amount-link-pill" href="fx/usd.html">🇺🇸 달러 환율 환산표 →</a>
+              <a class="amount-link-pill" href="fx/jpy.html">🇯🇵 엔화 환율 환산표 →</a>
+              <a class="amount-link-pill" href="fx/eur.html">🇪🇺 유로 환율 환산표 →</a>
+              <a class="amount-link-pill" href="fx/cny.html">🇨🇳 위안화 환율 환산표 →</a>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="card" style="padding:20px 22px;">
-        <div class="amount-links-grid" style="margin-top:0;">
-          <a class="amount-link-pill" href="fx/usd.html">🇺🇸 달러 환율 환산표 →</a>
-          <a class="amount-link-pill" href="fx/jpy.html">🇯🇵 엔화 환율 환산표 →</a>
-          <a class="amount-link-pill" href="fx/eur.html">🇪🇺 유로 환율 환산표 →</a>
-          <a class="amount-link-pill" href="fx/cny.html">🇨🇳 위안화 환율 환산표 →</a>
-        </div>
-      </div>
+      </details>
     </section>
 
     <!-- FAQ -->

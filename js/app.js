@@ -38,10 +38,12 @@
     dirOnlyProtected: false,
     dirSearch: '',
     dirSort: 'my_yield',
+    dirShowAll: false,
     // 파킹형 ETF 탭 상태
     etfAccountType: 'isa_normal', // 'general' | 'isa_normal' | 'isa_low'
     etfTypeFilter: 'all',
-    etfSort: 'yield'
+    etfSort: 'yield',
+    etfShowAll: false
   };
 
   const dom = {};
@@ -67,7 +69,8 @@
       'etfAmountInput', 'etfAmountReadout', 'etfVsGrid', 'etfTypeTabs',
       'etfSort', 'etfTableBody', 'etfNetColHeader', 'etfTableSubtitle',
       'etfFxHint', 'etfKrAccountBar', 'etfUsFxBar', 'etfKrPane', 'etfUsPane',
-      'etfUsFxSlider', 'etfUsFxDeltaLabel', 'etfUsVsGrid', 'etfUsTableBody'
+      'etfUsFxSlider', 'etfUsFxDeltaLabel', 'etfUsVsGrid', 'etfUsTableBody',
+      'dirMoreWrap', 'dirMoreBtn', 'etfMoreWrap', 'etfMoreBtn'
     ];
     ids.forEach((id) => {
       dom[id] = document.getElementById(id);
@@ -413,7 +416,23 @@
       dom.etfTableSubtitle.textContent = `네이버 금융 실시간 API 스캔 (${state.etfMeta.updatedAt.slice(0, 16).replace('T', ' ')}) · ${accountLabel} 기준 · 총보수(TER)는 기준가 수익률에 이미 반영되어 있습니다.`;
     }
 
-    dom.etfTableBody.innerHTML = rows
+    const isMobileEtf = window.innerWidth <= 768;
+    const MOBILE_ETF_LIMIT = 8;
+    const displayEtfRows = (isMobileEtf && !state.etfShowAll && rows.length > MOBILE_ETF_LIMIT)
+      ? rows.slice(0, MOBILE_ETF_LIMIT)
+      : rows;
+    if (dom.etfMoreWrap && dom.etfMoreBtn) {
+      if (isMobileEtf && rows.length > MOBILE_ETF_LIMIT) {
+        dom.etfMoreWrap.classList.add('has-more');
+        dom.etfMoreBtn.textContent = state.etfShowAll
+          ? '상위 8개만 보기 ▴'
+          : `나머지 ${rows.length - MOBILE_ETF_LIMIT}개 ETF 더보기 (전체 ${rows.length}개) ▾`;
+      } else {
+        dom.etfMoreWrap.classList.remove('has-more');
+      }
+    }
+
+    dom.etfTableBody.innerHTML = displayEtfRows
       .map((item, idx) => {
         const e = item.etf;
         const c = item.calc;
@@ -738,10 +757,26 @@
 
     if (rows.length === 0) {
       dom.rateTableBody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:28px;color:var(--text-muted);">검색 조건에 일치하는 상품이 없습니다.</td></tr>`;
+      if (dom.dirMoreWrap) dom.dirMoreWrap.classList.remove('has-more');
       return;
     }
 
-    dom.rateTableBody.innerHTML = rows
+    const isMobileDir = window.innerWidth <= 768;
+    const MOBILE_DIR_LIMIT = 8;
+    const shouldTruncate = isMobileDir && !state.dirShowAll && !q && rows.length > MOBILE_DIR_LIMIT;
+    const displayRows = shouldTruncate ? rows.slice(0, MOBILE_DIR_LIMIT) : rows;
+    if (dom.dirMoreWrap && dom.dirMoreBtn) {
+      if (isMobileDir && !q && rows.length > MOBILE_DIR_LIMIT) {
+        dom.dirMoreWrap.classList.add('has-more');
+        dom.dirMoreBtn.textContent = state.dirShowAll
+          ? '상위 8개만 보기 ▴'
+          : `나머지 ${rows.length - MOBILE_DIR_LIMIT}개 상품 더보기 (전체 ${rows.length}개) ▾`;
+      } else {
+        dom.dirMoreWrap.classList.remove('has-more');
+      }
+    }
+
+    dom.rateTableBody.innerHTML = displayRows
       .map((item, idx) => {
         const p = item.product;
         const y = item.yieldRes;
@@ -1096,6 +1131,19 @@
       state.dirSort = e.target.value;
       renderDirectoryTable(getTaxRate());
     });
+
+    if (dom.dirMoreBtn) {
+      dom.dirMoreBtn.addEventListener('click', () => {
+        state.dirShowAll = !state.dirShowAll;
+        renderDirectoryTable(getTaxRate());
+      });
+    }
+    if (dom.etfMoreBtn) {
+      dom.etfMoreBtn.addEventListener('click', () => {
+        state.etfShowAll = !state.etfShowAll;
+        renderAll();
+      });
+    }
 
     // 상품 상세 모달 오픈 (추천 카드 & 비교표 공통 이벤트 위임)
     document.addEventListener('click', (e) => {

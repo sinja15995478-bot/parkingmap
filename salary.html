@@ -203,39 +203,55 @@
             </div>
           </div>
 
-          <div class="card" style="padding:20px 22px;margin-bottom:14px;">
-            <h3 style="margin:0 0 10px;font-size:1rem;">4대보험 · 세금 공제 상세 내역</h3>
-            <div class="table-wrap">
-              <table class="rate-table">
-                <thead>
-                  <tr>
-                    <th>공제 항목</th>
-                    <th class="td-right">월 공제액</th>
-                    <th class="td-right">연간 합계</th>
-                  </tr>
-                </thead>
-                <tbody id="salBreakdownBody"></tbody>
-              </table>
+          <details class="m-fold" open style="margin-bottom:14px;">
+            <summary class="m-fold-summary">
+              <span>🧾 4대보험 · 세금 공제 상세 내역</span>
+              <span class="m-fold-arrow"></span>
+            </summary>
+            <div class="m-fold-body">
+              <div class="card" style="padding:20px 22px;">
+                <h3 style="margin:0 0 10px;font-size:1rem;">4대보험 · 세금 공제 상세 내역</h3>
+                <div class="table-wrap">
+                  <table class="rate-table">
+                    <thead>
+                      <tr>
+                        <th>공제 항목</th>
+                        <th class="td-right">월 공제액</th>
+                        <th class="td-right">연간 합계</th>
+                      </tr>
+                    </thead>
+                    <tbody id="salBreakdownBody"></tbody>
+                  </table>
+                </div>
+              </div>
             </div>
-          </div>
+          </details>
 
-          <div class="card" style="padding:20px 22px;">
-            <h3 style="margin:0 0 10px;font-size:1rem;">2026 연봉별 월 실수령액 한눈에 보기</h3>
-            <div class="table-wrap">
-              <table class="rate-table">
-                <thead>
-                  <tr>
-                    <th>연봉</th>
-                    <th class="td-right">세전 월급</th>
-                    <th class="td-right">공제액 합계</th>
-                    <th class="td-right">월 실수령액</th>
-                    <th class="td-right">공제율</th>
-                  </tr>
-                </thead>
-                <tbody id="salBracketBody"></tbody>
-              </table>
+          <details class="m-fold" open>
+            <summary class="m-fold-summary">
+              <span>📊 2026 연봉별 월 실수령액 표 (3천만~1.5억)</span>
+              <span class="m-fold-arrow"></span>
+            </summary>
+            <div class="m-fold-body">
+              <div class="card" style="padding:20px 22px;">
+                <h3 style="margin:0 0 10px;font-size:1rem;">2026 연봉별 월 실수령액 한눈에 보기</h3>
+                <div class="table-wrap">
+                  <table class="rate-table">
+                    <thead>
+                      <tr>
+                        <th>연봉</th>
+                        <th class="td-right">세전 월급</th>
+                        <th class="td-right">공제액 합계</th>
+                        <th class="td-right">월 실수령액</th>
+                        <th class="td-right">공제율</th>
+                      </tr>
+                    </thead>
+                    <tbody id="salBracketBody"></tbody>
+                  </table>
+                </div>
+              </div>
             </div>
-          </div>
+          </details>
         </div>
       </div>
     </section>

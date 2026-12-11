@@ -289,29 +289,37 @@
 
     <!-- 인기 월배당 ETF 12종 실시간 시세표 -->
     <section class="section-block">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title" id="divCatalogHeading">국내 상장 인기 월배당 ETF 12종 실시간 시세</h2>
-          <p class="section-desc" id="divCatalogDesc">행(종목)을 클릭하면 위 계산기에 즉시 반영됩니다. 현재가·순자산·3개월 수익률은 파킹형 ETF 스캔 시 매일 2회 함께 갱신됩니다.</p>
+      <details class="m-fold" open>
+        <summary class="m-fold-summary">
+          <span>📋 국내·미국 인기 배당 ETF 실시간 시세표</span>
+          <span class="m-fold-arrow"></span>
+        </summary>
+        <div class="m-fold-body">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title" id="divCatalogHeading">국내 상장 인기 월배당 ETF 12종 실시간 시세</h2>
+              <p class="section-desc" id="divCatalogDesc">행(종목)을 클릭하면 위 계산기에 즉시 반영됩니다. 현재가·순자산·3개월 수익률은 파킹형 ETF 스캔 시 매일 2회 함께 갱신됩니다.</p>
+            </div>
+          </div>
+          <div class="card" style="padding:18px 20px;">
+            <div class="table-wrap">
+              <table class="rate-table">
+                <thead>
+                  <tr>
+                    <th>종목명 / 유형</th>
+                    <th class="td-right">현재가</th>
+                    <th class="td-right">추정 분배율</th>
+                    <th class="td-right">3개월 수익률</th>
+                    <th class="td-right">순자산</th>
+                    <th class="td-right">상세</th>
+                  </tr>
+                </thead>
+                <tbody id="divCatalogBody"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="card" style="padding:18px 20px;">
-        <div class="table-wrap">
-          <table class="rate-table">
-            <thead>
-              <tr>
-                <th>종목명 / 유형</th>
-                <th class="td-right">현재가</th>
-                <th class="td-right">추정 분배율</th>
-                <th class="td-right">3개월 수익률</th>
-                <th class="td-right">순자산</th>
-                <th class="td-right">상세</th>
-              </tr>
-            </thead>
-            <tbody id="divCatalogBody"></tbody>
-          </table>
-        </div>
-      </div>
+      </details>
     </section>
 
     <section class="section-block" id="faq">

@@ -19,6 +19,7 @@
     hasAdas: true,
     includeNoAccident3Yr: false,
     includeExtraSpecial: false,
+    showAllInsurers: false,
     // 탭 2: 사고 보험처리 vs 자비처리 할증 손익
     repairCost: 1500000,
     currentPremium: 800000,
@@ -170,10 +171,27 @@
     if (kpiMileage) kpiMileage.textContent = best.mileageRefund > 0 ? `+${fmtWon(best.mileageRefund)} (${best.mileagePct.toFixed(1)}%)` : '0원 (한도 초과)';
     if (kpiAvg) kpiAvg.textContent = `-${fmtWon(avgSaved)}`;
 
-    // 2. 보험사별 카드 리스트
+    // 2. 보험사별 카드 리스트 (모바일에서는 상위 3개 우선 표시 + 더보기)
     const listEl = document.getElementById('ciRankingList');
+    const moreWrap = document.getElementById('ciMoreWrap');
+    const moreBtn = document.getElementById('ciMoreBtn');
+    const isMob = window.innerWidth <= 768;
+    const MOBILE_LIMIT = 3;
+    const displayResults = (isMob && !state.showAllInsurers && results.length > MOBILE_LIMIT)
+      ? results.slice(0, MOBILE_LIMIT)
+      : results;
+    if (moreWrap && moreBtn) {
+      if (isMob && results.length > MOBILE_LIMIT) {
+        moreWrap.classList.add('has-more');
+        moreBtn.textContent = state.showAllInsurers
+          ? '상위 3개 보험사만 보기 ▴'
+          : `나머지 ${results.length - MOBILE_LIMIT}개 보험사 더보기 (전체 ${results.length}개) ▾`;
+      } else {
+        moreWrap.classList.remove('has-more');
+      }
+    }
     if (listEl) {
-      listEl.innerHTML = results.map((r, idx) => {
+      listEl.innerHTML = displayResults.map((r, idx) => {
         const barPct = Math.max(12, Math.round((r.totalSaved / maxSaved) * 100));
         const rankBadge = idx === 0
           ? '<span class="pill pill-green">최대 할인 1위</span>'
@@ -531,6 +549,14 @@
     bindToggle('ciAdasToggle', 'hasAdas');
     bindToggle('ciNoAccToggle', 'includeNoAccident3Yr');
     bindToggle('ciExtraToggle', 'includeExtraSpecial');
+
+    const moreBtn = document.getElementById('ciMoreBtn');
+    if (moreBtn) {
+      moreBtn.addEventListener('click', () => {
+        state.showAllInsurers = !state.showAllInsurers;
+        renderDiscountTab();
+      });
+    }
 
     // 탭 2 입력
     const repInput = document.getElementById('scRepairInput');

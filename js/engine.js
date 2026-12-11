@@ -684,13 +684,45 @@
     formatTierRange
   };
 
-  // 모바일 상단 가로 메뉴에서 현재 활성 메뉴 칩을 자동으로 화면 중앙으로 스크롤
+  // 모바일 상단 가로 메뉴 활성 칩 자동 중앙 정렬 + 모바일 아코디언(.m-fold / FAQ) 자동 접기
   if (typeof document !== 'undefined') {
     document.addEventListener('DOMContentLoaded', function () {
-      if (window.innerWidth > 768) return;
-      const activeLink = document.querySelector('.header-nav a.nav-active, .header-nav a[style*="var(--brand)"]');
-      if (activeLink && typeof activeLink.scrollIntoView === 'function') {
-        activeLink.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'auto' });
+      const mql = window.matchMedia('(max-width: 768px)');
+
+      function syncFoldState(isMobile) {
+        document.querySelectorAll('details.m-fold').forEach(function (el) {
+          if (isMobile) {
+            if (!el.dataset.userToggled) el.removeAttribute('open');
+          } else {
+            el.setAttribute('open', '');
+          }
+        });
+        if (isMobile) {
+          document.querySelectorAll('details.faq-item[open]').forEach(function (el) {
+            if (!el.dataset.userToggled) el.removeAttribute('open');
+          });
+        }
+      }
+
+      document.querySelectorAll('details.m-fold, details.faq-item').forEach(function (el) {
+        el.addEventListener('toggle', function () {
+          // 사용자가 직접 클릭한 상태는 리사이즈 시 존중
+          if (document.activeElement && el.contains(document.activeElement)) {
+            el.dataset.userToggled = '1';
+          }
+        });
+      });
+
+      syncFoldState(mql.matches);
+      if (typeof mql.addEventListener === 'function') {
+        mql.addEventListener('change', function (e) { syncFoldState(e.matches); });
+      }
+
+      if (mql.matches) {
+        const activeLink = document.querySelector('.header-nav a.nav-active, .header-nav a[style*="var(--brand)"]');
+        if (activeLink && typeof activeLink.scrollIntoView === 'function') {
+          activeLink.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'auto' });
+        }
       }
     });
   }
