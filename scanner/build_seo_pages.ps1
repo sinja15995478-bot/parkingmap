@@ -316,6 +316,9 @@ if (Test-Path (Join-Path $root 'car-insurance.html')) {
 if (Test-Path (Join-Path $root 'salary.html')) {
     $sitemapEntries.Add("  <url><loc>$siteUrl/salary.html</loc><lastmod>$dateYmd</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>")
 }
+if (Test-Path (Join-Path $root 'yearend-tax.html')) {
+    $sitemapEntries.Add("  <url><loc>$siteUrl/yearend-tax.html</loc><lastmod>$dateYmd</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>")
+}
 if (Test-Path (Join-Path $root 'realestate.html')) {
     $sitemapEntries.Add("  <url><loc>$siteUrl/realestate.html</loc><lastmod>$dateYmd</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>")
 }
@@ -467,7 +470,13 @@ foreach ($item in $cfg.amounts) {
         <a href="../deposit.html">예금·적금</a>
         <a href="../loan.html">대출계산기</a>
         <a href="../exchange.html">환율</a>
-        <a href="../salary.html">연봉·퇴직금</a>
+        <div class="nav-dropdown">
+          <a href="../salary.html" class="nav-dropdown-trigger">연봉·퇴직금 <span class="nav-caret">▾</span></a>
+          <div class="nav-dropdown-menu">
+            <a href="../salary.html">연봉·퇴직금</a>
+            <a href="../yearend-tax.html">연말정산 절세</a>
+          </div>
+        </div>
         <a href="../realestate.html">전세·월세</a>
         <a href="../car-insurance.html">자동차보험</a>
         <a href="../guide/">가이드</a>
@@ -774,7 +783,13 @@ if (Test-Path $fxJsonPath) {
         <a href="../deposit.html">예금·적금</a>
         <a href="../loan.html">대출계산기</a>
         <a href="../exchange.html" style="color:var(--brand);">환율</a>
-        <a href="../salary.html">연봉·퇴직금</a>
+        <div class="nav-dropdown">
+          <a href="../salary.html" class="nav-dropdown-trigger">연봉·퇴직금 <span class="nav-caret">▾</span></a>
+          <div class="nav-dropdown-menu">
+            <a href="../salary.html">연봉·퇴직금</a>
+            <a href="../yearend-tax.html">연말정산 절세</a>
+          </div>
+        </div>
         <a href="../realestate.html">전세·월세</a>
         <a href="../car-insurance.html">자동차보험</a>
         <a href="../guide/">가이드</a>

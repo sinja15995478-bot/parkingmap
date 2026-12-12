@@ -322,6 +322,10 @@ def main() -> int:
         sitemap_entries.append(
             f"  <url><loc>{site_url}/salary.html</loc><lastmod>{date_ymd}</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>"
         )
+    if (ROOT / "yearend-tax.html").exists():
+        sitemap_entries.append(
+            f"  <url><loc>{site_url}/yearend-tax.html</loc><lastmod>{date_ymd}</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>"
+        )
     if (ROOT / "realestate.html").exists():
         sitemap_entries.append(
             f"  <url><loc>{site_url}/realestate.html</loc><lastmod>{date_ymd}</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>"
@@ -463,7 +467,13 @@ def main() -> int:
         <a href="../deposit.html">예금·적금</a>
         <a href="../loan.html">대출계산기</a>
         <a href="../exchange.html">환율</a>
-        <a href="../salary.html">연봉·퇴직금</a>
+        <div class="nav-dropdown">
+          <a href="../salary.html" class="nav-dropdown-trigger">연봉·퇴직금 <span class="nav-caret">▾</span></a>
+          <div class="nav-dropdown-menu">
+            <a href="../salary.html">연봉·퇴직금</a>
+            <a href="../yearend-tax.html">연말정산 절세</a>
+          </div>
+        </div>
         <a href="../realestate.html">전세·월세</a>
         <a href="../car-insurance.html">자동차보험</a>
         <a href="../guide/">가이드</a>
@@ -691,7 +701,13 @@ def main() -> int:
         <a href="../deposit.html">예금·적금</a>
         <a href="../loan.html">대출계산기</a>
         <a href="../exchange.html" style="color:var(--brand);">환율</a>
-        <a href="../salary.html">연봉·퇴직금</a>
+        <div class="nav-dropdown">
+          <a href="../salary.html" class="nav-dropdown-trigger">연봉·퇴직금 <span class="nav-caret">▾</span></a>
+          <div class="nav-dropdown-menu">
+            <a href="../salary.html">연봉·퇴직금</a>
+            <a href="../yearend-tax.html">연말정산 절세</a>
+          </div>
+        </div>
         <a href="../realestate.html">전세·월세</a>
         <a href="../car-insurance.html">자동차보험</a>
         <a href="../guide/">가이드</a>

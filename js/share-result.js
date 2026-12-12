@@ -633,6 +633,55 @@
           ]
         };
       }
+    },
+
+    yearend: {
+      detect: function () { return !!$('yeTotalSaving'); },
+      mountSelectors: ['.ye-hero-card'],
+      serialize: function () {
+        const p = new URLSearchParams();
+        p.set('shared', '1');
+        p.set('sal', numVal('yeSalaryInput'));
+        p.set('dep', numVal('yeDependentsSelect'));
+        p.set('ch', numVal('yeChildrenSelect'));
+        p.set('cc', numVal('yeCreditInput'));
+        p.set('dc', numVal('yeDebitInput'));
+        p.set('mk', numVal('yeMarketInput'));
+        p.set('ps', numVal('yePensionInput'));
+        p.set('irp', numVal('yeIrpInput'));
+        p.set('rent', numVal('yeRentInput'));
+        p.set('hs', numVal('yeHousingInput'));
+        p.set('hl', ($('yeHomelessToggle') && $('yeHomelessToggle').checked) ? '1' : '0');
+        p.set('ht', ($('yeHometownToggle') && $('yeHometownToggle').checked) ? '1' : '0');
+        return p;
+      },
+      restore: function (qs) {
+        setInputVal('yeSalaryInput', qs.get('sal'), true);
+        if (qs.get('dep')) setInputVal('yeDependentsSelect', qs.get('dep'));
+        if (qs.get('ch')) setInputVal('yeChildrenSelect', qs.get('ch'));
+        setInputVal('yeCreditInput', qs.get('cc'), true);
+        setInputVal('yeDebitInput', qs.get('dc'), true);
+        setInputVal('yeMarketInput', qs.get('mk'), true);
+        setInputVal('yePensionInput', qs.get('ps'), true);
+        setInputVal('yeIrpInput', qs.get('irp'), true);
+        setInputVal('yeRentInput', qs.get('rent'), true);
+        setInputVal('yeHousingInput', qs.get('hs'), true);
+        setCheckVal('yeHomelessToggle', qs.get('hl'));
+        setCheckVal('yeHometownToggle', qs.get('ht'));
+      },
+      summarize: function () {
+        return {
+          title: '연말정산 막판 절세 결과',
+          chips: ['연봉 ' + txt('yeSalaryReadout'), txt('yeBracketPill'), txt('yeCardStatusPill')],
+          headline: '예상 총 절세 ' + txt('yeTotalSaving'),
+          subline: txt('yeUpsideTitle'),
+          items: [
+            { label: '연금·IRP 공제', val: txt('yeKpiPension') },
+            { label: '카드·청약 절세', val: txt('yeKpiCard') },
+            { label: '월세·고향기부', val: txt('yeKpiRent') }
+          ]
+        };
+      }
     }
   };
 

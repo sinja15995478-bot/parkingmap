@@ -56,7 +56,7 @@ jobs:
               core.info('No statutory rate changes detected. Skipping issue creation.');
               return;
             }
-            const title = `[월간 법령점검] ${report.currentYear} 법정 요율·최저임금 변동 감지 (${report.alertCount}건)`;
+            const title = `[월간 법령점검] ${report.currentYear} 법정 요율·연말정산 세법 변동 감지 (${report.alertCount}건)`;
             const existing = await github.rest.issues.listForRepo({
               owner: context.repo.owner,
               repo: context.repo.repo,

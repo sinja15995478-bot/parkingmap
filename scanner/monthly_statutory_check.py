@@ -153,6 +153,50 @@ def check_pension(latest_sched: Dict[str, Any], cur_year: int, next_year: int) -
     return res
 
 
+def check_yearend_tax_rules(latest_sched: Dict[str, Any], cur_year: int, next_year: int) -> Dict[str, Any]:
+    url = "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2304&cntntsId=238938"
+    ye = latest_sched.get("yearEndTax") or {}
+    cur_irp_cap = int(ye.get("pensionIrpTotalCap", 9000000)) // 10000
+    cur_rent_cap = int(ye.get("rentAnnualCap", 10000000)) // 10000
+    res: Dict[str, Any] = {
+        "name": "연말정산 공제한도 (국세청)",
+        "url": url,
+        "currentValue": f"연금·IRP {cur_irp_cap}만 / 월세 {cur_rent_cap}만 ({latest_sched.get('year')}년)",
+        "status": "checked",
+        "alert": None,
+        "detail": "",
+    }
+    try:
+        plain = fetch_plain(url)
+        # 차기 연도 연말정산 개정 안내 또는 주요 세액공제 한도 변동 키워드 점검
+        hit_next = bool(re.search(rf"{next_year}\s*년\s*(?:귀속|개정|연말정산)", plain))
+        m_irp = re.search(r"연금계좌[^0-9]{0,40}([0-9]{1,2},?[0-9]{2,3})\s*만\s*원", plain)
+        m_rent = re.search(r"월세[^0-9]{0,50}([0-9]{1,2},?[0-9]{2,3})\s*만\s*원", plain)
+        notes: List[str] = []
+        if m_irp:
+            val = int(m_irp.group(1).replace(",", ""))
+            if 600 <= val <= 1500 and val != cur_irp_cap:
+                notes.append(f"연금계좌 한도 {val}만원 언급 (등록값 {cur_irp_cap}만원)")
+        if m_rent:
+            val = int(m_rent.group(1).replace(",", ""))
+            if 750 <= val <= 2000 and val != cur_rent_cap:
+                notes.append(f"월세 공제한도 {val}만원 언급 (등록값 {cur_rent_cap}만원)")
+        if hit_next:
+            notes.append(f"국세청 페이지에 {next_year}년 귀속/개정 연말정산 안내 감지")
+
+        if notes:
+            res["status"] = "change_detected"
+            res["detail"] = " / ".join(notes)
+            res["alert"] = f"연말정산 세법 변동 확인 필요: {' / '.join(notes)}"
+        else:
+            res["status"] = "ok_in_sync"
+            res["detail"] = "국세청 연말정산 주요 공제한도 특이 변동 없음 — 기존값 유지"
+    except Exception as exc:  # noqa: BLE001
+        res["status"] = "error_ignored"
+        res["detail"] = f"접속 오류 무시: {str(exc)[:120]}"
+    return res
+
+
 def write_summary(report: Dict[str, Any]) -> None:
     sp = os.environ.get("GITHUB_STEP_SUMMARY", "").strip()
     if not sp:
@@ -192,6 +236,7 @@ def main() -> int:
             check_minimum_wage(latest_sched, cur_year, next_year),
             check_health_insurance(latest_sched, cur_year, next_year),
             check_pension(latest_sched, cur_year, next_year),
+            check_yearend_tax_rules(latest_sched, cur_year, next_year),
         ]
 
         alerts: List[str] = [c["alert"] for c in checks if c.get("alert")]
@@ -200,7 +245,7 @@ def main() -> int:
         if cur_year > latest_year:
             alerts.append(
                 f"{cur_year}년이 시작되었으나 data/statutory-rates.json 의 최신 요율이 {latest_year}년입니다. "
-                f"{cur_year}년 확정 4대보험 요율·실업급여 상하한액을 추가해 주세요."
+                f"{cur_year}년 확정 4대보험 요율·실업급여·연말정산 공제한도를 추가해 주세요."
             )
 
         report = {

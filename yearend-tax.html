@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 연말정산 막판 절세 계산기 · 연금저축·IRP·신용카드 황금비율 · 월세 공제 | 파킹맵(ParkingMap)</title>
+  <meta name="description" content="12월 31일 전 마지막 연말정산 절세 시뮬레이터! 총급여 25% 신용카드·체크카드 황금비율, 연금저축·IRP 900만 한도 추가 환급액(16.5%·13.2%), 월세 세액공제(최대 187만)·주택청약·고향사랑기부제까지 한 번에 계산하세요." />
+  <meta name="keywords" content="2026 연말정산 계산기, 연말정산 환급금 계산기, 신용카드 체크카드 황금비율, 연금저축 IRP 세액공제 계산기, 월세 세액공제 계산기, 연말정산 12월 막판 절세, 고향사랑기부제 세액공제" />
+  <meta name="naver-site-verification" content="064c47869674754126b3f08c1fe7cc8d9f275c98" />
+  <link rel="canonical" href="https://parkmamoney.com/yearend-tax.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2026 연말정산 막판 절세 계산기 · 카드 황금비율 · 연금·IRP · 월세 | 파킹맵" />
+  <meta property="og:description" content="내 연봉과 올해 카드·연금·IRP·월세 납입액으로 12월 31일 전 추가로 돌려받을 수 있는 최대 환급액과 맞춤 절세 액션을 즉시 계산합니다." />
+  <meta property="og:url" content="https://parkmamoney.com/yearend-tax.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7088772635159557" crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026 연말정산 막판 절세 계산기 — 파킹맵",
+    "alternateName": ["연말정산 환급 계산기", "연금저축 IRP 세액공제 계산기", "신용카드 체크카드 황금비율 계산기"],
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "description": "2026년 귀속 세법 기준으로 신용카드·체크카드 25% 황금비율, 연금저축·IRP 900만 한도 세액공제, 월세·주택청약·고향사랑기부제 환급액과 결정세액 상한을 시뮬레이션하는 연말정산 계산기",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "신용카드와 체크카드 연말정산 황금비율은 어떻게 계산하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "카드 소득공제는 총급여의 25%를 초과해 사용한 금액부터 적용되며, 공제율이 낮은 신용카드(15%)가 먼저 25% 문턱을 채우는 데 사용됩니다. 따라서 총급여의 25%까지는 혜택이 좋은 신용카드를 쓰고, 25%를 넘긴 금액부터는 공제율이 2배인 체크카드·현금영수증(30%)이나 전통시장·대중교통(40%)을 사용하는 것이 가장 유리합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "연금저축과 IRP에 12월 31일까지 얼마를 넣어야 최대 환급을 받나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "연금저축은 연 600만 원, 연금저축과 IRP를 합산해 연 최대 900만 원까지 세액공제를 받을 수 있습니다. 총급여 5,500만 원 이하는 16.5%(최대 148만 5,000원), 5,500만 원 초과는 13.2%(최대 118만 8,000원)가 환급되며, 12월 31일 입금 완료분까지 당해 귀속 공제에 포함됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "연봉이 8,000만 원을 넘으면 월세 연말정산 공제를 전혀 못 받나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "총급여 8,000만 원 초과자는 월세 세액공제(16.5%~18.7%) 대상에서 제외되지만, 국세청 홈택스에서 '주택임차료(월세) 현금영수증'을 신청하면 월세 지출액 전액을 현금영수증(30%) 카드 소득공제에 합산해 절세할 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "연금저축·IRP에 900만 원을 채웠는데도 전액 환급이 안 되는 경우가 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "네. 연말정산 환급액은 본인이 올해 원천징수로 미리 낸 근로소득세(결정세액)를 초과할 수 없습니다. 급여가 낮거나 부양가족·월세 등 다른 공제가 커서 이미 결정세액이 0원에 가까우면 추가 납입분이 환급되지 않으므로, 반드시 예상 결정세액 여유분 안에서만 납입해야 합니다."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand">
+        <span class="brand-mark">P</span>
+        <span>파킹맵</span>
+      </a>
+      <nav class="header-nav" aria-label="주요 메뉴">
+        <a href="./">파킹통장</a>
+        <div class="nav-dropdown">
+          <a href="./?tab=etf" class="nav-dropdown-trigger">파킹형 ETF <span class="nav-caret">▾</span></a>
+          <div class="nav-dropdown-menu">
+            <a href="./?tab=etf">파킹형 ETF (CD·KOFR)</a>
+            <a href="dividend.html">월배당 ETF 계산기</a>
+          </div>
+        </div>
+        <a href="deposit.html">예금·적금</a>
+        <a href="loan.html">대출계산기</a>
+        <a href="exchange.html">환율</a>
+        <div class="nav-dropdown">
+          <a href="salary.html" class="nav-dropdown-trigger" style="color:var(--brand);">연봉·퇴직금 <span class="nav-caret">▾</span></a>
+          <div class="nav-dropdown-menu">
+            <a href="salary.html">연봉·퇴직금</a>
+            <a href="yearend-tax.html" style="color:var(--brand);font-weight:700;">연말정산 절세</a>
+          </div>
+        </div>
+        <a href="realestate.html">전세·월세</a>
+        <a href="car-insurance.html">자동차보험</a>
+        <a href="guide/">가이드</a>
+      </nav>
+      <div class="header-actions">
+        <a href="salary.html" class="btn-outline">연봉 실수령액</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-section">
+      <div class="hero-head">
+        <div>
+          <div class="hero-eyebrow" id="yeHeroEyebrow">2026 귀속 연말정산 · 12월 31일 전 막판 절세 처방</div>
+          <h1 class="hero-title">2026 연말정산 막판 절세 계산기<br />카드 황금비율 · 연금·IRP · 월세</h1>
+          <p class="hero-subtitle">총급여 25% <strong>신용·체크카드 황금비율</strong>, <strong>연금저축·IRP 900만 한도</strong>, <strong>월세(최대 1,000만)</strong>·주택청약·고향사랑기부제까지 — 내 결정세액 상한을 반영해 <strong>지금 얼마를 더 채우면 최대 환급</strong>인지 바로 계산합니다.</p>
+        </div>
+        <div class="hero-meta-badges">
+          <div class="meta-chip">연금·IRP <strong>최대 148.5만 환급</strong></div>
+          <div class="meta-chip">월세 공제 <strong>총급여 8,000만 이하</strong></div>
+          <div class="meta-chip">카드 문턱 <strong>총급여 25% 초과분</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" style="margin-top:0;">
+      <div class="calculator-layout">
+        <!-- 입력 패널 -->
+        <aside class="card input-panel">
+          <div class="panel-label">
+            <span>연봉 (세전 총급여)</span>
+            <span class="amount-korean" id="yeSalaryReadout">5,000만원</span>
+          </div>
+          <div class="amount-input-box">
+            <input type="text" inputmode="numeric" id="yeSalaryInput" value="50,000,000" aria-label="세전 총급여(원)" />
+            <span class="unit">원</span>
+          </div>
+          <div class="quick-chips" style="margin-bottom:14px;">
+            <button type="button" class="chip-btn" data-ye-sal="35000000">3,500만</button>
+            <button type="button" class="chip-btn active" data-ye-sal="50000000">5,000만</button>
+            <button type="button" class="chip-btn" data-ye-sal="70000000">7,000만</button>
+            <button type="button" class="chip-btn" data-ye-sal="100000000">1억</button>
+          </div>
+
+          <div class="ye-two-col">
+            <div>
+              <div class="panel-label" style="margin-bottom:6px;"><span>부양가족 (본인 포함)</span></div>
+              <select id="yeDependentsSelect" class="sort-select" style="width:100%;padding:9px 10px;font-weight:700;" aria-label="부양가족 수">
+                <option value="1" selected>1명 (본인)</option>
+                <option value="2">2명</option>
+                <option value="3">3명</option>
+                <option value="4">4명</option>
+                <option value="5">5명</option>
+              </select>
+            </div>
+            <div>
+              <div class="panel-label" style="margin-bottom:6px;"><span>8~20세 자녀 수</span></div>
+              <select id="yeChildrenSelect" class="sort-select" style="width:100%;padding:9px 10px;font-weight:700;" aria-label="자녀 수">
+                <option value="0" selected>0명</option>
+                <option value="1">1명 (25만)</option>
+                <option value="2">2명 (55만)</option>
+                <option value="3">3명 (95만)</option>
+              </select>
+            </div>
+          </div>
+
+          <hr class="ye-divider" />
+
+          <div class="ye-group-title">
+            <span>💳 1. 올해 카드·현금영수증 사용액</span>
+            <span class="ye-threshold-badge" id="yeThresholdBadge">문턱 1,250만</span>
+          </div>
+
+          <div class="panel-label">
+            <span>신용카드 (공제율 15%)</span>
+            <span class="amount-korean" id="yeCreditReadout">1,000만원</span>
+          </div>
+          <div class="amount-input-box" style="margin-bottom:10px;">
+            <input type="text" inputmode="numeric" id="yeCreditInput" value="10,000,000" aria-label="신용카드 사용액" />
+            <span class="unit">원</span>
+          </div>
+
+          <div class="panel-label">
+            <span>체크카드 · 현금영수증 (30%)</span>
+            <span class="amount-korean" id="yeDebitReadout">500만원</span>
+          </div>
+          <div class="amount-input-box" style="margin-bottom:10px;">
+            <input type="text" inputmode="numeric" id="yeDebitInput" value="5,000,000" aria-label="체크카드·현금영수증 사용액" />
+            <span class="unit">원</span>
+          </div>
+
+          <div class="panel-label">
+            <span>전통시장 · 대중교통 (40% 추가한도)</span>
+            <span class="amount-korean" id="yeMarketReadout">150만원</span>
+          </div>
+          <div class="amount-input-box" style="margin-bottom:14px;">
+            <input type="text" inputmode="numeric" id="yeMarketInput" value="1,500,000" aria-label="전통시장·대중교통 사용액" />
+            <span class="unit">원</span>
+          </div>
+
+          <hr class="ye-divider" />
+
+          <div class="ye-group-title">
+            <span>🏦 2. 연금저축 · IRP 납입액</span>
+            <button type="button" class="ye-fill-btn" id="yeFillPensionBtn">900만 풀납입</button>
+          </div>
+
+          <div class="panel-label">
+            <span>연금저축 (연 한도 600만)</span>
+            <span class="amount-korean" id="yePensionReadout">300만원</span>
+          </div>
+          <div class="amount-input-box" style="margin-bottom:10px;">
+            <input type="text" inputmode="numeric" id="yePensionInput" value="3,000,000" aria-label="연금저축 납입액" />
+            <span class="unit">원</span>
+          </div>
+
+          <div class="panel-label">
+            <span>개인형 IRP (합산 한도 900만)</span>
+            <span class="amount-korean" id="yeIrpReadout">100만원</span>
+          </div>
+          <div class="amount-input-box" style="margin-bottom:14px;">
+            <input type="text" inputmode="numeric" id="yeIrpInput" value="1,000,000" aria-label="IRP 납입액" />
+            <span class="unit">원</span>
+          </div>
+
+          <hr class="ye-divider" />
+
+          <div class="ye-group-title">
+            <span>🏠 3. 월세 · 주택청약 · 기부</span>
+          </div>
+
+          <div class="panel-label">
+            <span>연간 월세 합계 (한도 1,000만)</span>
+            <span class="amount-korean" id="yeRentReadout">0원</span>
+          </div>
+          <div class="amount-input-box" style="margin-bottom:8px;">
+            <input type="text" inputmode="numeric" id="yeRentInput" value="0" aria-label="연간 월세 합계" />
+            <span class="unit">원</span>
+          </div>
+          <div class="quick-chips" style="margin-bottom:12px;">
+            <button type="button" class="chip-btn active" data-ye-rent="0">없음</button>
+            <button type="button" class="chip-btn" data-ye-rent="6000000">월 50만</button>
+            <button type="button" class="chip-btn" data-ye-rent="8400000">월 70만</button>
+            <button type="button" class="chip-btn" data-ye-rent="10000000">연 1,000만</button>
+          </div>
+
+          <div class="panel-label">
+            <span>주택청약저축 연 납입액 (한도 300만)</span>
+            <span class="amount-korean" id="yeHousingReadout">0원</span>
+          </div>
+          <div class="amount-input-box" style="margin-bottom:12px;">
+            <input type="text" inputmode="numeric" id="yeHousingInput" value="0" aria-label="주택청약저축 납입액" />
+            <span class="unit">원</span>
+          </div>
+
+          <div class="toggle-group">
+            <label class="toggle-row">
+              <span>무주택 세대주 (월세·주택청약 공제)</span>
+              <input type="checkbox" id="yeHomelessToggle" checked />
+            </label>
+            <label class="toggle-row">
+              <span>고향사랑기부제 10만 원 (전액공제+답례품 3만)</span>
+              <input type="checkbox" id="yeHometownToggle" checked />
+            </label>
+          </div>
+        </aside>
+
+        <!-- 결과 컬럼 -->
+        <div class="result-column">
+          <!-- 핵심 KPI 카드 -->
+          <div class="card ye-hero-card" style="padding:22px 24px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span style="font-size:0.84rem;font-weight:700;color:var(--brand);" id="yeKpiLabel">2026 연말정산 예상 총 절세(환급) 효과</span>
+              <span class="pill pill-blue" id="yeBracketPill">한계세율 16.5% 구간</span>
+            </div>
+            <div class="num" id="yeTotalSaving" style="font-size:2rem;font-weight:800;margin:8px 0 4px;">-</div>
+            <div id="yeTotalSubline" style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:14px;">-</div>
+
+            <!-- 12월 31일 전 추가 절세 여력 배너 -->
+            <div class="ye-upside-banner" id="yeUpsideBanner">
+              <div class="ye-upside-title" id="yeUpsideTitle">⚡ 12월 31일 전 추가 환급 여력</div>
+              <div class="ye-upside-desc" id="yeUpsideDesc">-</div>
+            </div>
+
+            <!-- 결정세액 상한 경고 (필요 시 표시) -->
+            <div class="ye-cap-warn" id="yeCapWarn" hidden></div>
+
+            <div class="ci-kpi-grid" style="margin-top:14px;">
+              <div class="ci-kpi-box">
+                <div style="font-size:0.78rem;color:var(--text-muted);">연금·IRP 세액공제</div>
+                <div class="num" id="yeKpiPension" style="font-size:0.98rem;font-weight:800;color:var(--brand);margin-top:4px;">-</div>
+                <div id="yeKpiPensionSub" style="font-size:0.74rem;color:var(--text-muted);margin-top:2px;">-</div>
+              </div>
+              <div class="ci-kpi-box">
+                <div style="font-size:0.78rem;color:var(--text-muted);">카드·청약 절세효과</div>
+                <div class="num" id="yeKpiCard" style="font-size:0.98rem;font-weight:800;color:var(--profit);margin-top:4px;">-</div>
+                <div id="yeKpiCardSub" style="font-size:0.74rem;color:var(--text-muted);margin-top:2px;">-</div>
+              </div>
+              <div class="ci-kpi-box">
+                <div style="font-size:0.78rem;color:var(--text-muted);">월세·고향기부 공제</div>
+                <div class="num" id="yeKpiRent" style="font-size:0.98rem;font-weight:800;margin-top:4px;">-</div>
+                <div id="yeKpiRentSub" style="font-size:0.74rem;color:var(--text-muted);margin-top:2px;">-</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 카드 25% 황금비율 게이지 & 막판 액션 플랜 -->
+          <div class="card" style="padding:20px 24px;margin-top:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+              <h2 style="font-size:1.02rem;margin:0;">🎯 12월 31일 전 막판 절세 액션 플랜</h2>
+              <span class="pill pill-green" id="yeCardStatusPill">-</span>
+            </div>
+
+            <!-- 카드 25% 문턱 프로그레스 바 -->
+            <div class="ye-progress-box">
+              <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:6px;gap:8px;flex-wrap:wrap;">
+                <span style="font-weight:700;color:var(--text-primary);">카드 최저사용 문턱(총급여 25%) 달성도</span>
+                <span class="num" id="yeCardProgressText" style="font-weight:700;color:var(--brand);">-</span>
+              </div>
+              <div class="ye-progress-track">
+                <div class="ye-progress-fill" id="yeCardProgressFill" style="width:0%;"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--text-muted);margin-top:5px;">
+                <span id="yeCardSpentLabel">-</span>
+                <span id="yeCardThresholdLabel">-</span>
+              </div>
+            </div>
+
+            <!-- 맞춤 액션 카드 목록 -->
+            <div class="ye-action-list" id="yeActionList"></div>
+          </div>
+
+          <!-- 항목별 상세 공제 내역 (모바일 접이식) -->
+          <details class="m-fold" open style="margin-top:16px;">
+            <summary class="m-fold-summary">
+              <span>📊 항목별 절세 상세 내역 (현재 vs 한도 100%)</span>
+              <span class="m-fold-arrow"></span>
+            </summary>
+            <div class="m-fold-body">
+              <div class="card" style="padding:20px 22px;">
+                <h2 style="font-size:1.02rem;margin:0 0 10px;">📊 항목별 절세 상세 내역 (현재 vs 한도 100%)</h2>
+                <div class="table-wrap">
+                  <table class="rate-table">
+                    <thead>
+                      <tr>
+                        <th>공제 항목</th>
+                        <th style="text-align:right;">현재 공제(절세)</th>
+                        <th style="text-align:right;">추가 가능 여력</th>
+                        <th style="text-align:right;">최대 절세액</th>
+                      </tr>
+                    </thead>
+                    <tbody id="yeDetailBody"></tbody>
+                  </table>
+                </div>
+                <p style="margin:10px 0 0;font-size:0.78rem;color:var(--text-muted);line-height:1.55;" id="yeTaxBaseNote"></p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 연봉 구간별 한눈에 비교표 (SEO + 모바일 접이식) -->
+    <section class="section-block">
+      <details class="m-fold" open>
+        <summary class="m-fold-summary">
+          <span>📋 연봉별 2026 연말정산 공제율 · 한도 비교표</span>
+          <span class="m-fold-arrow"></span>
+        </summary>
+        <div class="m-fold-body">
+          <div class="section-header" style="margin-bottom:12px;">
+            <div>
+              <h2 class="section-title">연봉별 2026 연말정산 공제율 · 한도 한눈에 비교</h2>
+              <p class="section-desc">총급여 5,500만 · 7,000만 · 8,000만 구간에 따라 세액공제율과 한도가 달라집니다.</p>
+            </div>
+          </div>
+          <div class="card" style="padding:18px 20px;">
+            <div class="table-wrap">
+              <table class="rate-table">
+                <thead>
+                  <tr>
+                    <th>총급여 구간</th>
+                    <th style="text-align:right;">카드 25% 문턱</th>
+                    <th style="text-align:right;">카드 기본한도</th>
+                    <th style="text-align:right;">연금·IRP 900만 환급</th>
+                    <th style="text-align:right;">월세 1,000만 환급</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>4,000만 원</strong></td>
+                    <td class="num" style="text-align:right;">1,000만 원</td>
+                    <td class="num" style="text-align:right;">300만 원</td>
+                    <td class="num" style="text-align:right;color:var(--brand);font-weight:700;">148.5만 원 (16.5%)</td>
+                    <td class="num" style="text-align:right;color:var(--profit);font-weight:700;">187만 원 (18.7%)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>5,500만 원</strong></td>
+                    <td class="num" style="text-align:right;">1,375만 원</td>
+                    <td class="num" style="text-align:right;">300만 원</td>
+                    <td class="num" style="text-align:right;color:var(--brand);font-weight:700;">148.5만 원 (16.5%)</td>
+                    <td class="num" style="text-align:right;color:var(--profit);font-weight:700;">187만 원 (18.7%)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>7,000만 원</strong></td>
+                    <td class="num" style="text-align:right;">1,750만 원</td>
+                    <td class="num" style="text-align:right;">300만 원</td>
+                    <td class="num" style="text-align:right;color:var(--brand);font-weight:700;">118.8만 원 (13.2%)</td>
+                    <td class="num" style="text-align:right;color:var(--profit);font-weight:700;">165만 원 (16.5%)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>8,000만 원</strong></td>
+                    <td class="num" style="text-align:right;">2,000만 원</td>
+                    <td class="num" style="text-align:right;">250만 원</td>
+                    <td class="num" style="text-align:right;color:var(--brand);font-weight:700;">118.8만 원 (13.2%)</td>
+                    <td class="num" style="text-align:right;color:var(--profit);font-weight:700;">165만 원 (16.5%)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>1억 원</strong></td>
+                    <td class="num" style="text-align:right;">2,500만 원</td>
+                    <td class="num" style="text-align:right;">250만 원</td>
+                    <td class="num" style="text-align:right;color:var(--brand);font-weight:700;">118.8만 원 (13.2%)</td>
+                    <td class="num" style="text-align:right;color:var(--text-muted);">현금영수증 30% 전환</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin:10px 0 0;font-size:0.78rem;color:var(--text-muted);">
+              * 위 최대 환급액은 본인의 산출세액에서 근로소득·자녀세액공제를 뺀 결정세액 여유분이 충분할 때 기준입니다. 환급받은 목돈은 <a href="./" style="color:var(--brand);font-weight:700;text-decoration:underline;">파킹통장 최적 쪼개기</a>나 <a href="dividend.html" style="color:var(--brand);font-weight:700;text-decoration:underline;">ISA 월배당 ETF</a>로 굴려보세요.
+            </p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section-block" id="faq">
+      <details class="m-fold" open>
+        <summary class="m-fold-summary">
+          <span>❓ 연말정산 막판 절세 자주 묻는 질문</span>
+          <span class="m-fold-arrow"></span>
+        </summary>
+        <div class="m-fold-body">
+          <div class="section-header" style="margin-bottom:12px;"><div><h2 class="section-title">연말정산 막판 절세 자주 묻는 질문</h2></div></div>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>신용카드와 체크카드 황금비율은 왜 25%가 기준인가요?</summary>
+              <p>국세청 카드 소득공제는 총급여의 25%를 넘겨 쓴 금액부터 시작되며, 공제율이 낮은 신용카드(15%)가 먼저 25% 문턱에 배정됩니다. 따라서 25%까지는 포인트·할인 혜택이 좋은 신용카드를 쓰고, 25%를 넘은 시점부터 공제율이 2배인 체크카드·현금영수증(30%)이나 전통시장·대중교통(40%)을 쓰는 것이 가장 유리합니다.</p>
+            </details>
+            <details class="faq-item" open>
+              <summary>연금저축과 IRP 900만 원 한도는 어떻게 나눠 넣는 게 좋나요?</summary>
+              <p>중도 인출 유연성과 위험자산(주식형 ETF) 100% 투자 가능성을 고려해 보통 <strong>연금저축에 먼저 600만 원</strong>을 채우고, 나머지 <strong>300만 원을 IRP</strong>에 납입하는 전략이 가장 많이 쓰입니다. 단, 만 55세 이전 중도 해지 시 받은 세액공제와 운용수익에 16.5% 기타소득세가 부과되므로 여유 자금으로 납입해야 합니다.</p>
+            </details>
+            <details class="faq-item">
+              <summary>ISA 만기 자금을 연금계좌로 이체하면 추가 공제가 되나요?</summary>
+              <p>네. 3년 이상 유지한 ISA 계좌의 만기 해지 자금을 <strong>60일 이내</strong>에 연금저축이나 IRP로 이체하면, 기존 900만 원 한도와 별개로 이체 금액의 <strong>10%(최대 300만 원 한도)</strong>를 추가로 세액공제받을 수 있습니다(총급여 5,500만 이하 최대 49.5만 원, 초과 최대 39.6만 원 추가 환급).</p>
+            </details>
+            <details class="faq-item">
+              <summary>고향사랑기부제 10만 원은 왜 무조건 이득이라고 하나요?</summary>
+              <p>본인의 주민등록상 주소지를 제외한 지자체에 연 10만 원을 기부하면 <strong>10만 원 전액(지방소득세 포함 100%)을 세액공제</strong>로 돌려받고, 추가로 기부금의 30%인 <strong>3만 원 상당의 지역 특산물·상품권 답례품</strong>까지 받기 때문입니다. 단, 본인의 결정세액이 10만 원 이상 남아 있어야 전액 환급됩니다.</p>
+            </details>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-disclaimer">
+        <strong>법적 고지 및 안내:</strong> 본 계산기는 2026년 귀속 소득세법·조세특례제한법 주요 공제 기준을 바탕으로 한 참고용 모의 계산기이며 세무 자문이 아닙니다. 실제 연말정산 환급·추징액은 의료비·교육비·보험료·기부금·중소기업 취업자 감면 및 원천징수 기납부세액에 따라 달라질 수 있으며, 최종 정산은 국세청 홈택스 연말정산 간소화 서비스를 확인하시기 바랍니다.
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 ParkingMap · 생활금융 통합 계산기</span>
+        <div class="footer-links">
+          <a href="./">파킹통장</a>
+          <a href="deposit.html">예금·적금</a>
+          <a href="loan.html">대출계산기</a>
+          <a href="exchange.html">환율</a>
+          <a href="salary.html">연봉·퇴직금</a>
+          <a href="yearend-tax.html">연말정산</a>
+          <a href="realestate.html">전세·월세</a>
+          <a href="car-insurance.html">자동차보험</a>
+          <a href="about.html">소개·계산기준</a>
+          <a href="privacy.html">개인정보처리방침</a>
+          <a href="terms.html">이용약관</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/products-bundle.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/yearend-tax.js"></script>
+  <script src="js/share-result.js"></script>
+</body>
+</html>

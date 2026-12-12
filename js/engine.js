@@ -745,6 +745,7 @@
         { valId: 'loanMonthlyValue', label: '매월 상환금액' },
         { valId: 'divHeroMonthly', label: '1년차 예상 세후 월배당' },
         { valId: 'salMonthlyNet', label: '월 예상 실수령액' },
+        { valId: 'yeTotalSaving', label: '연말정산 예상 총 절세액' },
         { valId: 'ciBestNet', label: '특약 할인 1위 실질 보험료' },
         { valId: 'reJeonseMonthly', label: '전세 월 실질 주거비' }
       ];

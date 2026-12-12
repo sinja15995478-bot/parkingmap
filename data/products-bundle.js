@@ -3903,8 +3903,8 @@ window.__PARKING_CAR_INSURANCE__ = {
 };
 window.__PARKING_STATUTORY__ = {
   "meta": {
-    "updatedAt": "2026-12-12T11:05:00+09:00",
-    "note": "연도별 시행일(effectiveFrom) 기준으로 해당 날짜 이후 자동 전환됩니다. 다음 해 법정 요율이 확정되면 schedules 배열에 새 연도 블록만 추가하면 1월 1일 자정부터 자동 반영됩니다."
+    "updatedAt": "2026-12-12T11:20:00+09:00",
+    "note": "연도별 시행일(effectiveFrom) 기준으로 해당 날짜 이후 자동 전환됩니다. 4대보험·실업급여·연말정산 공제한도가 개정되면 schedules 배열에 새 연도 블록을 추가해 1월 1일 자정부터 자동 반영할 수 있습니다."
   },
   "schedules": [
     {
@@ -3922,7 +3922,35 @@ window.__PARKING_STATUTORY__ = {
       "empRate": 0.009,
       "unempDailyMin8h": 66048,
       "unempDailyMax": 68100,
-      "depositProtectionLimit": 100000000
+      "depositProtectionLimit": 100000000,
+      "yearEndTax": {
+        "cardThresholdPct": 0.25,
+        "creditCardRate": 0.15,
+        "debitCashRate": 0.30,
+        "cultureRate": 0.30,
+        "marketTransitRate": 0.40,
+        "cardBasicCapUnder70m": 3000000,
+        "cardBasicCapOver70m": 2500000,
+        "cardExtraCapUnder70m": 3000000,
+        "cardExtraCapOver70m": 2000000,
+        "cardSalaryTier": 70000000,
+        "pensionSavingsCap": 6000000,
+        "pensionIrpTotalCap": 9000000,
+        "pensionSalaryTier": 55000000,
+        "pensionCreditRateLow": 0.165,
+        "pensionCreditRateHigh": 0.132,
+        "isaTransferBonusCap": 3000000,
+        "rentSalaryMax": 80000000,
+        "rentSalaryTier": 55000000,
+        "rentAnnualCap": 10000000,
+        "rentCreditRateLow": 0.187,
+        "rentCreditRateHigh": 0.165,
+        "housingSubSalaryMax": 70000000,
+        "housingSubAnnualCap": 3000000,
+        "housingSubDedRate": 0.40,
+        "hometownFullCreditCap": 100000,
+        "hometownExcessCreditRate": 0.165
+      }
     }
   ]
 };

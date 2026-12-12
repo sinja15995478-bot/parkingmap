@@ -2915,3 +2915,168 @@ table.rate-table tbody tr:hover {
     min-height: 42px;
   }
 }
+
+/* =========================================================
+   연말정산 막판 절세 계산기 (yearend-tax.html) 전용 스타일
+   ========================================================= */
+.ye-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.ye-divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 16px 0 14px;
+}
+.ye-group-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+.ye-threshold-badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  white-space: nowrap;
+}
+.ye-fill-btn {
+  border: 1px solid var(--brand-border);
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+.ye-fill-btn:hover {
+  background: #dce8ff;
+}
+.ye-upside-banner {
+  background: linear-gradient(135deg, #eef6ff 0%, #e6fcf5 100%);
+  border: 1px solid #b8d8ff;
+  border-radius: 12px;
+  padding: 13px 15px;
+}
+.ye-upside-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--brand);
+  margin-bottom: 4px;
+  word-break: keep-all;
+}
+.ye-upside-desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.ye-cap-warn {
+  margin-top: 10px;
+  background: var(--warn-soft);
+  border: 1px solid var(--warn-border);
+  color: #9c3409;
+  border-radius: 10px;
+  padding: 11px 13px;
+  font-size: 0.81rem;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+.ye-progress-box {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+.ye-progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: #e5eaf2;
+  overflow: hidden;
+}
+.ye-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3b82f6, #1b64da);
+  transition: width 0.25s ease;
+}
+.ye-progress-fill.over {
+  background: linear-gradient(90deg, #0ca678, #12b886);
+}
+.ye-action-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ye-action-item {
+  border-radius: 12px;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+}
+.ye-action-item.tone-blue {
+  background: #f5f9ff;
+  border-color: var(--brand-border);
+}
+.ye-action-item.tone-green {
+  background: #f2fcf8;
+  border-color: var(--profit-border);
+}
+.ye-action-item.tone-amber {
+  background: #fff9f0;
+  border-color: var(--warn-border);
+}
+.ye-action-badge {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--brand);
+  margin-bottom: 4px;
+}
+.ye-action-item.tone-green .ye-action-badge {
+  color: var(--profit);
+}
+.ye-action-item.tone-amber .ye-action-badge {
+  color: var(--warn);
+}
+.ye-action-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  word-break: keep-all;
+}
+.ye-action-desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  word-break: keep-all;
+}
+.pill-amber {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border: 1px solid var(--warn-border);
+}
+@media (max-width: 640px) {
+  .ye-hero-card {
+    padding: 18px 16px !important;
+  }
+  #yeTotalSaving {
+    font-size: 1.65rem !important;
+  }
+  .ye-action-item {
+    padding: 12px 13px;
+  }
+}
