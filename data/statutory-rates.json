@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "updatedAt": "2026-12-12T11:05:00+09:00",
+    "note": "연도별 시행일(effectiveFrom) 기준으로 해당 날짜 이후 자동 전환됩니다. 다음 해 법정 요율이 확정되면 schedules 배열에 새 연도 블록만 추가하면 1월 1일 자정부터 자동 반영됩니다."
+  },
+  "schedules": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-01-01",
+      "minimumWageHourly": 10320,
+      "pensionRate": 0.0475,
+      "pensionTotalRate": 0.095,
+      "pensionMinBase": 410000,
+      "pensionMaxBase": 6590000,
+      "healthRate": 0.03595,
+      "healthTotalRate": 0.0719,
+      "healthMaxFee": 4591740,
+      "ltcRateOfHealth": 0.1314,
+      "empRate": 0.009,
+      "unempDailyMin8h": 66048,
+      "unempDailyMax": 68100,
+      "depositProtectionLimit": 100000000
+    }
+  ]
+}

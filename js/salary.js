@@ -12,7 +12,8 @@
 
   const E = window.ParkingEngine;
 
-  const RATES_2026 = {
+  let RATES_ACTIVE = {
+    year: 2026,
     pensionRate: 0.0475,
     pensionMinBase: 410000,
     pensionMaxBase: 6590000,
@@ -23,6 +24,17 @@
     unempDailyMin8h: 66048,
     unempDailyMax: 68100
   };
+
+  function resolveActiveStatutoryRates() {
+    const src = window.__PARKING_STATUTORY__;
+    if (!src || !Array.isArray(src.schedules) || src.schedules.length === 0) return;
+    const today = new Date().toISOString().slice(0, 10);
+    const eligible = src.schedules
+      .filter((s) => !s.effectiveFrom || s.effectiveFrom <= today)
+      .sort((a, b) => String(b.effectiveFrom || '').localeCompare(String(a.effectiveFrom || '')));
+    const picked = eligible[0] || src.schedules[0];
+    if (picked) RATES_ACTIVE = Object.assign({}, RATES_ACTIVE, picked);
+  }
 
   const state = {
     tab: 'salary', // 'salary' | 'severance' | 'unemp'
@@ -131,12 +143,12 @@
 
     const pensionBase = monthlyTaxable === 0
       ? 0
-      : Math.min(RATES_2026.pensionMaxBase, Math.max(RATES_2026.pensionMinBase, monthlyTaxable));
-    const pension = floor10(pensionBase * RATES_2026.pensionRate);
+      : Math.min(RATES_ACTIVE.pensionMaxBase, Math.max(RATES_ACTIVE.pensionMinBase, monthlyTaxable));
+    const pension = floor10(pensionBase * RATES_ACTIVE.pensionRate);
 
-    const health = Math.min(RATES_2026.healthMaxFee, floor10(monthlyTaxable * RATES_2026.healthRate));
-    const ltc = floor10(health * RATES_2026.ltcRateOfHealth);
-    const emp = floor10(monthlyTaxable * RATES_2026.empRate);
+    const health = Math.min(RATES_ACTIVE.healthMaxFee, floor10(monthlyTaxable * RATES_ACTIVE.healthRate));
+    const ltc = floor10(health * RATES_ACTIVE.ltcRateOfHealth);
+    const emp = floor10(monthlyTaxable * RATES_ACTIVE.empRate);
 
     const incomeTax = calcMonthlyIncomeTax(monthlyTaxable * 12, dependents, childrenUnder20, pension * 12);
     const localTax = floor10(incomeTax * 0.1);
@@ -184,10 +196,10 @@
     const breakdownBody = document.getElementById('salBreakdownBody');
     if (breakdownBody) {
       const rows = [
-        ['국민연금 (4.75% · 상한 659만)', res.pension],
-        ['건강보험 (3.595%)', res.health],
-        ['장기요양보험 (건강보험의 13.14%)', res.ltc],
-        ['고용보험 (0.9%)', res.emp],
+        [`국민연금 (${(RATES_ACTIVE.pensionRate * 100).toFixed(2)}% · 상한 ${Math.round(RATES_ACTIVE.pensionMaxBase / 10000)}만)`, res.pension],
+        [`건강보험 (${(RATES_ACTIVE.healthRate * 100).toFixed(3)}%)`, res.health],
+        [`장기요양보험 (건강보험의 ${(RATES_ACTIVE.ltcRateOfHealth * 100).toFixed(2)}%)`, res.ltc],
+        [`고용보험 (${(RATES_ACTIVE.empRate * 100).toFixed(1)}%)`, res.emp],
         ['근로소득세 (간이세액 추정)', res.incomeTax],
         ['지방소득세 (소득세의 10%)', res.localTax]
       ];
@@ -324,15 +336,15 @@
     };
     const benefitDays = daysTable[state.unempTenure] || 180;
     const rawDaily = Math.round(((state.unempMonthlyWage * 3) / 91) * 0.6);
-    const minDaily = Math.round(RATES_2026.unempDailyMin8h * (state.unempDailyHours / 8));
-    const appliedDaily = Math.min(RATES_2026.unempDailyMax, Math.max(minDaily, rawDaily));
+    const minDaily = Math.round(RATES_ACTIVE.unempDailyMin8h * (state.unempDailyHours / 8));
+    const appliedDaily = Math.min(RATES_ACTIVE.unempDailyMax, Math.max(minDaily, rawDaily));
     const monthly30 = appliedDaily * 30;
     const totalBenefit = appliedDaily * benefitDays;
 
-    const capLabel = rawDaily >= RATES_2026.unempDailyMax
-      ? '2026 상한액(68,100원/일) 적용'
+    const capLabel = rawDaily >= RATES_ACTIVE.unempDailyMax
+      ? `${RATES_ACTIVE.year} 상한액(${RATES_ACTIVE.unempDailyMax.toLocaleString('ko-KR')}원/일) 적용`
       : rawDaily <= minDaily
-        ? `2026 하한액(${minDaily.toLocaleString('ko-KR')}원/일) 적용`
+        ? `${RATES_ACTIVE.year} 하한액(${minDaily.toLocaleString('ko-KR')}원/일) 적용`
         : '평균임금 60% 적용';
 
     const setTxt = (id, txt) => {
@@ -445,6 +457,7 @@
   }
 
   function init() {
+    resolveActiveStatutoryRates();
     bindEvents();
     syncInputs();
     const tabParam = new URLSearchParams(window.location.search).get('tab');

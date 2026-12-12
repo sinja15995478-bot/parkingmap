@@ -652,9 +652,9 @@
 
   function buildSummaryCopyText(spec, url) {
     const s = spec.summarize();
-    return '📌 [파킹맵 · ' + s.title + ']\n' +
-      s.headline + (s.subline ? '\n' + s.subline : '') + '\n' +
-      '👉 결과 자세히 보기: ' + url;
+    const chipStr = (s.chips || []).filter(Boolean).slice(0, 3).join(' · ');
+    return '📌 파킹맵 · ' + s.title + (chipStr ? ' (' + chipStr + ')' : '') + '\n' +
+      '결과 확인하기 👇\n' + url;
   }
 
   function mountShareButtons(spec) {
@@ -665,7 +665,7 @@
       row.className = 'share-action-row';
       row.innerHTML =
         '<button type="button" class="share-btn-primary" data-share-copy="url">🔗 이 결과 링크 공유</button>' +
-        '<button type="button" class="share-btn-sub" data-share-copy="summary">📋 요약+링크 복사</button>';
+        '<button type="button" class="share-btn-sub" data-share-copy="summary">✉️ 제목+링크 복사</button>';
       target.appendChild(row);
     });
 
@@ -703,7 +703,7 @@
       if (mode === 'summary') {
         const text = buildSummaryCopyText(spec, url);
         copyText(text).then(function () {
-          showShareToast('요약 문구와 결과 링크가 복사되었습니다.');
+          showShareToast('제목과 결과 링크가 복사되었습니다.');
         });
       } else {
         copyText(url).then(function () {
