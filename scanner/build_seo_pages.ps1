@@ -880,6 +880,328 @@ $otherFxLinks
     }
 }
 
+# 연봉별 실수령액 SEO 페이지 7종 (/pay/*.html) — statutory-rates.json 최신 시행일 요율 연동
+$statPath = Join-Path $root 'data\statutory-rates.json'
+$payDir = Join-Path $root 'pay'
+if (Test-Path $statPath) {
+    if (-not (Test-Path $payDir)) { New-Item -ItemType Directory -Path $payDir | Out-Null }
+    $statData = Get-Content $statPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    $eligibleScheds = @($statData.schedules | Where-Object { -not $_.effectiveFrom -or $_.effectiveFrom -le $dateYmd } | Sort-Object effectiveFrom -Descending)
+    $st = if ($eligibleScheds.Count -gt 0) { $eligibleScheds[0] } else { $statData.schedules[0] }
+    $sYear = [int]$st.year
+    $pRate = [double]$st.pensionRate
+    $pMin = [double]$st.pensionMinBase
+    $pMax = [double]$st.pensionMaxBase
+    $hRate = [double]$st.healthRate
+    $hMax = [double]$st.healthMaxFee
+    $ltcRate = [double]$st.ltcRateOfHealth
+    $eRate = [double]$st.empRate
+
+    function Floor10([double]$v) {
+        return [int]([Math]::Floor([Math]::Max(0.0, $v) / 10.0) * 10)
+    }
+
+    function Calc-Sal([int64]$annual, [int]$nontaxM = 200000, [int]$deps = 1, [int]$kids = 0) {
+        $mGross = [int][Math]::Round($annual / 12.0)
+        $mTaxable = [Math]::Max(0, $mGross - $nontaxM)
+        $pBase = if ($mTaxable -eq 0) { 0.0 } else { [Math]::Min($pMax, [Math]::Max($pMin, [double]$mTaxable)) }
+        $pension = Floor10 ($pBase * $pRate)
+        $health = [int][Math]::Min($hMax, (Floor10 ($mTaxable * $hRate)))
+        $ltc = Floor10 ($health * $ltcRate)
+        $emp = Floor10 ($mTaxable * $eRate)
+
+        [double]$annTax = $mTaxable * 12.0
+        $incTax = 0
+        if ($annTax -gt 0) {
+            if ($annTax -le 5000000) { $ed = $annTax * 0.7 }
+            elseif ($annTax -le 15000000) { $ed = 3500000 + ($annTax - 5000000) * 0.4 }
+            elseif ($annTax -le 45000000) { $ed = 7500000 + ($annTax - 15000000) * 0.15 }
+            elseif ($annTax -le 100000000) { $ed = 12000000 + ($annTax - 45000000) * 0.05 }
+            else { $ed = 14750000 + ($annTax - 100000000) * 0.02 }
+            $ed = [Math]::Min(20000000.0, $ed)
+            $earnedInc = [Math]::Max(0.0, $annTax - $ed)
+            $persDed = [Math]::Max(1, $deps) * 1500000.0
+            if ($annTax -le 30000000) { $sp = 3100000 + $annTax * 0.04 }
+            elseif ($annTax -le 45000000) { $sp = 3100000 + $annTax * 0.04 - ($annTax - 30000000) * 0.05 }
+            elseif ($annTax -le 70000000) { $sp = 3100000 + $annTax * 0.015 }
+            elseif ($annTax -le 120000000) { $sp = 3100000 + $annTax * 0.005 }
+            else { $sp = 3100000.0 }
+            if ($deps -ge 2) { $sp += 500000.0 }
+            if ($deps -ge 3) { $sp += [Math]::Max(0.0, ($annTax - 40000000.0) * 0.04) }
+            $tb = [Math]::Max(0.0, $earnedInc - $persDed - ($pension * 12.0) - $sp)
+            if ($tb -le 14000000) { $ct = $tb * 0.06 }
+            elseif ($tb -le 50000000) { $ct = 840000 + ($tb - 14000000) * 0.15 }
+            elseif ($tb -le 88000000) { $ct = 6240000 + ($tb - 50000000) * 0.24 }
+            elseif ($tb -le 150000000) { $ct = 15360000 + ($tb - 88000000) * 0.35 }
+            elseif ($tb -le 300000000) { $ct = 37060000 + ($tb - 150000000) * 0.38 }
+            elseif ($tb -le 500000000) { $ct = 94060000 + ($tb - 300000000) * 0.40 }
+            elseif ($tb -le 1000000000) { $ct = 174060000 + ($tb - 500000000) * 0.42 }
+            else { $ct = 384060000 + ($tb - 1000000000) * 0.45 }
+            $tc = if ($ct -le 1300000) { $ct * 0.55 } else { 715000 + ($ct - 1300000) * 0.3 }
+            $cap = 740000.0
+            if ($annTax -gt 33000000 -and $annTax -le 70000000) { $cap = [Math]::Max(660000.0, 740000.0 - ($annTax - 33000000.0) * 0.008) }
+            elseif ($annTax -gt 70000000 -and $annTax -le 120000000) { $cap = [Math]::Max(500000.0, 660000.0 - ($annTax - 70000000.0) * 0.5) }
+            elseif ($annTax -gt 120000000) { $cap = [Math]::Max(200000.0, 500000.0 - ($annTax - 120000000.0) * 0.5) }
+            $tc = [Math]::Min($tc, $cap)
+            $kc = if ($kids -eq 0) { 0 } elseif ($kids -eq 1) { 250000 } elseif ($kids -eq 2) { 550000 } else { 550000 + ($kids - 2) * 400000 }
+            $incTax = Floor10 ([Math]::Max(0.0, $ct - $tc - $kc) / 12.0)
+        }
+        $locTax = Floor10 ($incTax * 0.1)
+        $totDed = $pension + $health + $ltc + $emp + $incTax + $locTax
+        $mNet = [Math]::Max(0, $mGross - $totDed)
+        return @{
+            mGross = $mGross; mNet = $mNet; aNet = [int64]$mNet * 12; totDed = $totDed
+            dedPct = if ($mGross -gt 0) { ($totDed / $mGross) * 100.0 } else { 0.0 }
+            pension = $pension; health = $health; ltc = $ltc; emp = $emp; incTax = $incTax; locTax = $locTax
+        }
+    }
+
+    $paySpecs = @(
+        @{ slug='3000man'; ann=30000000; label='연봉 3,000만 원'; short='3,000만'; tip='사회초년생·신입 직장인이 가장 많이 확인하는 구간입니다. 과세표준이 낮아 소득세 부담이 작고, 연금저축·IRP(16.5%)와 월세 세액공제(18.7%) 최고 공제율 구간에 해당하지만 본인의 결정세액 상한을 넘겨 과납입하지 않도록 주의해야 합니다.' },
+        @{ slug='4000man'; ann=40000000; label='연봉 4,000만 원'; short='4,000만'; tip='2~4년차 직장인 핵심 구간입니다. 총급여 5,500만 원 이하이므로 연금저축·IRP 16.5%와 무주택 월세 18.7% 우대 공제율이 그대로 적용되며, 카드 소득공제 문턱(총급여 25% = 1,000만 원)을 넘긴 금액부터 체크카드·현금영수증(30%)을 쓰면 환급 효과가 크게 올라갑니다.' },
+        @{ slug='5000man'; ann=50000000; label='연봉 5,000만 원'; short='5,000만'; tip='대한민국 직장인이 가장 많이 검색하는 기준 구간입니다. 아직 총급여 5,500만 원 이하 우대 세액공제 구간(연금·IRP 16.5%, 월세 18.7%)에 들어와 있어, 연말정산 공제 효율이 가장 뛰어난 ''황금 구간''입니다. 카드 25% 문턱은 연 1,250만 원입니다.' },
+        @{ slug='6000man'; ann=60000000; label='연봉 6,000만 원'; short='6,000만'; tip='대리~과장급 구간으로, 총급여 5,500만 원을 초과하면서 연금·IRP 공제율이 16.5%→13.2%, 월세 공제율이 18.7%→16.5%로 바뀌는 지점입니다. 반면 한계소득세율이 16.5%(지방세 포함) 이상으로 본격 상승하므로 카드 25% 문턱(1,500만 원) 초과 지출 관리와 IRP·청약 공제 활용이 중요합니다.' },
+        @{ slug='7000man'; ann=70000000; label='연봉 7,000만 원'; short='7,000만'; tip='과장~차장급 핵심 구간이자 연말정산 주요 한도의 경계선입니다. 총급여 7,000만 원 이하까지는 카드 기본공제 한도 300만 원과 주택청약저축 소득공제(연 300만 한도)가 유지되며, 비과세 식대(월 20만 원) 적용 여부에 따라 과세 구간 방어 효과가 뚜렷하게 나타납니다.' },
+        @{ slug='8000man'; ann=80000000; label='연봉 8,000만 원'; short='8,000만'; tip='월 과세급여가 2026년 국민연금 기준소득월액 상한(659만 원)에 근접·도달해 연봉이 더 올라도 국민연금 보험료가 상한선에서 고정되기 시작하는 구간입니다. 또한 무주택 월세 세액공제(총급여 8,000만 원 이하, 16.5%)를 받을 수 있는 마지막 상한선입니다.' },
+        @{ slug='1eok'; ann=100000000; label='연봉 1억 원'; short='1억'; tip='고연봉 직장인의 대표 기준선입니다. 월급이 국민연금 상한(659만 원)을 넘어 국민연금은 월 313,020원으로 고정되지만, 근로소득세 한계세율이 26.4%(지방소득세 포함) 구간에 진입해 세금 비중이 크게 커집니다. 월세 세액공제는 대상 밖이므로 홈택스 현금영수증(30%) 소득공제로 전환하고, 연금·IRP 900만 한도(118.8만 환급)를 꽉 채우는 전략이 필수입니다.' }
+    )
+
+    foreach ($ps in $paySpecs) {
+        $pSlug = $ps.slug
+        [int64]$pAnn = $ps.ann
+        $pLabel = $ps.label
+        $pShort = $ps.short
+        $pTip = $ps.tip
+
+        $baseS = Calc-Sal $pAnn 200000 1 0
+        $noNt = Calc-Sal $pAnn 0 1 0
+        $r500 = Calc-Sal ($pAnn + 5000000) 200000 1 0
+        $r1000 = Calc-Sal ($pAnn + 10000000) 200000 1 0
+        $d500M = $r500.mNet - $baseS.mNet
+        $d1000M = $r1000.mNet - $baseS.mNet
+        $keep500 = (($d500M * 12.0) / 5000000.0) * 100.0
+        $keep1000 = (($d1000M * 12.0) / 10000000.0) * 100.0
+        $cardThresh = [int64][Math]::Round($pAnn * 0.25)
+        $irpRate = if ($pAnn -le 55000000) { 16.5 } else { 13.2 }
+        $irpMax = [int64][Math]::Round(9000000 * ($irpRate / 100.0))
+
+        $depRows = @()
+        foreach ($dCnt in @(1, 2, 3, 4)) {
+            $kCnt = [Math]::Max(0, $dCnt - 2)
+            $ds = Calc-Sal $pAnn 200000 $dCnt $kCnt
+            $kidLbl = if ($dCnt -ge 3) { " (자녀 ${kCnt}명)" } elseif ($dCnt -eq 1) { " (본인)" } else { " (배우자 등)" }
+            $depRows += "<tr><td><strong>부양가족 ${dCnt}명$kidLbl</strong></td><td class=`"td-right num`">$(FmtWon ($ds.incTax + $ds.locTax))</td><td class=`"td-right num`">$(FmtWon $ds.totDed)</td><td class=`"td-right num`" style=`"color:var(--brand);font-weight:800;`">$(FmtWon $ds.mNet)</td><td class=`"td-right num`">$(FmtWon $ds.aNet)</td></tr>"
+        }
+        $depRowsHtml = $depRows -join "`n"
+
+        $otherPayLinks = ($paySpecs | ForEach-Object {
+            $cls = if ($_.slug -eq $pSlug) { 'amount-link-pill active' } else { 'amount-link-pill' }
+            "          <a class=`"$cls`" href=`"$($_.slug).html`">연봉 $($_.short) 실수령액</a>"
+        }) -join "`n"
+
+        $payUrl = "$siteUrl/pay/$pSlug.html"
+        $salDeepLink = "../salary.html?shared=1&amp;tab=salary&amp;sal=$pAnn&amp;nt=200000&amp;dep=1&amp;ch=0&amp;raise=5000000"
+        $ccDef = [int64][Math]::Round($pAnn * 0.2)
+        $dcDef = [int64][Math]::Round($pAnn * 0.1)
+        $yeDeepLink = "../yearend-tax.html?shared=1&amp;sal=$pAnn&amp;dep=1&amp;ch=0&amp;cc=$ccDef&amp;dc=$dcDef&amp;mk=1500000&amp;ps=3000000&amp;irp=1000000&amp;rent=0&amp;hs=0&amp;hl=1&amp;ht=1"
+        $pRateStr = [string]::Format('{0:F2}', $pRate * 100.0)
+        $hRateStr = [string]::Format('{0:F3}', $hRate * 100.0)
+        $ltcRateStr = [string]::Format('{0:F2}', $ltcRate * 100.0)
+        $eRateStr = [string]::Format('{0:F1}', $eRate * 100.0)
+        $dedPctStr = [string]::Format('{0:F1}', $baseS.dedPct)
+        $keep500Str = [string]::Format('{0:F1}', $keep500)
+        $keep1000Str = [string]::Format('{0:F1}', $keep1000)
+        $irpRateStr = [string]::Format('{0:F1}', $irpRate)
+        $pMaxMan = ([int][Math]::Round($pMax / 10000.0)).ToString('N0')
+        $ntDiffM = $baseS.mNet - $noNt.mNet
+
+        $payHtml = @"
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>$sYear $pLabel 실수령액은 월 $(FmtWon $baseS.mNet) (4대보험·세금표) | 파킹맵</title>
+  <meta name="description" content="${sYear}년 4대보험 요율(국민연금 $pRateStr%, 건강보험 $hRateStr%) 기준 $pLabel 월 실수령액은 $(FmtWon $baseS.mNet)(비과세 식대 20만·부양가족 1명 기준)입니다. 공제 항목표, 부양가족별 실수령액, 이직 인상 체감액까지 확인하세요." />
+  <meta name="keywords" content="$sYear $pLabel 실수령액, 연봉 $pShort 실수령액, 연봉 $pShort 월급, $sYear 연봉 실수령액표, 연봉 $pShort 4대보험 세금" />
+  <meta name="naver-site-verification" content="064c47869674754126b3f08c1fe7cc8d9f275c98" />
+  <link rel="canonical" href="$payUrl" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="$sYear $pLabel 실수령액: 월 $(FmtWon $baseS.mNet) | 파킹맵" />
+  <meta property="og:description" content="$sYear 4대보험·소득세 반영 $pLabel 월 실수령액 $(FmtWon $baseS.mNet), 월 공제 $(FmtWon $baseS.totDed)($dedPctStr%) 상세 분석" />
+  <meta property="og:url" content="$payUrl" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" href="../favicon.ico" sizes="48x48" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7088772635159557" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "${sYear}년 $pLabel 월 실수령액은 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "${sYear}년 4대보험 요율(국민연금 $pRateStr%, 건강보험 $hRateStr%, 고용보험 $eRateStr%)과 비과세 식대 월 20만 원, 부양가족 1명 기준으로 $pLabel의 세전 월급은 $(FmtWon $baseS.mGross), 월 공제 합계는 $(FmtWon $baseS.totDed)($dedPctStr%), 예상 월 실수령액은 $(FmtWon $baseS.mNet)입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "$pLabel에서 비과세 식대 20만 원을 못 받으면 실수령액이 얼마나 줄어드나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "비과세 식대 월 20만 원이 없으면 월 실수령액이 $(FmtWon $noNt.mNet)으로 줄어들어 매달 약 $(FmtWon $ntDiffM)(연 약 $(FmtWon ($ntDiffM * 12))) 차이가 발생합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "$pLabel 직장인의 연말정산 카드 문턱과 연금·IRP 환급 한도는 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "카드 소득공제 최저사용금액(총급여 25%)은 연 $(FmtWon $cardThresh)이며, 연금저축·IRP 합산 900만 원 납입 시 $irpRateStr% 세액공제율이 적용되어 최대 연 $(FmtWon $irpMax) 환급을 노릴 수 있습니다."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../" class="brand"><span class="brand-mark">P</span><span>파킹맵</span></a>
+      <nav class="header-nav" aria-label="주요 메뉴">
+        <a href="../">파킹통장</a>
+        <div class="nav-dropdown">
+          <a href="../?tab=etf" class="nav-dropdown-trigger">파킹형 ETF <span class="nav-caret">▾</span></a>
+          <div class="nav-dropdown-menu">
+            <a href="../?tab=etf">파킹형 ETF (CD·KOFR)</a>
+            <a href="../dividend.html">월배당 ETF 계산기</a>
+          </div>
+        </div>
+        <a href="../deposit.html">예금·적금</a>
+        <a href="../loan.html">대출계산기</a>
+        <a href="../exchange.html">환율</a>
+        <div class="nav-dropdown">
+          <a href="../salary.html" class="nav-dropdown-trigger" style="color:var(--brand);">연봉·퇴직금 <span class="nav-caret">▾</span></a>
+          <div class="nav-dropdown-menu">
+            <a href="../salary.html" style="color:var(--brand);font-weight:700;">연봉·퇴직금</a>
+            <a href="../yearend-tax.html">연말정산 절세</a>
+          </div>
+        </div>
+        <a href="../realestate.html">전세·월세</a>
+        <a href="../car-insurance.html">자동차보험</a>
+        <a href="../guide/">가이드</a>
+      </nav>
+      <div class="header-actions"><a href="$salDeepLink" class="btn-outline">직접 계산하기</a></div>
+    </div>
+  </header>
+
+  <main class="container seo-main">
+    <div class="breadcrumb"><a href="../">파킹맵 홈</a><span>›</span><a href="../salary.html">연봉 실수령액 계산기</a><span>›</span><strong>$pLabel 실수령액</strong></div>
+
+    <section class="seo-hero-card">
+      <div class="hero-eyebrow">${sYear}년 최신 4대보험 요율 반영 · 비과세 식대 20만·부양가족 1명 기준</div>
+      <h1 class="seo-h1">$sYear $pLabel 실수령액은<br />월 <span class="seo-accent">$(FmtWon $baseS.mNet)</span> 입니다</h1>
+      <p class="seo-lead">세전 월급 <strong>$(FmtWon $baseS.mGross)</strong>에서 4대보험과 소득세 합계 <strong>$(FmtWon $baseS.totDed) ($dedPctStr%)</strong>을 제외한 실수령액입니다. 연간 기준 실수령액은 <strong>$(FmtWon $baseS.aNet)</strong>입니다.</p>
+      <div class="seo-kpi-strip">
+        <div class="seo-kpi"><span class="seo-kpi-label">예상 월 실수령액</span><strong class="seo-kpi-val num">$(FmtWon $baseS.mNet)</strong></div>
+        <div class="seo-kpi"><span class="seo-kpi-label">월 공제 합계 ($dedPctStr%)</span><strong class="seo-kpi-val num">$(FmtWon $baseS.totDed)</strong></div>
+        <div class="seo-kpi"><span class="seo-kpi-label">연간 실수령액</span><strong class="seo-kpi-val num">$(FmtWon $baseS.aNet)</strong></div>
+      </div>
+      <div class="seo-cta-row">
+        <a href="$salDeepLink" class="btn-primary">내 부양가족·비과세로 계산기 열기 →</a>
+        <a href="$yeDeepLink" class="btn-outline">연봉 $pShort 연말정산 환급 계산</a>
+      </div>
+    </section>
+
+    <section class="card seo-section-card">
+      <h2 class="card-title">1. $sYear $pLabel 4대보험 · 세금 공제 상세 내역</h2>
+      <p class="seo-body-text">$pTip</p>
+      <div class="table-wrap">
+        <table class="rate-table">
+          <thead><tr><th>공제 항목</th><th>$sYear 적용 요율·기준</th><th class="td-right">월 공제액</th><th class="td-right">연간 합계</th></tr></thead>
+          <tbody>
+            <tr><td><strong>국민연금</strong></td><td>근로자 $pRateStr% (상한 월 ${pMaxMan}만)</td><td class="td-right num">$(FmtWon $baseS.pension)</td><td class="td-right num">$(FmtWon ($baseS.pension * 12))</td></tr>
+            <tr><td><strong>건강보험</strong></td><td>근로자 $hRateStr%</td><td class="td-right num">$(FmtWon $baseS.health)</td><td class="td-right num">$(FmtWon ($baseS.health * 12))</td></tr>
+            <tr><td><strong>장기요양보험</strong></td><td>건강보험료의 $ltcRateStr%</td><td class="td-right num">$(FmtWon $baseS.ltc)</td><td class="td-right num">$(FmtWon ($baseS.ltc * 12))</td></tr>
+            <tr><td><strong>고용보험</strong></td><td>근로자 $eRateStr%</td><td class="td-right num">$(FmtWon $baseS.emp)</td><td class="td-right num">$(FmtWon ($baseS.emp * 12))</td></tr>
+            <tr><td><strong>근로소득세</strong></td><td>간이세액표 (부양 1명·비과세 20만)</td><td class="td-right num">$(FmtWon $baseS.incTax)</td><td class="td-right num">$(FmtWon ($baseS.incTax * 12))</td></tr>
+            <tr><td><strong>지방소득세</strong></td><td>근로소득세의 10%</td><td class="td-right num">$(FmtWon $baseS.locTax)</td><td class="td-right num">$(FmtWon ($baseS.locTax * 12))</td></tr>
+            <tr style="background:#f5f9ff;"><td><strong>공제 합계</strong></td><td>세전 대비 <strong>$dedPctStr%</strong></td><td class="td-right num"><strong>$(FmtWon $baseS.totDed)</strong></td><td class="td-right num"><strong>$(FmtWon ($baseS.totDed * 12))</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="seo-footnote num">* 비과세 식대(월 20만 원)가 없는 경우 월 실수령액은 <strong>$(FmtWon $noNt.mNet)</strong>으로 월 $(FmtWon $ntDiffM) 차이가 납니다.</p>
+    </section>
+
+    <section class="card seo-section-card">
+      <h2 class="card-title">2. 부양가족 수별 실수령액 &amp; 이직 인상 체감표</h2>
+      <p class="seo-body-text">같은 $pLabel이라도 부양가족·자녀 수에 따라 근로소득세가 달라집니다. 또한 이직·협상으로 연봉을 올렸을 때 실제로 손에 더 쥐는 월급 증가분도 함께 확인하세요.</p>
+      <div class="table-wrap">
+        <table class="rate-table">
+          <thead><tr><th>가족 구성 (비과세 20만)</th><th class="td-right">월 소득·지방세</th><th class="td-right">월 공제 합계</th><th class="td-right">월 실수령액</th><th class="td-right">연간 실수령액</th></tr></thead>
+          <tbody>
+$depRowsHtml
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap" style="margin-top:14px;">
+        <table class="rate-table">
+          <thead><tr><th>이직 · 연봉 인상 시나리오</th><th class="td-right">인상 후 월 실수령</th><th class="td-right">월 실제 증가액</th><th class="td-right">인상분 실수령률</th></tr></thead>
+          <tbody>
+            <tr><td><strong>+500만 원 인상</strong> ($(FmtWon ($pAnn + 5000000)))</td><td class="td-right num">$(FmtWon $r500.mNet)</td><td class="td-right num" style="color:var(--profit);font-weight:800;">+$(FmtWon $d500M) /월</td><td class="td-right num">$keep500Str%</td></tr>
+            <tr><td><strong>+1,000만 원 인상</strong> ($(FmtWon ($pAnn + 10000000)))</td><td class="td-right num">$(FmtWon $r1000.mNet)</td><td class="td-right num" style="color:var(--profit);font-weight:800;">+$(FmtWon $d1000M) /월</td><td class="td-right num">$keep1000Str%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="seo-footnote">* $pLabel 구간 연말정산 카드 25% 문턱은 <strong>연 $(FmtWon $cardThresh)</strong>, 연금저축·IRP 900만 한도 납입 시 최대 <strong>연 $(FmtWon $irpMax)($irpRateStr%)</strong> 세액공제가 적용됩니다. <a href="$yeDeepLink" style="color:var(--brand);font-weight:700;text-decoration:underline;">연말정산 막판 절세 계산기 바로가기 →</a></p>
+    </section>
+
+    <details class="m-fold" open>
+      <summary class="m-fold-summary">
+        <span>💼 다른 연봉 구간 실수령액 바로보기</span>
+        <span class="m-fold-arrow"></span>
+      </summary>
+      <div class="m-fold-body">
+        <section class="card seo-section-card">
+          <h2 class="card-title">$sYear 다른 연봉 구간 실수령액 비교</h2>
+          <div class="amount-links-grid">
+$otherPayLinks
+          </div>
+        </section>
+      </div>
+    </details>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-disclaimer"><strong>안내:</strong> 본 페이지는 ${sYear}년 법정 4대보험 요율 및 국세청 간이세액표 산식을 기반으로 계산된 참고용 모의 추정치이며, 세무·노무 자문이 아닙니다. 실제 급여명세서는 회사 비과세 항목과 원천징수 비율에 따라 달라질 수 있습니다.</div>
+      <div class="footer-bottom">
+        <span>© $yearStr ParkingMap · 생활금융 통합 계산기</span>
+        <div class="footer-links">
+          <a href="../">파킹통장</a>
+          <a href="../salary.html">연봉 계산기</a>
+          <a href="../yearend-tax.html">연말정산</a>
+          <a href="../about.html">소개·계산기준</a>
+          <a href="../privacy.html">개인정보처리방침</a>
+          <a href="../terms.html">이용약관</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../js/engine.js"></script>
+</body>
+</html>
+"@
+        [System.IO.File]::WriteAllText((Join-Path $payDir "$pSlug.html"), $payHtml, $utf8NoBom)
+        $sitemapEntries.Add("  <url><loc>$payUrl</loc><lastmod>$dateYmd</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>")
+    }
+}
+
 # 심층 가이드 페이지 canonical 최신화 + sitemap 등록
 $guideDir = Join-Path $root 'guide'
 if (Test-Path $guideDir) {
