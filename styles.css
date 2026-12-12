@@ -2694,3 +2694,224 @@ table.rate-table tbody tr:hover {
     text-align: center;
   }
 }
+
+/* =========================================================
+   Shared Result Banner & Share Action Buttons (All 8 Calcs)
+   ========================================================= */
+.share-action-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+}
+
+.share-btn-primary,
+.share-btn-sub {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.share-btn-primary {
+  border: 1px solid var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.share-btn-primary:hover {
+  background: var(--brand);
+  color: #ffffff;
+}
+
+.share-btn-sub {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-secondary);
+}
+
+.share-btn-sub:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.shared-result-banner {
+  margin: 16px 0 8px;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+  border: 2px solid var(--brand);
+  box-shadow: 0 12px 30px rgba(27, 100, 218, 0.12);
+}
+
+.srb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.srb-badge-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.srb-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.srb-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.srb-close {
+  border: none;
+  background: rgba(15, 23, 42, 0.08);
+  color: var(--text-secondary);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.srb-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.srb-chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(27, 100, 218, 0.22);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.srb-headline {
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+  word-break: keep-all;
+}
+
+.srb-subline {
+  margin: 6px 0 14px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.srb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.srb-item {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.srb-item-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.srb-item-val {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.srb-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 680px) {
+  .share-action-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .share-btn-primary,
+  .share-btn-sub {
+    padding: 10px 8px;
+    font-size: 0.78rem;
+    min-height: 40px;
+  }
+  .shared-result-banner {
+    padding: 16px 14px;
+    margin: 12px 0 6px;
+  }
+  .srb-headline {
+    font-size: 1.28rem;
+  }
+  .srb-grid {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  .srb-item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+  }
+  .srb-item-label {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .srb-item-val {
+    text-align: right;
+  }
+  .srb-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .srb-actions button {
+    width: 100%;
+    min-height: 42px;
+  }
+}
