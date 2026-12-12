@@ -665,7 +665,7 @@
       row.className = 'share-action-row';
       row.innerHTML =
         '<button type="button" class="share-btn-primary" data-share-copy="url">🔗 이 결과 링크 공유</button>' +
-        '<button type="button" class="share-btn-sub" data-share-copy="summary">💬 카톡용 요약+링크 복사</button>';
+        '<button type="button" class="share-btn-sub" data-share-copy="summary">📋 요약+링크 복사</button>';
       target.appendChild(row);
     });
 
@@ -678,9 +678,20 @@
         const url = buildCleanShareUrl(spec);
         copyText(url).then(function () {
           try { window.history.replaceState({}, '', url); } catch (_e) {}
-          showShareToast('결과 링크가 복사되었습니다! 친구에게 보내면 요약 결과창이 바로 뜹니다.');
+          showShareToast('결과 링크가 복사되었습니다.');
         });
       }, true);
+    } else if (!legacyBtn) {
+      // 서브 계산기 페이지 상단 헤더에도 '🔗 결과 공유' 버튼 자동 추가
+      const headerActions = document.querySelector('.header-actions');
+      if (headerActions && !headerActions.querySelector('[data-share-copy="url"]')) {
+        const topBtn = document.createElement('button');
+        topBtn.type = 'button';
+        topBtn.className = 'btn-outline';
+        topBtn.setAttribute('data-share-copy', 'url');
+        topBtn.textContent = '결과 공유';
+        headerActions.appendChild(topBtn);
+      }
     }
 
     document.addEventListener('click', function (ev) {
@@ -692,11 +703,11 @@
       if (mode === 'summary') {
         const text = buildSummaryCopyText(spec, url);
         copyText(text).then(function () {
-          showShareToast('요약 문구와 결과 링크가 함께 복사되었습니다! 카톡에 바로 붙여넣으세요.');
+          showShareToast('요약 문구와 결과 링크가 복사되었습니다.');
         });
       } else {
         copyText(url).then(function () {
-          showShareToast('결과 링크가 복사되었습니다! 친구가 열면 정리된 결과창이 바로 보입니다.');
+          showShareToast('결과 링크가 복사되었습니다.');
         });
       }
     });
