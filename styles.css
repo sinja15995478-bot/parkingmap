@@ -2919,6 +2919,17 @@ table.rate-table tbody tr:hover {
 /* =========================================================
    연말정산 막판 절세 계산기 (yearend-tax.html) 전용 스타일
    ========================================================= */
+.ye-control-panel {
+  position: static;
+}
+.ye-quick-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.quick-btn.active {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  color: var(--brand);
+}
 .ye-two-col {
   display: grid;
   grid-template-columns: 1fr 1fr;

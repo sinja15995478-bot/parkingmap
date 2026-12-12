@@ -125,22 +125,22 @@
     </section>
 
     <section class="section-block" style="margin-top:0;">
-      <div class="calculator-layout">
+      <div class="simulator-grid">
         <!-- 입력 패널 -->
-        <aside class="card input-panel">
+        <aside class="card control-panel ye-control-panel">
           <div class="panel-label">
             <span>연봉 (세전 총급여)</span>
-            <span class="amount-korean" id="yeSalaryReadout">5,000만원</span>
+            <span class="amount-korean-readout num" id="yeSalaryReadout" style="margin:0;">5,000만원</span>
           </div>
           <div class="amount-input-box">
-            <input type="text" inputmode="numeric" id="yeSalaryInput" value="50,000,000" aria-label="세전 총급여(원)" />
-            <span class="unit">원</span>
+            <input type="text" class="num" inputmode="numeric" id="yeSalaryInput" value="50,000,000" aria-label="세전 총급여(원)" />
+            <span class="amount-unit">원</span>
           </div>
-          <div class="quick-chips" style="margin-bottom:14px;">
-            <button type="button" class="chip-btn" data-ye-sal="35000000">3,500만</button>
-            <button type="button" class="chip-btn active" data-ye-sal="50000000">5,000만</button>
-            <button type="button" class="chip-btn" data-ye-sal="70000000">7,000만</button>
-            <button type="button" class="chip-btn" data-ye-sal="100000000">1억</button>
+          <div class="quick-add-row ye-quick-4" style="margin-top:8px;margin-bottom:14px;">
+            <button type="button" class="quick-btn" data-ye-sal="35000000">3,500만</button>
+            <button type="button" class="quick-btn active" data-ye-sal="50000000">5,000만</button>
+            <button type="button" class="quick-btn" data-ye-sal="70000000">7,000만</button>
+            <button type="button" class="quick-btn" data-ye-sal="100000000">1억</button>
           </div>
 
           <div class="ye-two-col">
@@ -174,29 +174,29 @@
 
           <div class="panel-label">
             <span>신용카드 (공제율 15%)</span>
-            <span class="amount-korean" id="yeCreditReadout">1,000만원</span>
+            <span class="amount-korean-readout num" id="yeCreditReadout" style="margin:0;">1,000만원</span>
           </div>
           <div class="amount-input-box" style="margin-bottom:10px;">
-            <input type="text" inputmode="numeric" id="yeCreditInput" value="10,000,000" aria-label="신용카드 사용액" />
-            <span class="unit">원</span>
+            <input type="text" class="num" inputmode="numeric" id="yeCreditInput" value="10,000,000" aria-label="신용카드 사용액" />
+            <span class="amount-unit">원</span>
           </div>
 
           <div class="panel-label">
             <span>체크카드 · 현금영수증 (30%)</span>
-            <span class="amount-korean" id="yeDebitReadout">500만원</span>
+            <span class="amount-korean-readout num" id="yeDebitReadout" style="margin:0;">500만원</span>
           </div>
           <div class="amount-input-box" style="margin-bottom:10px;">
-            <input type="text" inputmode="numeric" id="yeDebitInput" value="5,000,000" aria-label="체크카드·현금영수증 사용액" />
-            <span class="unit">원</span>
+            <input type="text" class="num" inputmode="numeric" id="yeDebitInput" value="5,000,000" aria-label="체크카드·현금영수증 사용액" />
+            <span class="amount-unit">원</span>
           </div>
 
           <div class="panel-label">
             <span>전통시장 · 대중교통 (40% 추가한도)</span>
-            <span class="amount-korean" id="yeMarketReadout">150만원</span>
+            <span class="amount-korean-readout num" id="yeMarketReadout" style="margin:0;">150만원</span>
           </div>
           <div class="amount-input-box" style="margin-bottom:14px;">
-            <input type="text" inputmode="numeric" id="yeMarketInput" value="1,500,000" aria-label="전통시장·대중교통 사용액" />
-            <span class="unit">원</span>
+            <input type="text" class="num" inputmode="numeric" id="yeMarketInput" value="1,500,000" aria-label="전통시장·대중교통 사용액" />
+            <span class="amount-unit">원</span>
           </div>
 
           <hr class="ye-divider" />
@@ -208,20 +208,20 @@
 
           <div class="panel-label">
             <span>연금저축 (연 한도 600만)</span>
-            <span class="amount-korean" id="yePensionReadout">300만원</span>
+            <span class="amount-korean-readout num" id="yePensionReadout" style="margin:0;">300만원</span>
           </div>
           <div class="amount-input-box" style="margin-bottom:10px;">
-            <input type="text" inputmode="numeric" id="yePensionInput" value="3,000,000" aria-label="연금저축 납입액" />
-            <span class="unit">원</span>
+            <input type="text" class="num" inputmode="numeric" id="yePensionInput" value="3,000,000" aria-label="연금저축 납입액" />
+            <span class="amount-unit">원</span>
           </div>
 
           <div class="panel-label">
             <span>개인형 IRP (합산 한도 900만)</span>
-            <span class="amount-korean" id="yeIrpReadout">100만원</span>
+            <span class="amount-korean-readout num" id="yeIrpReadout" style="margin:0;">100만원</span>
           </div>
           <div class="amount-input-box" style="margin-bottom:14px;">
-            <input type="text" inputmode="numeric" id="yeIrpInput" value="1,000,000" aria-label="IRP 납입액" />
-            <span class="unit">원</span>
+            <input type="text" class="num" inputmode="numeric" id="yeIrpInput" value="1,000,000" aria-label="IRP 납입액" />
+            <span class="amount-unit">원</span>
           </div>
 
           <hr class="ye-divider" />
@@ -232,26 +232,26 @@
 
           <div class="panel-label">
             <span>연간 월세 합계 (한도 1,000만)</span>
-            <span class="amount-korean" id="yeRentReadout">0원</span>
+            <span class="amount-korean-readout num" id="yeRentReadout" style="margin:0;">0원</span>
           </div>
           <div class="amount-input-box" style="margin-bottom:8px;">
-            <input type="text" inputmode="numeric" id="yeRentInput" value="0" aria-label="연간 월세 합계" />
-            <span class="unit">원</span>
+            <input type="text" class="num" inputmode="numeric" id="yeRentInput" value="0" aria-label="연간 월세 합계" />
+            <span class="amount-unit">원</span>
           </div>
-          <div class="quick-chips" style="margin-bottom:12px;">
-            <button type="button" class="chip-btn active" data-ye-rent="0">없음</button>
-            <button type="button" class="chip-btn" data-ye-rent="6000000">월 50만</button>
-            <button type="button" class="chip-btn" data-ye-rent="8400000">월 70만</button>
-            <button type="button" class="chip-btn" data-ye-rent="10000000">연 1,000만</button>
+          <div class="quick-add-row ye-quick-4" style="margin-bottom:12px;">
+            <button type="button" class="quick-btn active" data-ye-rent="0">없음</button>
+            <button type="button" class="quick-btn" data-ye-rent="6000000">월 50만</button>
+            <button type="button" class="quick-btn" data-ye-rent="8400000">월 70만</button>
+            <button type="button" class="quick-btn" data-ye-rent="10000000">연 1,000만</button>
           </div>
 
           <div class="panel-label">
             <span>주택청약저축 연 납입액 (한도 300만)</span>
-            <span class="amount-korean" id="yeHousingReadout">0원</span>
+            <span class="amount-korean-readout num" id="yeHousingReadout" style="margin:0;">0원</span>
           </div>
           <div class="amount-input-box" style="margin-bottom:12px;">
-            <input type="text" inputmode="numeric" id="yeHousingInput" value="0" aria-label="주택청약저축 납입액" />
-            <span class="unit">원</span>
+            <input type="text" class="num" inputmode="numeric" id="yeHousingInput" value="0" aria-label="주택청약저축 납입액" />
+            <span class="amount-unit">원</span>
           </div>
 
           <div class="toggle-group">
