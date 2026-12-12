@@ -895,6 +895,22 @@ foreach ($doc in @('about.html', 'privacy.html', 'terms.html')) {
     }
 }
 
+# 매년 1월 1일 자동 연도 갱신 (저작권 연도 + 에버그린 계산기 제목/배지)
+$evergreenFiles = @('index.html', 'deposit.html', 'loan.html')
+$yearTargets = @()
+$yearTargets += Get-ChildItem $root -Filter '*.html'
+if (Test-Path $guideDir) { $yearTargets += Get-ChildItem $guideDir -Filter '*.html' }
+foreach ($hf in $yearTargets) {
+    $orig = [System.IO.File]::ReadAllText($hf.FullName, [System.Text.Encoding]::UTF8)
+    $upd = [regex]::Replace($orig, '©\s*20\d{2}\s+ParkingMap', "© $yearStr ParkingMap")
+    if ($evergreenFiles -contains $hf.Name) {
+        $upd = [regex]::Replace($upd, '20\d{2}(\s+(?:파킹통장|정기예금|대출 이자|최신 1금융권))', "${yearStr}`$1")
+    }
+    if ($upd -ne $orig) {
+        [System.IO.File]::WriteAllText($hf.FullName, $upd, $utf8NoBom)
+    }
+}
+
 # sitemap.xml & robots.txt 재생성
 $sitemapXml = "<?xml version=`"1.0`" encoding=`"UTF-8`"?>`n<urlset xmlns=`"http://www.sitemaps.org/schemas/sitemap/0.9`">`n" + ($sitemapEntries -join "`n") + "`n</urlset>`n"
 [System.IO.File]::WriteAllText((Join-Path $root 'sitemap.xml'), $sitemapXml, $utf8NoBom)

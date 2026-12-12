@@ -718,6 +718,19 @@
         mql.addEventListener('change', function (e) { syncFoldState(e.matches); });
       }
 
+      // 연도 자동 반영 (1월 1일 자정 직후 스캔 전 접속자도 최신 연도로 표시)
+      const curYear = String(new Date().getFullYear());
+      document.querySelectorAll('.footer-bottom span').forEach(function (sp) {
+        if (/©\s*20\d{2}\s+ParkingMap/.test(sp.textContent || '')) {
+          sp.textContent = sp.textContent.replace(/©\s*20\d{2}\s+ParkingMap/, '© ' + curYear + ' ParkingMap');
+        }
+      });
+      document.querySelectorAll('.hero-eyebrow').forEach(function (ey) {
+        if (/^20\d{2}\s+(파킹통장|정기예금)/.test((ey.textContent || '').trim())) {
+          ey.textContent = ey.textContent.replace(/20\d{2}(\s+(?:파킹통장|정기예금))/, curYear + '$1');
+        }
+      });
+
       if (mql.matches) {
         const activeLink = document.querySelector('.header-nav a.nav-active, .header-nav a[style*="var(--brand)"]');
         if (activeLink && typeof activeLink.scrollIntoView === 'function') {

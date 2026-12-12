@@ -791,6 +791,17 @@ def main() -> int:
                 f"  <url><loc>{site_url}/{doc}</loc><lastmod>{date_ymd}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>"
             )
 
+    # 매년 1월 1일 자동 연도 갱신 (검색엔진용 정적 HTML: 저작권 연도 + 에버그린 계산기 제목/배지)
+    evergreen_files = {"index.html", "deposit.html", "loan.html"}
+    html_targets = list(ROOT.glob("*.html")) + (list(guide_dir.glob("*.html")) if guide_dir.exists() else [])
+    for hf in html_targets:
+        orig = hf.read_text(encoding="utf-8")
+        upd = re.sub(r"©\s*20\d{2}\s+ParkingMap", f"© {year_str} ParkingMap", orig)
+        if hf.name in evergreen_files:
+            upd = re.sub(r"20\d{2}(\s+(?:파킹통장|정기예금|대출 이자|최신 1금융권))", rf"{year_str}\1", upd)
+        if upd != orig:
+            hf.write_text(upd, encoding="utf-8")
+
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(sitemap_entries) + "\n</urlset>\n"
     (ROOT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {site_url}/sitemap.xml\n", encoding="utf-8")
