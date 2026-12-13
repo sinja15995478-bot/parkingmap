@@ -20,14 +20,22 @@
     prepayFeeRate: 0.7,
     prepayLoanRate: 4.2,
     prepayTotalDays: 1095,
-    prepayElapsedMonths: 12
+    prepayElapsedMonths: 12,
+    // 대환대출(갈아타기) 손익 판정
+    refiBalance: 200000000,
+    refiOldRate: 4.8,
+    refiNewRate: 3.9,
+    refiYears: 20,
+    refiFeeRate: 0.7,
+    refiElapsedMonths: 12,
+    refiExtraCost: 150000
   };
 
   const dom = {};
 
   function cacheDom() {
     const ids = [
-      'repayPane', 'prepayPane',
+      'repayPane', 'prepayPane', 'refiPane',
       'loanAmountInput', 'loanAmountReadout', 'loanAmountSlider', 'loanResetBtn',
       'loanTermSummary', 'loanTermInput', 'loanTermUnitLabel', 'loanRateInput',
       'loanMainLabel', 'loanMonthlyValue', 'loanMethodSubBadge',
@@ -38,7 +46,13 @@
       'prepayAmountInput', 'prepayAmountReadout', 'prepayFeeRateInput', 'prepayLoanRateInput',
       'prepayElapsedLabel', 'prepayElapsedSlider',
       'prepayFeeWon', 'prepayVerdictBadge', 'prepayRemainRatio', 'prepayRemainDaysSub',
-      'prepayKpiAmt', 'prepaySavedInt', 'prepayNetGain', 'prepayBreakEvenMonths'
+      'prepayKpiAmt', 'prepaySavedInt', 'prepayNetGain', 'prepayBreakEvenMonths',
+      'refiBalanceInput', 'refiBalanceReadout', 'refiOldRateInput', 'refiNewRateInput',
+      'refiYearsLabel', 'refiFeeRateInput', 'refiElapsedLabel', 'refiElapsedSlider',
+      'refiExtraCostInput', 'refiExtraCostReadout',
+      'refiVerdictCard', 'refiVerdictBadge', 'refiRateDropBadge', 'refiVerdictTitle', 'refiVerdictDesc',
+      'refiMonthlySave', 'refiMonthlyCompare', 'refiSwitchCost', 'refiSwitchCostSub',
+      'refiBreakEven', 'refiBreakEvenSub', 'refiHorizonBody'
     ];
     ids.forEach((id) => {
       dom[id] = document.getElementById(id);
@@ -330,6 +344,100 @@
     }
   }
 
+  function renderRefiPane() {
+    if (!dom.refiPane) return;
+    const months = Math.max(12, state.refiYears * 12);
+    const oldSim = simulateLoan(state.refiBalance, months, 0, state.refiOldRate, 'equal_pmt');
+    const newSim = simulateLoan(state.refiBalance, months, 0, state.refiNewRate, 'equal_pmt');
+
+    const totalDays = 1095;
+    const elapsedDays = Math.min(totalDays, Math.round(state.refiElapsedMonths * 30.4167));
+    const remainRatio = Math.max(0, (totalDays - elapsedDays) / totalDays);
+    const prepayFee = Math.round(state.refiBalance * (state.refiFeeRate / 100) * remainRatio);
+    const totalSwitchCost = prepayFee + Math.max(0, state.refiExtraCost);
+
+    const rateDiff = state.refiOldRate - state.refiNewRate;
+    const monthlySave = oldSim.firstPayment - newSim.firstPayment;
+    const totalInterestSaved = oldSim.totalInterest - newSim.totalInterest;
+    const totalNetGain = totalInterestSaved - totalSwitchCost;
+
+    // 실제 누적 이자 절감액이 초기 비용을 넘는 회차 탐색
+    let breakEvenMonth = 0;
+    let cumIntSaved = 0;
+    for (let i = 0; i < months; i++) {
+      cumIntSaved += (oldSim.schedule[i].interest - newSim.schedule[i].interest);
+      if (breakEvenMonth === 0 && cumIntSaved >= totalSwitchCost) {
+        breakEvenMonth = i + 1;
+      }
+    }
+
+    dom.refiBalanceReadout.textContent = E.formatKoreanAmount(state.refiBalance);
+    dom.refiYearsLabel.textContent = `${state.refiYears}년 (${months}개월)`;
+    dom.refiElapsedLabel.textContent =
+      remainRatio === 0 ? `${state.refiElapsedMonths}개월 경과 (수수료 면제)` : `${state.refiElapsedMonths}개월 경과`;
+    dom.refiExtraCostReadout.textContent = E.formatKoreanAmount(state.refiExtraCost);
+
+    dom.refiRateDropBadge.textContent =
+      rateDiff > 0
+        ? `금리 -${rateDiff.toFixed(2)}%p 인하`
+        : (rateDiff < 0 ? `금리 +${Math.abs(rateDiff).toFixed(2)}%p 상승` : '금리 동일');
+    dom.refiRateDropBadge.style.color = rateDiff > 0 ? 'var(--profit)' : 'var(--danger)';
+
+    if (rateDiff <= 0) {
+      dom.refiVerdictCard.style.borderColor = 'var(--danger)';
+      dom.refiVerdictBadge.className = 'pill pill-red';
+      dom.refiVerdictBadge.textContent = '현행 유지 유리';
+      dom.refiVerdictTitle.textContent = '새 금리가 현재 금리보다 낮아야 갈아타기가 유리합니다';
+      dom.refiVerdictDesc.textContent = `현재 금리(${state.refiOldRate.toFixed(2)}%)보다 낮은 금리로 비교해 보세요.`;
+    } else if (totalNetGain > 0) {
+      dom.refiVerdictCard.style.borderColor = 'var(--brand)';
+      dom.refiVerdictBadge.className = 'pill pill-blue';
+      dom.refiVerdictBadge.textContent = '갈아타기 유리';
+      dom.refiVerdictTitle.textContent = `갈아타면 만기까지 순수 +${E.formatWon(totalNetGain)} 이득입니다`;
+      dom.refiVerdictDesc.textContent =
+        `초기 비용(${E.formatWon(totalSwitchCost)})을 빼고도 총 이자가 ${E.formatWon(totalInterestSaved)} 줄어들며, ` +
+        (totalSwitchCost === 0 ? '수수료가 없어 첫 달부터 바로 이득입니다.' : `약 ${breakEvenMonth}개월 유지하면 초기 비용 본전을 회수합니다.`);
+    } else {
+      dom.refiVerdictCard.style.borderColor = '#D97706';
+      dom.refiVerdictBadge.className = 'pill pill-amber';
+      dom.refiVerdictBadge.textContent = '현행 유지 유리';
+      dom.refiVerdictTitle.textContent = `초기 비용이 더 커서 현행 유지가 ${E.formatWon(Math.abs(totalNetGain))} 유리합니다`;
+      dom.refiVerdictDesc.textContent =
+        `잔여기간 이자 절감(${E.formatWon(totalInterestSaved)})보다 중도상환수수료·부대비용(${E.formatWon(totalSwitchCost)})이 더 큽니다. 3년 면제 시점 이후 갈아타기를 고려해 보세요.`;
+    }
+
+    dom.refiMonthlySave.textContent = (monthlySave >= 0 ? '-' : '+') + E.formatWon(Math.abs(monthlySave)) + ' /월';
+    dom.refiMonthlyCompare.textContent = `${E.formatWon(oldSim.firstPayment)} → ${E.formatWon(newSim.firstPayment)}`;
+    dom.refiSwitchCost.textContent = E.formatWon(totalSwitchCost);
+    dom.refiSwitchCostSub.textContent = `수수료 ${E.formatWon(prepayFee)} + 부대 ${E.formatWon(state.refiExtraCost)}`;
+    dom.refiBreakEven.textContent =
+      rateDiff <= 0 ? '회수 불가' : (totalSwitchCost === 0 ? '즉시 (0개월)' : (breakEvenMonth > 0 ? `약 ${breakEvenMonth}개월` : '만기 내 불가'));
+    dom.refiBreakEvenSub.textContent =
+      breakEvenMonth > 0 && totalSwitchCost > 0
+        ? `약 ${(breakEvenMonth / 12).toFixed(1)}년 이상 보유 시 이득`
+        : (totalSwitchCost === 0 && rateDiff > 0 ? '첫 달부터 순이익' : '금리차 확대 필요');
+
+    // 보유 시점별 누적 순이익 표
+    const horizons = [12, 36, 60, months].filter((m, idx, arr) => m <= months && arr.indexOf(m) === idx);
+    dom.refiHorizonBody.innerHTML = horizons.map((hm) => {
+      let saved = 0;
+      for (let i = 0; i < hm; i++) {
+        saved += (oldSim.schedule[i].interest - newSim.schedule[i].interest);
+      }
+      const net = Math.round(saved - totalSwitchCost);
+      const lbl = hm === months ? `전체 만기 (${state.refiYears}년)` : `${hm / 12}년 보유 시`;
+      const verdict = net > 0
+        ? '<span class="pill pill-green">이득</span>'
+        : '<span class="pill pill-gray">본전 전</span>';
+      return `<tr${hm === months ? ' style="background:#f5f9ff;font-weight:800;"' : ''}>` +
+        `<td><strong>${lbl}</strong></td>` +
+        `<td class="td-right num">${E.formatWon(saved)}</td>` +
+        `<td class="td-right num" style="color:${net >= 0 ? 'var(--brand)' : 'var(--danger)'};font-weight:800;">${net >= 0 ? '+' : ''}${E.formatWon(net)}</td>` +
+        `<td class="td-right">${verdict}</td>` +
+      '</tr>';
+    }).join('');
+  }
+
   function syncUi() {
     document.querySelectorAll('[data-loan-tab]').forEach((btn) => {
       const active = btn.dataset.loanTab === state.activeTab;
@@ -338,6 +446,7 @@
     });
     dom.repayPane.style.display = state.activeTab === 'repay' ? 'block' : 'none';
     dom.prepayPane.style.display = state.activeTab === 'prepay' ? 'block' : 'none';
+    if (dom.refiPane) dom.refiPane.style.display = state.activeTab === 'refi' ? 'block' : 'none';
 
     dom.loanAmountInput.value = state.principal.toLocaleString('ko-KR');
     dom.loanAmountReadout.textContent = E.formatKoreanAmount(state.principal);
@@ -345,12 +454,16 @@
 
     dom.prepayAmountInput.value = state.prepayAmount.toLocaleString('ko-KR');
     dom.prepayAmountReadout.textContent = E.formatKoreanAmount(state.prepayAmount);
+
+    if (dom.refiBalanceInput) dom.refiBalanceInput.value = state.refiBalance.toLocaleString('ko-KR');
+    if (dom.refiExtraCostInput) dom.refiExtraCostInput.value = state.refiExtraCost.toLocaleString('ko-KR');
   }
 
   function renderAll() {
     syncUi();
     renderRepayPane();
     renderPrepayPane();
+    renderRefiPane();
   }
 
   function bindEvents() {
@@ -492,12 +605,72 @@
       state.prepayElapsedMonths = parseInt(e.target.value, 10);
       renderPrepayPane();
     });
+
+    // 대환대출(갈아타기) 컨트롤
+    if (dom.refiBalanceInput) {
+      dom.refiBalanceInput.addEventListener('input', (e) => {
+        state.refiBalance = Math.min(3000000000, parseInt(e.target.value.replace(/[^0-9]/g, '') || '0', 10));
+        document.querySelectorAll('[data-refi-bal]').forEach((b) => b.classList.toggle('active', parseInt(b.dataset.refiBal, 10) === state.refiBalance));
+        renderRefiPane();
+      });
+      dom.refiBalanceInput.addEventListener('blur', () => {
+        dom.refiBalanceInput.value = state.refiBalance.toLocaleString('ko-KR');
+      });
+      document.querySelectorAll('[data-refi-bal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.refiBalance = parseInt(btn.dataset.refiBal, 10);
+          dom.refiBalanceInput.value = state.refiBalance.toLocaleString('ko-KR');
+          document.querySelectorAll('[data-refi-bal]').forEach((b) => b.classList.toggle('active', b === btn));
+          renderRefiPane();
+        });
+      });
+      dom.refiOldRateInput.addEventListener('input', (e) => {
+        state.refiOldRate = Math.max(0, Math.min(30, parseFloat(e.target.value) || 0));
+        renderRefiPane();
+      });
+      dom.refiNewRateInput.addEventListener('input', (e) => {
+        state.refiNewRate = Math.max(0, Math.min(30, parseFloat(e.target.value) || 0));
+        renderRefiPane();
+      });
+      document.querySelectorAll('[data-refi-yr]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.refiYears = parseInt(btn.dataset.refiYr, 10);
+          document.querySelectorAll('[data-refi-yr]').forEach((b) => b.classList.toggle('active', b === btn));
+          renderRefiPane();
+        });
+      });
+      dom.refiFeeRateInput.addEventListener('input', (e) => {
+        state.refiFeeRate = Math.max(0, Math.min(10, parseFloat(e.target.value) || 0));
+        document.querySelectorAll('[data-refi-fee]').forEach((b) => b.classList.toggle('active', Math.abs(parseFloat(b.dataset.refiFee) - state.refiFeeRate) < 0.001));
+        renderRefiPane();
+      });
+      document.querySelectorAll('[data-refi-fee]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.refiFeeRate = parseFloat(btn.dataset.refiFee);
+          dom.refiFeeRateInput.value = String(state.refiFeeRate);
+          document.querySelectorAll('[data-refi-fee]').forEach((b) => b.classList.toggle('active', b === btn));
+          renderRefiPane();
+        });
+      });
+      dom.refiElapsedSlider.addEventListener('input', (e) => {
+        state.refiElapsedMonths = parseInt(e.target.value, 10);
+        renderRefiPane();
+      });
+      dom.refiExtraCostInput.addEventListener('input', (e) => {
+        state.refiExtraCost = Math.min(50000000, parseInt(e.target.value.replace(/[^0-9]/g, '') || '0', 10));
+        renderRefiPane();
+      });
+      dom.refiExtraCostInput.addEventListener('blur', () => {
+        dom.refiExtraCostInput.value = state.refiExtraCost.toLocaleString('ko-KR');
+      });
+    }
   }
 
   function init() {
     cacheDom();
     const qs = new URLSearchParams(window.location.search);
     if (qs.get('tab') === 'prepay') state.activeTab = 'prepay';
+    else if (qs.get('tab') === 'refi') state.activeTab = 'refi';
     bindEvents();
     renderAll();
   }

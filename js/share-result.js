@@ -308,7 +308,7 @@
 
     loan: {
       detect: function () { return !!$('loanAmountInput'); },
-      mountSelectors: ['#repayPane .kpi-card', '#prepayPane .kpi-card'],
+      mountSelectors: ['#repayPane .kpi-card', '#prepayPane .kpi-card', '#refiVerdictCard'],
       serialize: function () {
         const p = new URLSearchParams();
         const tab = activeAttr('data-loan-tab') || 'repay';
@@ -320,6 +320,14 @@
           p.set('tunit', activeAttr('data-term-unit') || 'year');
           p.set('rate', numVal('loanRateInput'));
           p.set('method', activeAttr('data-repay-method') || 'equal_pmt');
+        } else if (tab === 'refi') {
+          p.set('rbal', numVal('refiBalanceInput'));
+          p.set('ror', numVal('refiOldRateInput'));
+          p.set('rnr', numVal('refiNewRateInput'));
+          p.set('ryr', activeAttr('data-refi-yr') || '20');
+          p.set('rfee', numVal('refiFeeRateInput'));
+          p.set('relap', numVal('refiElapsedSlider'));
+          p.set('rext', numVal('refiExtraCostInput'));
         } else {
           p.set('pamt', numVal('prepayAmountInput'));
           p.set('pfee', numVal('prepayFeeRateInput'));
@@ -337,6 +345,14 @@
           setInputVal('loanTermInput', qs.get('term'), true);
           setInputVal('loanRateInput', qs.get('rate'), true);
           clickAttr('data-repay-method', qs.get('method'));
+        } else if (tab === 'refi') {
+          setInputVal('refiBalanceInput', qs.get('rbal'), true);
+          setInputVal('refiOldRateInput', qs.get('ror'), true);
+          setInputVal('refiNewRateInput', qs.get('rnr'), true);
+          clickAttr('data-refi-yr', qs.get('ryr'));
+          setInputVal('refiFeeRateInput', qs.get('rfee'), true);
+          setInputVal('refiElapsedSlider', qs.get('relap'));
+          setInputVal('refiExtraCostInput', qs.get('rext'), true);
         } else {
           setInputVal('prepayAmountInput', qs.get('pamt'), true);
           setInputVal('prepayFeeRateInput', qs.get('pfee'), true);
@@ -346,6 +362,19 @@
       },
       summarize: function () {
         const tab = activeAttr('data-loan-tab') || 'repay';
+        if (tab === 'refi') {
+          return {
+            title: '대환대출 갈아타기 손익 판정 결과',
+            chips: ['잔액 ' + txt('refiBalanceReadout'), numVal('refiOldRateInput') + '% → ' + numVal('refiNewRateInput') + '%'],
+            headline: txt('refiVerdictTitle'),
+            subline: txt('refiVerdictDesc'),
+            items: [
+              { label: '월 상환액 절감', val: txt('refiMonthlySave') },
+              { label: '초기 갈아타기 비용', val: txt('refiSwitchCost') },
+              { label: '본전 회수 기간', val: txt('refiBreakEven') }
+            ]
+          };
+        }
         if (tab === 'prepay') {
           return {
             title: '중도상환수수료 손익 계산 결과',

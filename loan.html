@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>대출 계산기 · 대출 이자 계산기 | 원리금균등·원금균등·만기일시 &amp; 중도상환수수료 - 파킹맵</title>
-  <meta name="description" content="대출금액, 기간(년/월), 금리만 입력하면 원리금균등·원금균등·만기일시 상환의 매월 상환액, 총 대출이자, 회차별 상환 스케줄, 중도상환수수료와 대출 상환 vs 파킹통장 손익분기점까지 한 번에 계산합니다." />
-  <meta name="keywords" content="대출 이자 계산기, 원리금균등 계산기, 원금균등 계산기, 만기일시상환, 주택담보대출 계산기, 중도상환수수료 계산기, 대출 갚기 vs 예금" />
+  <title>대출 계산기 · 대출 이자 · 대환대출 갈아타기 손익 &amp; 중도상환수수료 - 파킹맵</title>
+  <meta name="description" content="대출금액·기간·금리별 원리금균등·원금균등·만기일시 월 상환액 비교, 대환대출(갈아타기) 중도상환수수료 포함 손익분기점 판정, 중도상환수수료 계산까지 한 번에 확인합니다." />
+  <meta name="keywords" content="대출 이자 계산기, 대환대출 갈아타기 계산기, 주담대 갈아타기 손익, 원리금균등 계산기, 원금균등 계산기, 중도상환수수료 계산기, 대출 갚기 vs 예금" />
   <link rel="canonical" href="https://parkmamoney.com/loan.html" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="2026 대출 이자 계산기 &amp; 중도상환수수료 계산기 | 파킹맵" />
@@ -101,24 +101,27 @@
     <section class="hero-section">
       <div class="hero-head">
         <div>
-          <div class="hero-eyebrow">원리금균등 · 원금균등 · 만기일시 · 중도상환수수료</div>
-          <h1 class="hero-title">대출 이자 계산기 — 매월 얼마씩 갚고,<br />총 대출이자는 얼마일까?</h1>
-          <p class="hero-subtitle">3가지 상환방식의 총 이자 차이를 한 번에 비교하고, <strong>여유자금으로 대출을 갚을지 파킹통장에 굴릴지</strong> 세후 손익분기점까지 계산해 드립니다.</p>
+          <div class="hero-eyebrow">원리금균등 · 원금균등 · 대환대출 갈아타기 손익 · 중도상환수수료</div>
+          <h1 class="hero-title">대출 이자 계산기 &amp;<br />대환대출(갈아타기) 손익 판정</h1>
+          <p class="hero-subtitle">3가지 상환방식의 총 이자 차이를 한 번에 비교하고, <strong>중도상환수수료를 내고 저금리로 갈아타는 게 이득인지</strong> 손익분기점(몇 개월 만에 본전인지)까지 바로 판정합니다.</p>
         </div>
         <div class="hero-meta-badges">
           <div class="meta-chip">상환방식 <strong>3종 동시 비교</strong></div>
-          <div class="meta-chip">회차별 <strong>상환 스케줄표</strong></div>
-          <div class="meta-chip">중도상환 <strong>수수료 · 손익 판정</strong></div>
+          <div class="meta-chip">대환 판정 <strong>수수료·본전 회수기간</strong></div>
+          <div class="meta-chip">중도상환 <strong>수수료 · 순이득</strong></div>
         </div>
       </div>
 
-      <!-- 대출 계산기 vs 중도상환수수료 탭 -->
+      <!-- 대출 계산기 vs 대환 갈아타기 vs 중도상환수수료 탭 -->
       <div class="mode-tabs-bar" role="tablist" aria-label="대출 계산기 메뉴">
         <button type="button" class="mode-tab-btn active" role="tab" aria-selected="true" data-loan-tab="repay">
-          <span>🧮 대출 이자 계산기</span>
+          <span>🧮 대출 이자</span>
+        </button>
+        <button type="button" class="mode-tab-btn" role="tab" aria-selected="false" data-loan-tab="refi">
+          <span>🔄 갈아타기(대환) 손익</span>
         </button>
         <button type="button" class="mode-tab-btn" role="tab" aria-selected="false" data-loan-tab="prepay">
-          <span>💸 중도상환수수료 계산기</span>
+          <span>💸 중도상환수수료</span>
         </button>
       </div>
     </section>
@@ -417,6 +420,141 @@
 
           <div class="alert-banner info">
             <span><strong>계산 공식:</strong> 중도상환수수료 = 상환금액 × 수수료율 × (잔존일수 ÷ 3년). 2025년 이후 주요 시중은행 주택담보대출 중도상환수수료가 기존 1.2~1.4%에서 <strong>0.5~0.7%대</strong>로 크게 인하되었으며, 3년 경과 시 대부분 면제됩니다. (일부 은행은 연간 원금의 10% 이내 무료 상환 한도 제공)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- [탭 3] 대환대출(갈아타기) 손익 판정 계산기 -->
+    <section id="refiPane" style="display:none;">
+      <div class="simulator-grid">
+        <aside class="card control-panel ye-control-panel" aria-label="대환대출 갈아타기 조건 입력">
+          <div class="panel-label">
+            <span>남은 대출 원금 (잔액)</span>
+            <span class="amount-korean-readout num" id="refiBalanceReadout" style="margin:0;">2억원</span>
+          </div>
+          <div class="amount-input-box">
+            <input type="text" id="refiBalanceInput" class="num" inputmode="numeric" value="200,000,000" aria-label="남은 대출 원금" />
+            <span class="amount-unit">원</span>
+          </div>
+          <div class="quick-add-row ye-quick-4" style="margin-top:8px;margin-bottom:14px;">
+            <button type="button" class="quick-btn" data-refi-bal="100000000">1억</button>
+            <button type="button" class="quick-btn active" data-refi-bal="200000000">2억</button>
+            <button type="button" class="quick-btn" data-refi-bal="300000000">3억</button>
+            <button type="button" class="quick-btn" data-refi-bal="500000000">5억</button>
+          </div>
+
+          <div class="ye-two-col" style="margin-bottom:14px;">
+            <div>
+              <div class="panel-label" style="margin-bottom:6px;"><span>현재 금리 (%)</span></div>
+              <div class="amount-input-box">
+                <input type="number" id="refiOldRateInput" class="num" value="4.8" min="0.1" max="25" step="0.1" aria-label="현재 대출 금리" />
+                <span class="amount-unit">%</span>
+              </div>
+            </div>
+            <div>
+              <div class="panel-label" style="margin-bottom:6px;"><span>새 갈아탈 금리 (%)</span></div>
+              <div class="amount-input-box">
+                <input type="number" id="refiNewRateInput" class="num" value="3.9" min="0.1" max="25" step="0.1" aria-label="새 갈아탈 금리" />
+                <span class="amount-unit">%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-label">
+            <span>남은 상환 기간</span>
+            <span class="num" id="refiYearsLabel" style="color:var(--brand);font-weight:700;">20년 (240개월)</span>
+          </div>
+          <div class="quick-add-row ye-quick-4" style="margin-bottom:14px;">
+            <button type="button" class="quick-btn" data-refi-yr="5">5년</button>
+            <button type="button" class="quick-btn" data-refi-yr="10">10년</button>
+            <button type="button" class="quick-btn active" data-refi-yr="20">20년</button>
+            <button type="button" class="quick-btn" data-refi-yr="30">30년</button>
+          </div>
+
+          <hr class="ye-divider" />
+
+          <div class="panel-label">
+            <span>기존 대출 중도상환수수료율</span>
+            <span style="font-size:0.75rem;color:var(--text-muted);">시중은행 0.5~0.7%</span>
+          </div>
+          <div class="amount-input-box" style="margin-bottom:8px;">
+            <input type="number" id="refiFeeRateInput" class="num" value="0.7" min="0" max="5" step="0.1" aria-label="중도상환수수료율" />
+            <span class="amount-unit">%</span>
+          </div>
+          <div class="quick-add-row ye-quick-4" style="margin-bottom:14px;">
+            <button type="button" class="quick-btn" data-refi-fee="0">0%(면제)</button>
+            <button type="button" class="quick-btn" data-refi-fee="0.5">0.5%</button>
+            <button type="button" class="quick-btn active" data-refi-fee="0.7">0.7%</button>
+            <button type="button" class="quick-btn" data-refi-fee="1.2">1.2%</button>
+          </div>
+
+          <div class="panel-label">
+            <span>기존 대출 경과 개월 수 (3년 면제 기준)</span>
+            <span class="num" id="refiElapsedLabel" style="color:var(--brand);font-weight:700;">12개월 경과</span>
+          </div>
+          <input type="range" id="refiElapsedSlider" class="range-slider" min="0" max="36" step="1" value="12" aria-label="기존 대출 경과 개월" />
+          <div class="slider-ticks num" style="margin-bottom:14px;">
+            <span>0개월</span>
+            <span>12개월</span>
+            <span>24개월</span>
+            <span>36개월(면제)</span>
+          </div>
+
+          <div class="panel-label">
+            <span>부대비용 (인지세·말소·채권 등)</span>
+            <span class="amount-korean-readout num" id="refiExtraCostReadout" style="margin:0;">15만원</span>
+          </div>
+          <div class="amount-input-box">
+            <input type="text" id="refiExtraCostInput" class="num" inputmode="numeric" value="150,000" aria-label="부대비용" />
+            <span class="amount-unit">원</span>
+          </div>
+        </aside>
+
+        <div class="result-column">
+          <div class="card" id="refiVerdictCard" style="padding:22px 24px;border:2px solid var(--brand);margin-bottom:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="pill pill-blue" id="refiVerdictBadge">대환 손익 판정</span>
+              <span class="num" id="refiRateDropBadge" style="font-size:0.82rem;font-weight:800;color:var(--profit);">-</span>
+            </div>
+            <h2 id="refiVerdictTitle" style="font-size:1.35rem;margin:10px 0 6px;">-</h2>
+            <p id="refiVerdictDesc" style="font-size:0.86rem;color:var(--text-secondary);margin:0 0 16px;line-height:1.55;">-</p>
+
+            <div class="ci-kpi-grid">
+              <div class="ci-kpi-box">
+                <div style="font-size:0.78rem;color:var(--text-muted);">월 상환액 절감</div>
+                <div class="num" id="refiMonthlySave" style="font-size:0.98rem;font-weight:800;color:var(--brand);margin-top:4px;">-</div>
+                <div id="refiMonthlyCompare" style="font-size:0.73rem;color:var(--text-muted);margin-top:2px;">-</div>
+              </div>
+              <div class="ci-kpi-box">
+                <div style="font-size:0.78rem;color:var(--text-muted);">초기 갈아타기 비용</div>
+                <div class="num" id="refiSwitchCost" style="font-size:0.98rem;font-weight:800;color:var(--danger);margin-top:4px;">-</div>
+                <div id="refiSwitchCostSub" style="font-size:0.73rem;color:var(--text-muted);margin-top:2px;">-</div>
+              </div>
+              <div class="ci-kpi-box">
+                <div style="font-size:0.78rem;color:var(--text-muted);">본전 회수 기간</div>
+                <div class="num" id="refiBreakEven" style="font-size:0.98rem;font-weight:800;color:var(--profit);margin-top:4px;">-</div>
+                <div id="refiBreakEvenSub" style="font-size:0.73rem;color:var(--text-muted);margin-top:2px;">-</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="padding:20px 22px;margin-bottom:14px;">
+            <h3 style="margin:0 0 6px;font-size:1rem;">📅 보유 기간별 갈아타기 누적 순이익 (이사·매도 계획 체크)</h3>
+            <p style="margin:0 0 12px;font-size:0.8rem;color:var(--text-muted);">몇 년 안에 집을 팔거나 상환할 계획이라면 해당 시점의 누적 순이익이 플러스(+)인지 꼭 확인하세요.</p>
+            <div class="table-wrap">
+              <table class="rate-table">
+                <thead>
+                  <tr>
+                    <th>보유 시점</th>
+                    <th class="td-right">누적 이자 절감</th>
+                    <th class="td-right">초기 비용 차감 후 순이익</th>
+                    <th class="td-right">판정</th>
+                  </tr>
+                </thead>
+                <tbody id="refiHorizonBody"></tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>
