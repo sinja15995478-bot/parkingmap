@@ -682,6 +682,41 @@
           ]
         };
       }
+    },
+
+    dailyInterest: {
+      detect: function () { return !!$('diPrimaryNet'); },
+      mountSelectors: ['.di-hero-card'],
+      serialize: function () {
+        const p = new URLSearchParams();
+        p.set('shared', '1');
+        p.set('amt', numVal('diAmountInput'));
+        p.set('rate', numVal('diRateInput'));
+        p.set('days', numVal('diDaysInput'));
+        p.set('tax', numVal('diTaxSelect'));
+        p.set('comp', ($('diCompoundToggle') && $('diCompoundToggle').checked) ? '1' : '0');
+        return p;
+      },
+      restore: function (qs) {
+        setInputVal('diAmountInput', qs.get('amt'), true);
+        if (qs.get('rate')) setInputVal('diRateInput', qs.get('rate'));
+        if (qs.get('days')) setInputVal('diDaysInput', qs.get('days'));
+        if (qs.get('tax')) setInputVal('diTaxSelect', qs.get('tax'));
+        setCheckVal('diCompoundToggle', qs.get('comp'));
+      },
+      summarize: function () {
+        return {
+          title: '파킹통장 일일·한달 이자 계산 결과',
+          chips: [txt('diAmountReadout'), txt('diRateReadout'), txt('diDaysReadout')],
+          headline: txt('diHeroLabel') + ' ' + txt('diPrimaryNet'),
+          subline: txt('diPrimarySub'),
+          items: [
+            { label: '하루(1일) 세후', val: txt('diOneDayNet') },
+            { label: '한달(30일) 세후', val: txt('diMonthNet') },
+            { label: '1년(365일) 세후', val: txt('diYearNet') }
+          ]
+        };
+      }
     }
   };
 

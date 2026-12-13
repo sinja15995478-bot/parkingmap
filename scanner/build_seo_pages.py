@@ -302,6 +302,10 @@ def main() -> int:
     sitemap_entries = [
         f"  <url><loc>{site_url}/</loc><lastmod>{date_ymd}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>"
     ]
+    if (ROOT / "daily-interest.html").exists():
+        sitemap_entries.append(
+            f"  <url><loc>{site_url}/daily-interest.html</loc><lastmod>{date_ymd}</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>"
+        )
     if (ROOT / "deposit.html").exists():
         sitemap_entries.append(
             f"  <url><loc>{site_url}/deposit.html</loc><lastmod>{date_ymd}</lastmod><changefreq>daily</changefreq><priority>0.95</priority></url>"

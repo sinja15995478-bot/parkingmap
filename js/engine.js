@@ -741,6 +741,7 @@
       // 모바일 하단 실시간 결과 미니 바 (입력 패널 조작 중 결과 카드가 화면 밖에 있을 때만 자동 표시)
       const stickyConfigs = [
         { valId: 'kpiMonthlyNet', label: '예상 월 세후 실수령 이자' },
+        { valId: 'diPrimaryNet', label: '예상 세후 실수령 이자' },
         { valId: 'depTopNet', label: '정기예금 1위 만기 세후 이자' },
         { valId: 'loanMonthlyValue', label: '매월 상환금액' },
         { valId: 'divHeroMonthly', label: '1년차 예상 세후 월배당' },
