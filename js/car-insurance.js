@@ -1,53 +1,95 @@
 /**
- * 파킹맵(ParkingMap) 자동차보험 특약 할인 비교 & 사고 할증(보험 vs 자비) 계산기
+ * 파킹맵(ParkingMap) 본인인증 없는 예상 자동차보험료 & 사고 할증(보험 vs 자비) 계산기
+ * - 탭 1: 차종·차량가액·연령·가입경력·운전자범위·사고이력·자차·특약 기반 다이렉트 예상 보험료 구간 산출
+ * - 탭 2: 사고 발생 시 자비처리 vs 보험처리(자기부담금 + 3년 할증 + 무사고할인 상실) 손익분기점 & 환입 가이드
  */
 (function () {
   'use strict';
 
   const E = window.ParkingEngine;
 
+  const CAR_TYPES = {
+    compact:   { label: '경차',      defaultVal: 14000000, liabFactor: 0.88, ownRate: 0.0118, isEco: false },
+    mid_small: { label: '준중형',    defaultVal: 22000000, liabFactor: 1.00, ownRate: 0.0135, isEco: false },
+    mid:       { label: '중형·준대형', defaultVal: 32000000, liabFactor: 1.06, ownRate: 0.0140, isEco: false },
+    suv:       { label: '중대형 SUV', defaultVal: 38000000, liabFactor: 1.10, ownRate: 0.0138, isEco: false },
+    ev:        { label: '전기차',    defaultVal: 46000000, liabFactor: 1.12, ownRate: 0.0160, isEco: true  },
+    import:    { label: '수입차',    defaultVal: 60000000, liabFactor: 1.16, ownRate: 0.0195, isEco: false }
+  };
+
+  const AGE_FACTORS = {
+    age21: { label: '만 21~23세', factor: 1.88 },
+    age24: { label: '만 24~25세', factor: 1.52 },
+    age26: { label: '만 26~29세', factor: 1.25 },
+    age30: { label: '만 30~34세', factor: 1.08 },
+    age35: { label: '만 35~49세', factor: 1.00 },
+    age50: { label: '만 50~64세', factor: 1.05 },
+    age65: { label: '만 65세 이상', factor: 1.22 }
+  };
+
+  const EXP_FACTORS = {
+    exp0: { label: '첫차 (0년)', factor: 1.50 },
+    exp1: { label: '경력 1년',   factor: 1.22 },
+    exp2: { label: '경력 2년',   factor: 1.08 },
+    exp3: { label: '경력 3년+',  factor: 1.00 }
+  };
+
+  const SCOPE_FACTORS = {
+    one:    { label: '1인 한정', factor: 1.00 },
+    couple: { label: '부부 한정', factor: 1.08 },
+    family: { label: '가족 한정', factor: 1.18 },
+    any:    { label: '누구나',   factor: 1.32 }
+  };
+
+  const ACC_FACTORS = {
+    '0': 0.95,
+    '1': 1.18,
+    '2': 1.42
+  };
+
   const state = {
-    tab: 'discount', // 'discount' | 'surcharge'
+    tab: 'estimate', // 'estimate' | 'surcharge'
     data: null,
-    // 탭 1: 특약 할인 비교
-    basePremium: 900000,
-    annualKm: 5000,
-    isEcoVehicle: false,
-    childStage: 'none', // none | fetus | age0to1 | age2to6 | age7to12
-    ubiScore: 'score80', // none | score90 | score80 | score70
+    // 탭 1: 예상 보험료
+    carType: 'mid_small',
+    carValue: 22000000,
+    ageBand: 'age30',
+    expBand: 'exp3',
+    driverScope: 'one',
+    recentAcc: '0',
+    includeOwnCar: true,
+    annualKm: 7000,
+    childStage: 'none',
+    ubiScore: 'score80',
     hasBlackbox: true,
     hasAdas: true,
-    includeNoAccident3Yr: false,
-    includeExtraSpecial: false,
-    showAllInsurers: false,
-    // 탭 2: 사고 보험처리 vs 자비처리 할증 손익
+    lastEstimatedAvg: 700000,
+    // 탭 2: 사고 할증
     repairCost: 1500000,
     currentPremium: 800000,
     threshold: 2000000,
-    deductibleRate: 0.2, // 0.2 (20%, 20~50만) | 0.3 (30%, 30~50만)
-    priorAccidents: 0, // 0 | 1 | 2
+    deductibleRate: 0.2,
+    priorAccidents: 0,
     hasBodilyInjury: false
   };
 
+  function $(id) { return document.getElementById(id); }
   function esc(str) {
     return String(str == null ? '' : str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
-
   function parseWon(str) {
     const n = parseInt(String(str || '').replace(/[^0-9]/g, ''), 10);
     return isNaN(n) ? 0 : n;
   }
-
   function fmtWon(n) {
     return Math.round(n || 0).toLocaleString('ko-KR') + '원';
   }
-
   function fmtMan(n) {
     return E ? E.formatKoreanAmount(Math.round(n || 0)) : fmtWon(n);
+  }
+  function round1000(n) {
+    return Math.round((n || 0) / 1000) * 1000;
   }
 
   function getMileageRate(insurer, km, isEco) {
@@ -62,195 +104,212 @@
     return 0;
   }
 
-  /**
-   * 국내 손해보험사 표준 요율 적용 방식(복리 곱셈식 할인)으로 보험사별 예상 절약액 계산
-   * 1) 선할인 특약 순차 곱셈 -> 2) 선할인 결제 보험료에 마일리지 환급률 적용(후할인)
-   */
-  function evaluateInsurer(insurer) {
-    const base = Math.max(100000, state.basePremium);
-    const applied = [];
-    let multiplier = 1.0;
+  function calcInsurerDiscounts(insurer, km, isEco, childStage, ubiScore, hasBb, hasAdas) {
+    let mult = 1.0;
+    const childPct = (insurer.childDiscount && insurer.childDiscount[childStage]) || 0;
+    if (childPct > 0) mult *= (1 - childPct / 100);
+    const ubiPct = (insurer.ubiDiscount && insurer.ubiDiscount[ubiScore]) || 0;
+    if (ubiPct > 0) mult *= (1 - ubiPct / 100);
+    if (hasBb && insurer.blackboxPct > 0) mult *= (1 - insurer.blackboxPct / 100);
+    if (hasAdas && insurer.adasPct > 0) mult *= (1 - insurer.adasPct / 100);
+    const preRate = Math.min(0.48, 1 - mult);
+    const mileagePct = getMileageRate(insurer, km, isEco);
+    return { preRate, mileagePct };
+  }
 
-    function applyPreDiscount(label, pct) {
-      if (!pct || pct <= 0) return;
-      multiplier *= (1 - pct / 100);
-      applied.push({ label, pct, type: 'pre' });
+  function estimateForProfile(opts) {
+    const ct = CAR_TYPES[opts.carType] || CAR_TYPES.mid_small;
+    const ageF = (AGE_FACTORS[opts.ageBand] || AGE_FACTORS.age30).factor;
+    const expF = (EXP_FACTORS[opts.expBand] || EXP_FACTORS.exp3).factor;
+    const scopeF = (SCOPE_FACTORS[opts.driverScope] || SCOPE_FACTORS.one).factor;
+    const accF = ACC_FACTORS[String(opts.recentAcc)] || 0.95;
+
+    // 1) 책임 + 대인Ⅱ·대물(5억)·자상·긴급출동 기본 원가 (만35~49세·3년+·1인 기준)
+    const liabBase = 435000 * ct.liabFactor;
+    // 2) 자차(자기차량손해) 원가 (차량가액 × 차종별 요율)
+    const ownBase = opts.includeOwnCar
+      ? Math.max(120000, Math.min(3500000, opts.carValue * ct.ownRate))
+      : 0;
+
+    const grossBeforeSpecial = (liabBase + ownBase) * ageF * expF * scopeF * accF;
+    const ownShare = (liabBase + ownBase) > 0 ? ownBase / (liabBase + ownBase) : 0;
+
+    // 8개사 공시 특약·마일리지 평균율 산출
+    const insurers = (state.data && state.data.insurers) || [];
+    let avgPreRate = 0.16;
+    let avgMileagePct = 24;
+    const insurerRows = [];
+
+    if (insurers.length > 0) {
+      let sumPre = 0;
+      let sumMil = 0;
+      insurers.forEach((ins) => {
+        const d = calcInsurerDiscounts(ins, opts.annualKm, ct.isEco, opts.childStage, opts.ubiScore, opts.hasBlackbox, opts.hasAdas);
+        sumPre += d.preRate;
+        sumMil += d.mileagePct;
+        insurerRows.push({ ins, prePct: d.preRate * 100, mileagePct: d.mileagePct });
+      });
+      avgPreRate = sumPre / insurers.length;
+      avgMileagePct = sumMil / insurers.length;
     }
 
-    const childPct = (insurer.childDiscount && insurer.childDiscount[state.childStage]) || 0;
-    if (childPct > 0) {
-      const childLabelMap = {
-        fetus: '태아할인',
-        age0to1: '자녀(0~1세)',
-        age2to6: '자녀(2~6세)',
-        age7to12: '자녀(7~12세)'
-      };
-      applyPreDiscount(childLabelMap[state.childStage] || '자녀할인', childPct);
-    }
-
-    const ubiPct = (insurer.ubiDiscount && insurer.ubiDiscount[state.ubiScore]) || 0;
-    if (ubiPct > 0) {
-      applyPreDiscount('안전운전(UBI)', ubiPct);
-    }
-
-    if (state.hasBlackbox && insurer.blackboxPct > 0) {
-      applyPreDiscount('블랙박스', insurer.blackboxPct);
-    }
-
-    if (state.hasAdas && insurer.adasPct > 0) {
-      applyPreDiscount('첨단안전장치', insurer.adasPct);
-    }
-
-    if (state.includeNoAccident3Yr && insurer.noAccident3YrPct > 0) {
-      applyPreDiscount('3년 무사고', insurer.noAccident3YrPct);
-    }
-
-    if (state.includeExtraSpecial && insurer.extraSpecial && insurer.extraSpecial.pct > 0) {
-      applyPreDiscount(insurer.extraSpecial.label, insurer.extraSpecial.pct);
-    }
-
-    // 선할인 최대 과도 중첩 방지 안전 캡 (실무상 총 선할인 60% 이내)
-    const effectivePreRate = Math.min(0.60, 1 - multiplier);
-    const upfrontPremium = Math.round(base * (1 - effectivePreRate));
-    const preDiscountAmount = base - upfrontPremium;
-
-    const mileagePct = getMileageRate(insurer, state.annualKm, state.isEcoVehicle);
-    const mileageRefund = Math.round(upfrontPremium * (mileagePct / 100));
-    if (mileagePct > 0) {
-      applied.push({ label: '마일리지 환급', pct: mileagePct, type: 'post' });
-    }
-
-    const netPremium = Math.max(0, upfrontPremium - mileageRefund);
-    const totalSaved = Math.max(0, base - netPremium);
-    const totalDiscountPct = base > 0 ? (totalSaved / base) * 100 : 0;
+    const upfrontAvg = round1000(grossBeforeSpecial * (1 - avgPreRate));
+    const upfrontLow = round1000(upfrontAvg * 0.89);
+    const upfrontHigh = round1000(upfrontAvg * 1.13);
+    const mileageRefund = round1000(upfrontAvg * (avgMileagePct / 100));
+    const netYear = Math.max(0, upfrontAvg - mileageRefund);
+    const ownUpfrontWon = round1000(upfrontAvg * ownShare);
 
     return {
-      insurer,
-      base,
-      upfrontPremium,
-      preDiscountAmount,
-      preDiscountPct: effectivePreRate * 100,
-      mileagePct,
+      upfrontAvg,
+      upfrontLow,
+      upfrontHigh,
       mileageRefund,
-      netPremium,
-      totalSaved,
-      totalDiscountPct,
-      applied
+      avgMileagePct,
+      avgPrePct: avgPreRate * 100,
+      netYear,
+      netMonth: Math.round(netYear / 12),
+      ownUpfrontWon,
+      ownSharePct: ownShare * 100,
+      insurerRows
     };
   }
 
-  function renderDiscountTab() {
-    if (!state.data || !state.data.insurers) return;
+  function renderEstimateTab() {
+    const res = estimateForProfile(state);
+    state.lastEstimatedAvg = res.upfrontAvg;
 
-    const results = state.data.insurers
-      .map(evaluateInsurer)
-      .sort((a, b) => b.totalSaved - a.totalSaved || a.netPremium - b.netPremium);
+    const ct = CAR_TYPES[state.carType] || CAR_TYPES.mid_small;
+    const ageLbl = (AGE_FACTORS[state.ageBand] || AGE_FACTORS.age30).label;
+    const expLbl = (EXP_FACTORS[state.expBand] || EXP_FACTORS.exp3).label;
+    const scopeLbl = (SCOPE_FACTORS[state.driverScope] || SCOPE_FACTORS.one).label;
 
-    const best = results[0];
-    const avgSaved = Math.round(results.reduce((s, r) => s + r.totalSaved, 0) / results.length);
-    const maxSaved = Math.max(1, best.totalSaved);
+    $('ciCarValueReadout').textContent = fmtMan(state.carValue);
+    $('ciKmValue').textContent = state.annualKm.toLocaleString('ko-KR') + ' km';
 
-    // 1. 요약 카드
-    const bestNameEl = document.getElementById('ciBestName');
-    const bestNetEl = document.getElementById('ciBestNet');
-    const bestSavedBadge = document.getElementById('ciBestSavedBadge');
-    const bestSubEl = document.getElementById('ciBestSub');
-    if (bestNameEl) bestNameEl.textContent = best.insurer.name;
-    if (bestNetEl) bestNetEl.textContent = fmtWon(best.netPremium);
-    if (bestSavedBadge) {
-      bestSavedBadge.textContent = `최대 ${fmtWon(best.totalSaved)} 절약 (-${best.totalDiscountPct.toFixed(1)}%)`;
+    $('ciEstMain').textContent = '연 ' + fmtWon(res.upfrontAvg);
+    $('ciRangeBadge').textContent = '예상 구간 ' + fmtMan(res.upfrontLow) + ' ~ ' + fmtMan(res.upfrontHigh);
+    $('ciEstSub').textContent =
+      ct.label + '(' + fmtMan(state.carValue) + ') · ' + ageLbl + ' · ' + expLbl + ' · ' + scopeLbl +
+      (state.includeOwnCar ? ' · 자차 포함' : ' · 자차 제외') + ' (선할인 평균 -' + res.avgPrePct.toFixed(1) + '%)';
+
+    $('ciEstNetYear').textContent = fmtWon(res.netYear);
+    $('ciEstNetMonth').textContent = '월 환산 약 ' + fmtWon(res.netMonth);
+
+    $('ciEstMileage').textContent = res.mileageRefund > 0 ? '-' + fmtWon(res.mileageRefund) : '0원';
+    $('ciEstMileagePct').textContent = res.avgMileagePct > 0
+      ? '8개사 평균 ' + res.avgMileagePct.toFixed(1) + '% 환급'
+      : '주행거리 환급 구간 초과';
+
+    $('ciEstOwnCar').textContent = state.includeOwnCar ? fmtWon(res.ownUpfrontWon) : '0원 (미가입)';
+    $('ciEstOwnCarSub').textContent = state.includeOwnCar
+      ? '전체 보험료의 약 ' + res.ownSharePct.toFixed(0) + '%'
+      : '책임·대인·대물만 가입';
+
+    // 맞춤 보험료 절감 팁 생성
+    const tips = [];
+
+    if (state.expBand === 'exp0') {
+      const withExp3 = estimateForProfile(Object.assign({}, state, { expBand: 'exp3' }));
+      const saveExp = Math.max(0, res.upfrontAvg - withExp3.upfrontAvg);
+      tips.push({
+        badge: '🔥 첫차 필수 절감',
+        tone: 'blue',
+        title: '운전 경력 인정(군 운전병·가족보험 종피보험자) 시 최대 연 ' + fmtWon(saveExp) + ' 절약',
+        desc: '첫차(경력 0년)는 약 50% 할증이 붙습니다. 군 운전병·관공서/법인차 운전 경력이 있거나 부모님 차량 보험에 경력인정자로 등록해 두셨다면 1~3년 경력을 인정받아 보험료를 크게 낮출 수 있습니다.'
+      });
     }
-    if (bestSubEl) {
-      bestSubEl.textContent = `기준 보험료 ${fmtWon(best.base)} → 선할인 결제 ${fmtWon(best.upfrontPremium)} → 만기 마일리지 환급 ${fmtWon(best.mileageRefund)}`;
+
+    if (state.ageBand === 'age21' || state.ageBand === 'age24') {
+      const at26 = estimateForProfile(Object.assign({}, state, { ageBand: 'age26' }));
+      const save26 = Math.max(0, res.upfrontAvg - at26.upfrontAvg);
+      tips.push({
+        badge: '🎂 연령 특약 팁',
+        tone: 'green',
+        title: '만 26세가 되는 날 특약 변경 시 연 약 ' + fmtWon(save26) + ' 인하',
+        desc: '만 26세 생일이 지나면 보험 기간 중에도 앱에서 연령 특약을 즉시 변경해 남은 기간 차액을 환급받을 수 있습니다. 첫차라면 부모님 명의 가족한정(+경력인정)과 본인 단독 가입 견적을 꼭 비교해 보세요.'
+      });
+    } else if (state.ageBand === 'age26') {
+      const at30 = estimateForProfile(Object.assign({}, state, { ageBand: 'age30' }));
+      const save30 = Math.max(0, res.upfrontAvg - at30.upfrontAvg);
+      tips.push({
+        badge: '🎂 연령 특약 팁',
+        tone: 'green',
+        title: '만 30세 전환 시 연 약 ' + fmtWon(save30) + ' 추가 인하',
+        desc: '만 30세 생일이 보험 기간 도중에 있다면 생일 직후 앱에서 연령 한정 특약을 변경해 남은 기간 보험료 차액을 돌려받으실 수 있습니다.'
+      });
     }
 
-    const kpiPre = document.getElementById('ciKpiPre');
-    const kpiMileage = document.getElementById('ciKpiMileage');
-    const kpiAvg = document.getElementById('ciKpiAvg');
-    if (kpiPre) kpiPre.textContent = `-${fmtWon(best.preDiscountAmount)} (-${best.preDiscountPct.toFixed(1)}%)`;
-    if (kpiMileage) kpiMileage.textContent = best.mileageRefund > 0 ? `+${fmtWon(best.mileageRefund)} (${best.mileagePct.toFixed(1)}%)` : '0원 (한도 초과)';
-    if (kpiAvg) kpiAvg.textContent = `-${fmtWon(avgSaved)}`;
-
-    // 2. 보험사별 카드 리스트 (모바일에서는 상위 3개 우선 표시 + 더보기)
-    const listEl = document.getElementById('ciRankingList');
-    const moreWrap = document.getElementById('ciMoreWrap');
-    const moreBtn = document.getElementById('ciMoreBtn');
-    const isMob = window.innerWidth <= 768;
-    const MOBILE_LIMIT = 3;
-    const displayResults = (isMob && !state.showAllInsurers && results.length > MOBILE_LIMIT)
-      ? results.slice(0, MOBILE_LIMIT)
-      : results;
-    if (moreWrap && moreBtn) {
-      if (isMob && results.length > MOBILE_LIMIT) {
-        moreWrap.classList.add('has-more');
-        moreBtn.textContent = state.showAllInsurers
-          ? '상위 3개 보험사만 보기 ▴'
-          : `나머지 ${results.length - MOBILE_LIMIT}개 보험사 더보기 (전체 ${results.length}개) ▾`;
-      } else {
-        moreWrap.classList.remove('has-more');
-      }
+    if (state.includeOwnCar && state.carValue <= 12000000) {
+      tips.push({
+        badge: '🚗 중고차 자차 점검',
+        tone: 'amber',
+        title: '차량가액 ' + fmtMan(state.carValue) + ' 기준 자차 제외 시 연 ' + fmtWon(res.ownUpfrontWon) + ' 절약',
+        desc: '차량가액이 1,000만 원 이하 노후 중고차라면 자차 보험료 대비 실제 보상 한도가 낮아 자차를 빼는 분도 많습니다. 단, 단독사고·침수·도난 수리비는 전액 자비 부담이 되니 신중히 결정하세요.'
+      });
     }
-    if (listEl) {
-      listEl.innerHTML = displayResults.map((r, idx) => {
-        const barPct = Math.max(12, Math.round((r.totalSaved / maxSaved) * 100));
-        const rankBadge = idx === 0
-          ? '<span class="pill pill-green">최대 할인 1위</span>'
-          : `<span class="pill pill-gray">${idx + 1}위</span>`;
-        const pillsHtml = r.applied.length > 0
-          ? r.applied.map((a) => `<span class="pill ${a.type === 'post' ? 'pill-blue' : 'pill-gray'}">${esc(a.label)} ${a.pct.toFixed(1)}%</span>`).join(' ')
-          : '<span class="pill pill-gray">선택된 할인 특약 없음</span>';
 
-        return `
-          <div class="alloc-card" style="padding:16px 18px;border:1px solid var(--border);border-radius:14px;background:#fff;margin-bottom:10px;">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
-              <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-                <span class="bank-dot" style="background:${esc(r.insurer.badgeColor)};width:36px;height:36px;font-size:0.78rem;flex-shrink:0;">${esc(r.insurer.shortName.slice(0, 2))}</span>
-                <div>
-                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                    <strong style="font-size:0.98rem;">${esc(r.insurer.name)}</strong>
-                    ${rankBadge}
-                  </div>
-                  <div style="font-size:0.8rem;color:var(--text-muted);margin-top:2px;">${esc(r.insurer.highlight)}</div>
-                </div>
-              </div>
-              <div style="text-align:right;">
-                <div class="num" style="font-size:1.15rem;font-weight:800;color:var(--brand);">${fmtWon(r.netPremium)}</div>
-                <div class="num" style="font-size:0.8rem;color:var(--accent-green);font-weight:700;">총 -${fmtWon(r.totalSaved)} (-${r.totalDiscountPct.toFixed(1)}%)</div>
-              </div>
-            </div>
+    if (state.ubiScore === 'none') {
+      const withUbi = estimateForProfile(Object.assign({}, state, { ubiScore: 'score80' }));
+      const saveUbi = Math.max(0, res.upfrontAvg - withUbi.upfrontAvg);
+      tips.push({
+        badge: '📱 안전운전 점수 팁',
+        tone: 'green',
+        title: '티맵·카카오내비 80점 이상 달성 시 연 약 ' + fmtWon(saveUbi) + ' 즉시 할인',
+        desc: '500~1,000km 주행 후 안전운전 점수 80점 이상이면 보험사별로 8~16% 선할인이 적용됩니다. 가입 중에도 점수를 채우면 중도 적용·환급이 가능합니다.'
+      });
+    }
 
-            <div style="margin:10px 0 8px;background:var(--bg-subtle);height:8px;border-radius:999px;overflow:hidden;">
-              <div style="height:100%;width:${barPct}%;background:${idx === 0 ? 'var(--accent-green)' : 'var(--brand)'};border-radius:999px;"></div>
-            </div>
+    tips.push({
+      badge: '🔍 실견적 비교 팁',
+      tone: 'blue',
+      title: '같은 조건이라도 보험사별 기본 요율이 ' + fmtMan(res.upfrontHigh - res.upfrontLow) + '까지 차이 납니다',
+      desc: '위 금액은 통계 기반 추정 구간(' + fmtMan(res.upfrontLow) + ' ~ ' + fmtMan(res.upfrontHigh) + ')입니다. 만기 30일 전 보험다모아 또는 주요 다이렉트 3곳 이상에서 실제 동일 조건 견적을 비교하면 가장 저렴한 곳을 찾을 수 있습니다.'
+    });
 
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:0.8rem;color:var(--text-sub);">
-              <div>선할인 결제 <strong class="num">${fmtWon(r.upfrontPremium)}</strong> · 마일리지 환급 <strong class="num" style="color:var(--brand);">${fmtWon(r.mileageRefund)}</strong></div>
-              <a href="${esc(r.insurer.officialUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:700;">공식 다이렉트 견적 ↗</a>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;">${pillsHtml}</div>
-          </div>
-        `;
+    $('ciTipsList').innerHTML = tips.map((t) =>
+      '<div class="ye-action-item tone-' + t.tone + '">' +
+        '<div class="ye-action-badge">' + t.badge + '</div>' +
+        '<div class="ye-action-title">' + t.title + '</div>' +
+        '<div class="ye-action-desc">' + t.desc + '</div>' +
+      '</div>'
+    ).join('');
+
+    // 연령 × 경력별 참고표 렌더
+    const matrixBody = $('ciAgeMatrixBody');
+    if (matrixBody) {
+      const ageKeys = ['age21', 'age24', 'age26', 'age30', 'age35', 'age50', 'age65'];
+      matrixBody.innerHTML = ageKeys.map((ak) => {
+        const e0 = estimateForProfile(Object.assign({}, state, { ageBand: ak, expBand: 'exp0' })).upfrontAvg;
+        const e1 = estimateForProfile(Object.assign({}, state, { ageBand: ak, expBand: 'exp1' })).upfrontAvg;
+        const e3 = estimateForProfile(Object.assign({}, state, { ageBand: ak, expBand: 'exp3' })).upfrontAvg;
+        const isMe = ak === state.ageBand;
+        return '<tr' + (isMe ? ' style="background:#f5f9ff;"' : '') + '>' +
+          '<td><strong>' + AGE_FACTORS[ak].label + '</strong>' + (isMe ? ' <span class="pill pill-blue" style="font-size:0.7rem;padding:2px 6px;">선택</span>' : '') + '</td>' +
+          '<td class="td-right num">' + fmtWon(e0) + '</td>' +
+          '<td class="td-right num">' + fmtWon(e1) + '</td>' +
+          '<td class="td-right num" style="color:var(--brand);font-weight:700;">' + fmtWon(e3) + '</td>' +
+        '</tr>';
       }).join('');
     }
 
-    // 3. 상세 비교표
-    const tbody = document.getElementById('ciTableBody');
+    // 8개사 특약·마일리지 참고표 렌더
+    const tbody = $('ciTableBody');
     if (tbody) {
-      tbody.innerHTML = results.map((r, idx) => `
-        <tr ${idx === 0 ? 'style="background:#F0F9FF;"' : ''}>
-          <td><strong>${esc(r.insurer.shortName)}</strong></td>
-          <td class="td-right num">${r.preDiscountPct.toFixed(1)}%</td>
-          <td class="td-right num">${r.mileagePct > 0 ? r.mileagePct.toFixed(1) + '%' : '-'}</td>
-          <td class="td-right num" style="color:var(--brand);font-weight:700;">${fmtWon(r.mileageRefund)}</td>
-          <td class="td-right num"><strong>${fmtWon(r.netPremium)}</strong></td>
-          <td class="td-right num" style="color:var(--accent-green);font-weight:700;">-${fmtWon(r.totalSaved)}</td>
-        </tr>
-      `).join('');
+      const sorted = res.insurerRows.slice().sort((a, b) => (b.prePct + b.mileagePct) - (a.prePct + a.mileagePct));
+      tbody.innerHTML = sorted.map((row) =>
+        '<tr>' +
+          '<td><strong>' + esc(row.ins.shortName) + '</strong><div style="font-size:0.74rem;color:var(--text-muted);">' + esc(row.ins.highlight) + '</div></td>' +
+          '<td class="td-right num">' + row.prePct.toFixed(1) + '%</td>' +
+          '<td class="td-right num" style="color:var(--brand);font-weight:700;">' + (row.mileagePct > 0 ? row.mileagePct.toFixed(1) + '%' : '-') + '</td>' +
+          '<td class="td-right"><a href="' + esc(row.ins.officialUrl) + '" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:700;font-size:0.82rem;">견적 확인 ↗</a></td>' +
+        '</tr>'
+      ).join('');
     }
   }
 
   /**
-   * 사고 시 보험처리 vs 자비처리 3년 총비용 시뮬레이션
+   * 탭 2: 사고 시 보험처리 vs 자비처리 3년 총비용 시뮬레이션
    */
   function simulateClaim(repair, annualPrem, threshold, deductRate, priorAcc, hasBodily) {
     const safeRepair = Math.max(0, repair);
@@ -262,32 +321,13 @@
       : Math.min(safeRepair, Math.min(maxDeduct, Math.max(minDeduct, Math.round(safeRepair * deductRate))));
 
     const exceedsThreshold = safeRepair > threshold;
-    // 무사고 유지 시 향후 3년 예상 보험료 (매년 약 5% 무사고 할인 적용 가정, 하한 0.85)
     const noClaimFactors = priorAcc === 0 ? [0.95, 0.90, 0.86] : [0.97, 0.93, 0.89];
 
-    // 보험처리 시 향후 3년 예상 보험료 배수 (등급 할증 + 3년 무사고 할인 상실 + 사고건수별 특성요율)
-    let claimMultiplier1 = 1.0;
-    if (exceedsThreshold) {
-      // 물적 할증기준 초과 (1등급 할증 + 사고건수요율)
-      claimMultiplier1 = 1.15;
-    } else {
-      // 물적 할증기준 이하 (0.5점 누적 -> 등급 동결 + 사고건수요율 소폭 상승)
-      claimMultiplier1 = 1.06;
-    }
+    let claimMultiplier1 = exceedsThreshold ? 1.15 : 1.06;
+    if (priorAcc === 1) claimMultiplier1 += exceedsThreshold ? 0.14 : 0.10;
+    else if (priorAcc >= 2) claimMultiplier1 += 0.24;
+    if (hasBodily) claimMultiplier1 += 0.16;
 
-    // 최근 3년 내 기존 사고가 있으면 2건 이상 중대할증/누적 1점 이상 반영
-    if (priorAcc === 1) {
-      claimMultiplier1 += exceedsThreshold ? 0.14 : 0.10;
-    } else if (priorAcc >= 2) {
-      claimMultiplier1 += 0.24;
-    }
-
-    // 대인사고 포함 시 상해급수(12~14급 경상 기준 1점 이상 추가) 할증 반영
-    if (hasBodily) {
-      claimMultiplier1 += 0.16;
-    }
-
-    // 2~3년차에도 사고 이력이 3년간 유지되므로 할증폭이 서서히만 완화됨
     const claimFactors = [
       claimMultiplier1,
       Math.max(1.02, claimMultiplier1 - 0.02),
@@ -301,37 +341,31 @@
       const claimPrem = Math.round(safePrem * claimFactors[y]);
       const delta = Math.max(0, claimPrem - noClaimPrem);
       totalDelta += delta;
-      yearly.push({
-        year: y + 1,
-        noClaimPrem,
-        claimPrem,
-        delta
-      });
+      yearly.push({ year: y + 1, noClaimPrem, claimPrem, delta });
     }
 
-    const totalClaimCost = deductible + totalDelta;
-    const selfPayCost = safeRepair;
-    const diff = selfPayCost - totalClaimCost; // >0이면 보험처리 유리, <0이면 자비처리 유리
+    const insuranceTotalCost = deductible + totalDelta;
+    const selfPayTotalCost = safeRepair;
+    const diff = selfPayTotalCost - insuranceTotalCost;
 
     return {
-      repair: safeRepair,
       deductible,
       exceedsThreshold,
       totalDelta,
-      totalClaimCost,
-      selfPayCost,
+      insuranceTotalCost,
+      selfPayTotalCost,
       diff,
+      recommend: diff > 50000 ? 'insurance' : (diff < -50000 ? 'self' : 'close'),
       yearly
     };
   }
 
   function findBreakEvenRepair(annualPrem, threshold, deductRate, priorAcc, hasBodily) {
-    // 10만 원 단위로 10만~1,000만 원 스캔해 보험처리가 자비처리보다 유리해지는 최초 수리비 계산
-    for (let r = 100000; r <= 10000000; r += 50000) {
-      const sim = simulateClaim(r, annualPrem, threshold, deductRate, priorAcc, hasBodily);
-      if (sim.diff > 0) return r;
+    for (let cost = 100000; cost <= 5000000; cost += 50000) {
+      const sim = simulateClaim(cost, annualPrem, threshold, deductRate, priorAcc, hasBodily);
+      if (sim.insuranceTotalCost <= sim.selfPayTotalCost) return cost;
     }
-    return null;
+    return 5000000;
   }
 
   function renderSurchargeTab() {
@@ -351,229 +385,164 @@
       state.hasBodilyInjury
     );
 
-    const verdictTitle = document.getElementById('scVerdictTitle');
-    const verdictBadge = document.getElementById('scVerdictBadge');
-    const verdictDesc = document.getElementById('scVerdictDesc');
-    const verdictCard = document.getElementById('scVerdictCard');
+    const card = $('scVerdictCard');
+    const badge = $('scVerdictBadge');
+    const title = $('scVerdictTitle');
+    const desc = $('scVerdictDesc');
 
-    const absDiff = Math.abs(sim.diff);
-    if (sim.diff < -50000) {
-      if (verdictTitle) verdictTitle.textContent = `자비처리가 약 ${fmtWon(absDiff)} 유리합니다`;
-      if (verdictBadge) {
-        verdictBadge.textContent = '자비처리 추천';
-        verdictBadge.className = 'pill pill-green';
-      }
-      if (verdictCard) verdictCard.style.borderColor = '#10B981';
-      if (verdictDesc) {
-        verdictDesc.textContent = `자기부담금(${fmtWon(sim.deductible)})과 3년간 예상 보험료 증가분(${fmtWon(sim.totalDelta)}) 합계가 수리비보다 큽니다. 3년 무사고 할인을 지키는 편이 경제적입니다.`;
-      }
-    } else if (sim.diff > 50000) {
-      if (verdictTitle) verdictTitle.textContent = `보험처리가 약 ${fmtWon(absDiff)} 유리합니다`;
-      if (verdictBadge) {
-        verdictBadge.textContent = '보험처리 추천';
-        verdictBadge.className = 'pill pill-blue';
-      }
-      if (verdictCard) verdictCard.style.borderColor = '#2563EB';
-      if (verdictDesc) {
-        verdictDesc.textContent = `수리비(${fmtWon(sim.selfPayCost)})가 자기부담금+3년 할증 합계(${fmtWon(sim.totalClaimCost)})보다 훨씬 큽니다. 보험처리 후 갱신 시 환입 여부만 최종 확인하세요.`;
-      }
+    if (sim.recommend === 'insurance') {
+      if (card) card.style.borderColor = 'var(--brand)';
+      if (badge) { badge.className = 'pill pill-blue'; badge.textContent = '보험처리 유리'; }
+      if (title) title.textContent = '보험처리가 약 ' + fmtWon(Math.abs(sim.diff)) + ' 더 유리합니다';
+      if (desc) desc.textContent = '수리비(' + fmtWon(sim.selfPayTotalCost) + ')가 자기부담금과 향후 3년 보험료 증가 합계(' + fmtWon(sim.insuranceTotalCost) + ')보다 큽니다.';
+    } else if (sim.recommend === 'self') {
+      if (card) card.style.borderColor = 'var(--profit)';
+      if (badge) { badge.className = 'pill pill-green'; badge.textContent = '자비처리 유리'; }
+      if (title) title.textContent = '자비처리가 약 ' + fmtWon(Math.abs(sim.diff)) + ' 더 유리합니다';
+      if (desc) desc.textContent = '보험처리 시 자기부담금(' + fmtWon(sim.deductible) + ')과 3년 보험료 증가분(' + fmtWon(sim.totalDelta) + ')을 합치면 오히려 수리비보다 손해입니다.';
     } else {
-      if (verdictTitle) verdictTitle.textContent = '자비처리와 보험처리 비용이 거의 비슷합니다';
-      if (verdictBadge) {
-        verdictBadge.textContent = '경계 구간 · 환입 활용';
-        verdictBadge.className = 'pill pill-amber';
-      }
-      if (verdictCard) verdictCard.style.borderColor = '#F59E0B';
-      if (verdictDesc) {
-        verdictDesc.textContent = '우선 보험처리해 두고, 내년 보험 갱신 안내서를 받은 뒤 실제 할증액을 확인해 "환입제도(보험금 반납)"로 처리 취소할지 결정하는 전략이 가장 안전합니다.';
-      }
+      if (card) card.style.borderColor = '#D97706';
+      if (badge) { badge.className = 'pill pill-amber'; badge.textContent = '손익 비슷 (환입 추천)'; }
+      if (title) title.textContent = '자비·보험처리 차이가 ' + fmtWon(Math.abs(sim.diff)) + '으로 비슷합니다';
+      if (desc) desc.textContent = '우선 보험처리 후 내년 갱신 때 실제 할증폭을 보고 환입(보험금 반납) 여부를 결정하는 것이 가장 안전합니다.';
     }
 
-    const elSelf = document.getElementById('scSelfPay');
-    const elClaim = document.getElementById('scClaimTotal');
-    const elDeduct = document.getElementById('scDeductible');
-    const elDelta = document.getElementById('scDelta3Yr');
-    const elBreak = document.getElementById('scBreakEven');
-    const elStatus = document.getElementById('scThresholdStatus');
+    $('scSelfPay').textContent = fmtWon(sim.selfPayTotalCost);
+    $('scClaimTotal').textContent = fmtWon(sim.insuranceTotalCost);
+    $('scDeductible').textContent = fmtWon(sim.deductible);
+    $('scDelta3Yr').textContent = '+' + fmtWon(sim.totalDelta);
+    $('scBreakEven').textContent = '약 ' + fmtMan(breakEven) + ' 이상';
 
-    if (elSelf) elSelf.textContent = fmtWon(sim.selfPayCost);
-    if (elClaim) elClaim.textContent = fmtWon(sim.totalClaimCost);
-    if (elDeduct) elDeduct.textContent = fmtWon(sim.deductible);
-    if (elDelta) elDelta.textContent = `+${fmtWon(sim.totalDelta)}`;
-    if (elBreak) elBreak.textContent = breakEven ? `약 ${fmtMan(breakEven)}` : '1,000만 원 초과';
-    if (elStatus) {
-      if (state.hasBodilyInjury) {
-        elStatus.innerHTML = '<span class="pill pill-red">대인사고 포함 (상해급수 할증)</span>';
-      } else if (sim.exceedsThreshold) {
-        elStatus.innerHTML = `<span class="pill pill-red">할증기준(${fmtMan(state.threshold)}) 초과 · 1등급 할증</span>`;
-      } else {
-        elStatus.innerHTML = `<span class="pill pill-amber">할증기준(${fmtMan(state.threshold)}) 이하 · 3년 무사고 할인 유예</span>`;
-      }
+    const threshBadge = $('scThresholdStatus');
+    if (threshBadge) {
+      threshBadge.innerHTML = sim.exceedsThreshold
+        ? '<span class="pill pill-red">물적 할증기준(' + fmtMan(state.threshold) + ') 초과 → 등급 할증</span>'
+        : '<span class="pill pill-gray">물적 할증기준(' + fmtMan(state.threshold) + ') 이하 → 등급 동결·3년 할인 유예</span>';
     }
 
-    // 3년 보험료 추이표
-    const tbody = document.getElementById('scYearlyBody');
-    if (tbody) {
-      tbody.innerHTML = sim.yearly.map((row) => `
-        <tr>
-          <td><strong>${row.year}년차 갱신</strong></td>
-          <td class="td-right num">${fmtWon(row.noClaimPrem)}</td>
-          <td class="td-right num" style="color:var(--accent-red);font-weight:700;">${fmtWon(row.claimPrem)}</td>
-          <td class="td-right num" style="color:var(--accent-red);">+${fmtWon(row.delta)}</td>
-        </tr>
-      `).join('') + `
-        <tr style="background:var(--bg-subtle);font-weight:800;">
-          <td>3년 누적 합계</td>
-          <td class="td-right num">${fmtWon(sim.yearly.reduce((s, r) => s + r.noClaimPrem, 0))}</td>
-          <td class="td-right num" style="color:var(--accent-red);">${fmtWon(sim.yearly.reduce((s, r) => s + r.claimPrem, 0))}</td>
-          <td class="td-right num" style="color:var(--accent-red);">+${fmtWon(sim.totalDelta)}</td>
-        </tr>
-      `;
+    const yBody = $('scYearlyBody');
+    if (yBody) {
+      yBody.innerHTML = sim.yearly.map((row) =>
+        '<tr>' +
+          '<td><strong>' + row.year + '년차 갱신</strong></td>' +
+          '<td class="td-right num">' + fmtWon(row.noClaimPrem) + '</td>' +
+          '<td class="td-right num" style="color:var(--danger);font-weight:700;">' + fmtWon(row.claimPrem) + '</td>' +
+          '<td class="td-right num" style="color:var(--danger);font-weight:700;">+' + fmtWon(row.delta) + '</td>' +
+        '</tr>'
+      ).join('') +
+      '<tr style="background:#FFF7ED;font-weight:800;">' +
+        '<td>3년 누적 보험료 증가</td><td class="td-right num">-</td><td class="td-right num">-</td>' +
+        '<td class="td-right num" style="color:var(--danger);">+' + fmtWon(sim.totalDelta) + '</td>' +
+      '</tr>';
     }
   }
 
-  function switchTab(tab) {
-    state.tab = tab;
+  function switchTab(tabName) {
+    state.tab = tabName === 'surcharge' ? 'surcharge' : 'estimate';
+    const estPane = $('ciEstimatePane');
+    const surPane = $('ciSurchargePane');
+    if (estPane) estPane.style.display = state.tab === 'estimate' ? '' : 'none';
+    if (surPane) surPane.style.display = state.tab === 'surcharge' ? '' : 'none';
     document.querySelectorAll('[data-ci-tab]').forEach((btn) => {
-      const active = btn.getAttribute('data-ci-tab') === tab;
-      btn.classList.toggle('active', active);
-      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      const isAct = btn.getAttribute('data-ci-tab') === state.tab;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
     });
-    const p1 = document.getElementById('ciDiscountPane');
-    const p2 = document.getElementById('ciSurchargePane');
-    if (p1) p1.style.display = tab === 'discount' ? '' : 'none';
-    if (p2) p2.style.display = tab === 'surcharge' ? '' : 'none';
-    if (tab === 'discount') renderDiscountTab();
+    if (state.tab === 'estimate') renderEstimateTab();
     else renderSurchargeTab();
   }
 
-  function syncDiscountInputs() {
-    const premInput = document.getElementById('ciBasePremiumInput');
-    const premReadout = document.getElementById('ciBasePremiumReadout');
-    const kmSlider = document.getElementById('ciKmSlider');
-    const kmVal = document.getElementById('ciKmValue');
-    if (premInput) premInput.value = state.basePremium.toLocaleString('ko-KR');
-    if (premReadout) premReadout.textContent = fmtMan(state.basePremium);
-    if (kmSlider) kmSlider.value = String(state.annualKm);
-    if (kmVal) kmVal.textContent = `${state.annualKm.toLocaleString('ko-KR')} km`;
+  function syncEstimateInputs() {
+    $('ciCarValueInput').value = state.carValue.toLocaleString('ko-KR');
+    $('ciCarValueReadout').textContent = fmtMan(state.carValue);
+    $('ciKmSlider').value = String(state.annualKm);
+    $('ciKmValue').textContent = state.annualKm.toLocaleString('ko-KR') + ' km';
+    document.querySelectorAll('[data-ci-val]').forEach((b) => {
+      b.classList.toggle('active', Number(b.getAttribute('data-ci-val')) === state.carValue);
+    });
   }
 
   function syncSurchargeInputs() {
-    const repInput = document.getElementById('scRepairInput');
-    const repReadout = document.getElementById('scRepairReadout');
-    const curInput = document.getElementById('scCurPremiumInput');
-    const curReadout = document.getElementById('scCurPremiumReadout');
-    if (repInput) repInput.value = state.repairCost.toLocaleString('ko-KR');
-    if (repReadout) repReadout.textContent = fmtMan(state.repairCost);
-    if (curInput) curInput.value = state.currentPremium.toLocaleString('ko-KR');
-    if (curReadout) curReadout.textContent = fmtMan(state.currentPremium);
+    $('scRepairInput').value = state.repairCost.toLocaleString('ko-KR');
+    $('scRepairReadout').textContent = fmtMan(state.repairCost);
+    $('scCurPremiumInput').value = state.currentPremium.toLocaleString('ko-KR');
+    $('scCurPremiumReadout').textContent = fmtMan(state.currentPremium);
   }
 
   function bindEvents() {
-    // 탭 전환
     document.querySelectorAll('[data-ci-tab]').forEach((btn) => {
       btn.addEventListener('click', () => switchTab(btn.getAttribute('data-ci-tab')));
     });
 
-    // 탭 1 입력
-    const premInput = document.getElementById('ciBasePremiumInput');
-    if (premInput) {
-      premInput.addEventListener('input', () => {
-        const v = parseWon(premInput.value);
-        if (v > 0) {
-          state.basePremium = Math.min(5000000, v);
-          const r = document.getElementById('ciBasePremiumReadout');
-          if (r) r.textContent = fmtMan(state.basePremium);
-          renderDiscountTab();
-        }
-      });
-      premInput.addEventListener('blur', () => {
-        state.basePremium = Math.max(200000, Math.min(5000000, state.basePremium));
-        syncDiscountInputs();
-        renderDiscountTab();
-      });
-    }
+    // 탭 1 이벤트
+    $('ciCarTypeSelect').addEventListener('change', (e) => {
+      state.carType = e.target.value;
+      const def = CAR_TYPES[state.carType];
+      if (def) {
+        state.carValue = def.defaultVal;
+        syncEstimateInputs();
+      }
+      renderEstimateTab();
+    });
 
-    document.querySelectorAll('[data-ci-prem]').forEach((btn) => {
+    const valInput = $('ciCarValueInput');
+    valInput.addEventListener('input', () => {
+      state.carValue = Math.min(300000000, parseWon(valInput.value));
+      document.querySelectorAll('[data-ci-val]').forEach((b) => {
+        b.classList.toggle('active', Number(b.getAttribute('data-ci-val')) === state.carValue);
+      });
+      renderEstimateTab();
+    });
+    valInput.addEventListener('blur', () => {
+      state.carValue = Math.max(1000000, Math.min(300000000, state.carValue || 10000000));
+      syncEstimateInputs();
+      renderEstimateTab();
+    });
+
+    document.querySelectorAll('[data-ci-val]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.basePremium = Number(btn.getAttribute('data-ci-prem'));
-        syncDiscountInputs();
-        renderDiscountTab();
+        state.carValue = Number(btn.getAttribute('data-ci-val'));
+        syncEstimateInputs();
+        renderEstimateTab();
       });
     });
 
-    const kmSlider = document.getElementById('ciKmSlider');
-    if (kmSlider) {
-      kmSlider.addEventListener('input', () => {
-        state.annualKm = Number(kmSlider.value);
-        const kmVal = document.getElementById('ciKmValue');
-        if (kmVal) kmVal.textContent = `${state.annualKm.toLocaleString('ko-KR')} km`;
-        renderDiscountTab();
-      });
-    }
+    $('ciAgeSelect').addEventListener('change', (e) => { state.ageBand = e.target.value; renderEstimateTab(); });
+    $('ciExpSelect').addEventListener('change', (e) => { state.expBand = e.target.value; renderEstimateTab(); });
+    $('ciScopeSelect').addEventListener('change', (e) => { state.driverScope = e.target.value; renderEstimateTab(); });
+    $('ciAccSelect').addEventListener('change', (e) => { state.recentAcc = e.target.value; renderEstimateTab(); });
+    $('ciOwnCarToggle').addEventListener('change', (e) => { state.includeOwnCar = e.target.checked; renderEstimateTab(); });
 
-    document.querySelectorAll('[data-ci-km]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.annualKm = Number(btn.getAttribute('data-ci-km'));
-        syncDiscountInputs();
-        renderDiscountTab();
-      });
+    $('ciKmSlider').addEventListener('input', (e) => {
+      state.annualKm = Number(e.target.value);
+      $('ciKmValue').textContent = state.annualKm.toLocaleString('ko-KR') + ' km';
+      renderEstimateTab();
     });
 
-    const childSel = document.getElementById('ciChildSelect');
-    if (childSel) {
-      childSel.addEventListener('change', () => {
-        state.childStage = childSel.value;
-        renderDiscountTab();
-      });
-    }
+    $('ciChildSelect').addEventListener('change', (e) => { state.childStage = e.target.value; renderEstimateTab(); });
+    $('ciUbiSelect').addEventListener('change', (e) => { state.ubiScore = e.target.value; renderEstimateTab(); });
+    $('ciBlackboxToggle').addEventListener('change', (e) => { state.hasBlackbox = e.target.checked; renderEstimateTab(); });
+    $('ciAdasToggle').addEventListener('change', (e) => { state.hasAdas = e.target.checked; renderEstimateTab(); });
 
-    const ubiSel = document.getElementById('ciUbiSelect');
-    if (ubiSel) {
-      ubiSel.addEventListener('change', () => {
-        state.ubiScore = ubiSel.value;
-        renderDiscountTab();
-      });
-    }
-
-    const bindToggle = (id, key) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.addEventListener('change', () => {
-        state[key] = el.checked;
-        renderDiscountTab();
-      });
-    };
-    bindToggle('ciEcoToggle', 'isEcoVehicle');
-    bindToggle('ciBlackboxToggle', 'hasBlackbox');
-    bindToggle('ciAdasToggle', 'hasAdas');
-    bindToggle('ciNoAccToggle', 'includeNoAccident3Yr');
-    bindToggle('ciExtraToggle', 'includeExtraSpecial');
-
-    const moreBtn = document.getElementById('ciMoreBtn');
-    if (moreBtn) {
-      moreBtn.addEventListener('click', () => {
-        state.showAllInsurers = !state.showAllInsurers;
-        renderDiscountTab();
-      });
-    }
-
-    // 탭 2 입력
-    const repInput = document.getElementById('scRepairInput');
-    if (repInput) {
-      repInput.addEventListener('input', () => {
-        const v = parseWon(repInput.value);
-        state.repairCost = Math.min(30000000, v);
-        const r = document.getElementById('scRepairReadout');
-        if (r) r.textContent = fmtMan(state.repairCost);
-        renderSurchargeTab();
-      });
-      repInput.addEventListener('blur', () => {
+    // 예상 보험료를 탭 2로 바로 넘기기
+    const toScBtn = $('ciToSurchargeBtn');
+    if (toScBtn) {
+      toScBtn.addEventListener('click', () => {
+        state.currentPremium = Math.max(200000, Math.min(5000000, state.lastEstimatedAvg));
         syncSurchargeInputs();
-        renderSurchargeTab();
+        switchTab('surcharge');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     }
 
+    // 탭 2 이벤트
+    const repInput = $('scRepairInput');
+    repInput.addEventListener('input', () => {
+      state.repairCost = Math.min(30000000, parseWon(repInput.value));
+      $('scRepairReadout').textContent = fmtMan(state.repairCost);
+      renderSurchargeTab();
+    });
+    repInput.addEventListener('blur', () => { syncSurchargeInputs(); renderSurchargeTab(); });
     document.querySelectorAll('[data-sc-repair]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.repairCost = Number(btn.getAttribute('data-sc-repair'));
@@ -582,24 +551,20 @@
       });
     });
 
-    const curInput = document.getElementById('scCurPremiumInput');
-    if (curInput) {
-      curInput.addEventListener('input', () => {
-        const v = parseWon(curInput.value);
-        if (v > 0) {
-          state.currentPremium = Math.min(5000000, v);
-          const r = document.getElementById('scCurPremiumReadout');
-          if (r) r.textContent = fmtMan(state.currentPremium);
-          renderSurchargeTab();
-        }
-      });
-      curInput.addEventListener('blur', () => {
-        state.currentPremium = Math.max(200000, Math.min(5000000, state.currentPremium));
-        syncSurchargeInputs();
+    const curInput = $('scCurPremiumInput');
+    curInput.addEventListener('input', () => {
+      const v = parseWon(curInput.value);
+      if (v > 0) {
+        state.currentPremium = Math.min(5000000, v);
+        $('scCurPremiumReadout').textContent = fmtMan(state.currentPremium);
         renderSurchargeTab();
-      });
-    }
-
+      }
+    });
+    curInput.addEventListener('blur', () => {
+      state.currentPremium = Math.max(200000, Math.min(5000000, state.currentPremium));
+      syncSurchargeInputs();
+      renderSurchargeTab();
+    });
     document.querySelectorAll('[data-sc-prem]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.currentPremium = Number(btn.getAttribute('data-sc-prem'));
@@ -608,37 +573,10 @@
       });
     });
 
-    const thSel = document.getElementById('scThresholdSelect');
-    if (thSel) {
-      thSel.addEventListener('change', () => {
-        state.threshold = Number(thSel.value);
-        renderSurchargeTab();
-      });
-    }
-
-    const dedSel = document.getElementById('scDeductibleSelect');
-    if (dedSel) {
-      dedSel.addEventListener('change', () => {
-        state.deductibleRate = Number(dedSel.value);
-        renderSurchargeTab();
-      });
-    }
-
-    const priorSel = document.getElementById('scPriorSelect');
-    if (priorSel) {
-      priorSel.addEventListener('change', () => {
-        state.priorAccidents = Number(priorSel.value);
-        renderSurchargeTab();
-      });
-    }
-
-    const bodilyEl = document.getElementById('scBodilyToggle');
-    if (bodilyEl) {
-      bodilyEl.addEventListener('change', () => {
-        state.hasBodilyInjury = bodilyEl.checked;
-        renderSurchargeTab();
-      });
-    }
+    $('scThresholdSelect').addEventListener('change', (e) => { state.threshold = Number(e.target.value); renderSurchargeTab(); });
+    $('scDeductibleSelect').addEventListener('change', (e) => { state.deductibleRate = Number(e.target.value); renderSurchargeTab(); });
+    $('scPriorSelect').addEventListener('change', (e) => { state.priorAccidents = Number(e.target.value); renderSurchargeTab(); });
+    $('scBodilyToggle').addEventListener('change', (e) => { state.hasBodilyInjury = e.target.checked; renderSurchargeTab(); });
   }
 
   async function init() {
@@ -651,18 +589,17 @@
       }
     } catch (err) {
       console.error('자동차보험 데이터 로드 오류:', err);
-      return;
     }
 
     bindEvents();
-    syncDiscountInputs();
+    syncEstimateInputs();
     syncSurchargeInputs();
 
     const params = new URLSearchParams(window.location.search);
     if (params.get('tab') === 'surcharge') {
       switchTab('surcharge');
     } else {
-      switchTab('discount');
+      switchTab('estimate');
     }
   }
 

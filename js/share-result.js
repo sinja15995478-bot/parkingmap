@@ -495,23 +495,26 @@
     },
 
     carInsurance: {
-      detect: function () { return !!$('ciBasePremiumInput'); },
-      mountSelectors: ['#ciDiscountPane .hero-result-card', '#scVerdictCard'],
+      detect: function () { return !!$('ciEstMain'); },
+      mountSelectors: ['#ciEstimatePane .hero-result-card', '#scVerdictCard'],
       serialize: function () {
         const p = new URLSearchParams();
-        const tab = activeAttr('data-ci-tab') || 'discount';
+        const tab = activeAttr('data-ci-tab') || 'estimate';
         p.set('shared', '1');
         p.set('tab', tab);
-        if (tab === 'discount') {
-          p.set('prem', numVal('ciBasePremiumInput'));
+        if (tab === 'estimate') {
+          p.set('ct', numVal('ciCarTypeSelect'));
+          p.set('cv', numVal('ciCarValueInput'));
+          p.set('age', numVal('ciAgeSelect'));
+          p.set('exp', numVal('ciExpSelect'));
+          p.set('sc', numVal('ciScopeSelect'));
+          p.set('acc', numVal('ciAccSelect'));
+          p.set('own', ($('ciOwnCarToggle') && $('ciOwnCarToggle').checked) ? '1' : '0');
           p.set('km', numVal('ciKmSlider'));
           p.set('child', numVal('ciChildSelect'));
           p.set('ubi', numVal('ciUbiSelect'));
           p.set('bb', ($('ciBlackboxToggle') && $('ciBlackboxToggle').checked) ? '1' : '0');
           p.set('adas', ($('ciAdasToggle') && $('ciAdasToggle').checked) ? '1' : '0');
-          p.set('eco', ($('ciEcoToggle') && $('ciEcoToggle').checked) ? '1' : '0');
-          p.set('extra', ($('ciExtraToggle') && $('ciExtraToggle').checked) ? '1' : '0');
-          p.set('noacc', ($('ciNoAccToggle') && $('ciNoAccToggle').checked) ? '1' : '0');
         } else {
           p.set('rep', numVal('scRepairInput'));
           p.set('cprem', numVal('scCurPremiumInput'));
@@ -523,18 +526,21 @@
         return p;
       },
       restore: function (qs) {
-        const tab = qs.get('tab') || 'discount';
+        const tab = qs.get('tab') === 'surcharge' ? 'surcharge' : 'estimate';
         clickAttr('data-ci-tab', tab);
-        if (tab === 'discount') {
-          setInputVal('ciBasePremiumInput', qs.get('prem'), true);
+        if (tab === 'estimate') {
+          if (qs.get('ct')) setInputVal('ciCarTypeSelect', qs.get('ct'));
+          setInputVal('ciCarValueInput', qs.get('cv'), true);
+          if (qs.get('age')) setInputVal('ciAgeSelect', qs.get('age'));
+          if (qs.get('exp')) setInputVal('ciExpSelect', qs.get('exp'));
+          if (qs.get('sc')) setInputVal('ciScopeSelect', qs.get('sc'));
+          if (qs.get('acc')) setInputVal('ciAccSelect', qs.get('acc'));
+          setCheckVal('ciOwnCarToggle', qs.get('own'));
           setInputVal('ciKmSlider', qs.get('km'));
-          setInputVal('ciChildSelect', qs.get('child'));
-          setInputVal('ciUbiSelect', qs.get('ubi'));
+          if (qs.get('child')) setInputVal('ciChildSelect', qs.get('child'));
+          if (qs.get('ubi')) setInputVal('ciUbiSelect', qs.get('ubi'));
           setCheckVal('ciBlackboxToggle', qs.get('bb'));
           setCheckVal('ciAdasToggle', qs.get('adas'));
-          setCheckVal('ciEcoToggle', qs.get('eco'));
-          setCheckVal('ciExtraToggle', qs.get('extra'));
-          setCheckVal('ciNoAccToggle', qs.get('noacc'));
         } else {
           setInputVal('scRepairInput', qs.get('rep'), true);
           setInputVal('scCurPremiumInput', qs.get('cprem'), true);
@@ -545,7 +551,7 @@
         }
       },
       summarize: function () {
-        const tab = activeAttr('data-ci-tab') || 'discount';
+        const tab = activeAttr('data-ci-tab') || 'estimate';
         if (tab === 'surcharge') {
           return {
             title: '자동차보험 사고 보험처리 vs 자비처리 결과',
@@ -560,14 +566,14 @@
           };
         }
         return {
-          title: '자동차보험 특약 할인 비교 결과',
-          chips: ['기준 ' + txt('ciBasePremiumReadout'), '연간 ' + txt('ciKmValue')],
-          headline: txt('ciBestName') + ' · ' + txt('ciBestNet'),
-          subline: txt('ciBestSavedBadge'),
+          title: '예상 자동차보험료 계산 결과',
+          chips: ['차량가액 ' + txt('ciCarValueReadout'), '연간 ' + txt('ciKmValue')],
+          headline: '예상 결제 ' + txt('ciEstMain'),
+          subline: txt('ciRangeBadge') + ' · ' + txt('ciEstSub'),
           items: [
-            { label: '가입 시 선할인', val: txt('ciKpiPre') },
-            { label: '만기 마일리지 환급', val: txt('ciKpiMileage') },
-            { label: '8개사 평균 절약', val: txt('ciKpiAvg') }
+            { label: '마일리지 후 실질', val: txt('ciEstNetYear') },
+            { label: '예상 마일리지 환급', val: txt('ciEstMileage') },
+            { label: '자차 담보 비중', val: txt('ciEstOwnCar') }
           ]
         };
       }
