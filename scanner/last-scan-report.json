@@ -1,5 +1,5 @@
 {
-  "scannedAt": "2026-12-18T17:20:24+09:00",
+  "scannedAt": "2026-12-19T08:56:53+09:00",
   "productCount": 35,
   "etfCount": 30,
   "etfLiveCount": 30,
@@ -20,9 +20,9 @@
       "productId": "kbank-plusbox",
       "name": "케이뱅크 플러스박스",
       "adapter": "kbank_plusbox",
-      "status": "live_synced",
+      "status": "fetch_error",
       "changed": false,
-      "detail": "5천만 이하 1.81% / 초과 2.5%"
+      "detail": "<urlopen error timed out>"
     },
     {
       "productId": "tossbank-account",
@@ -38,11 +38,11 @@
       "title": "광주은행 매일이자Wa파킹통장",
       "rateText": "연 2.50 ~ 7.00%",
       "description": "세전,이벤트우대금리포함,30만원이하최고금리",
-      "scannedAt": "2026-12-18T17:20:24+09:00"
+      "scannedAt": "2026-12-19T08:56:53+09:00"
     }
   ],
   "applied": true,
   "usEtfLiveCount": 16,
-  "depositLiveCount": 5,
+  "depositLiveCount": 4,
   "fxLiveCount": 18
 }
