@@ -298,35 +298,35 @@ function Get-BracketGuide([long]$amt) {
     }
 }
 
+$includeProg = $false
+if ($null -ne $cfg.includeProgrammaticInIndex) { $includeProg = [bool]$cfg.includeProgrammaticInIndex }
+$progRobotsMeta = if ($includeProg) { '' } else { "`n  <meta name=`"robots`" content=`"noindex, follow`" />" }
+
 $topEtf = $etfData.etfs | Sort-Object -Property annualizedYieldPct -Descending | Select-Object -First 1
 $sitemapEntries = New-Object System.Collections.Generic.List[string]
 $sitemapEntries.Add("  <url><loc>$siteUrl/</loc><lastmod>$dateYmd</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>")
-if (Test-Path (Join-Path $root 'daily-interest.html')) {
-    $sitemapEntries.Add("  <url><loc>$siteUrl/daily-interest.html</loc><lastmod>$dateYmd</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>")
-}
-if (Test-Path (Join-Path $root 'deposit.html')) {
-    $sitemapEntries.Add("  <url><loc>$siteUrl/deposit.html</loc><lastmod>$dateYmd</lastmod><changefreq>daily</changefreq><priority>0.95</priority></url>")
-}
-if (Test-Path (Join-Path $root 'loan.html')) {
-    $sitemapEntries.Add("  <url><loc>$siteUrl/loan.html</loc><lastmod>$dateYmd</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>")
-}
-if (Test-Path (Join-Path $root 'exchange.html')) {
-    $sitemapEntries.Add("  <url><loc>$siteUrl/exchange.html</loc><lastmod>$dateYmd</lastmod><changefreq>daily</changefreq><priority>0.95</priority></url>")
-}
-if (Test-Path (Join-Path $root 'car-insurance.html')) {
-    $sitemapEntries.Add("  <url><loc>$siteUrl/car-insurance.html</loc><lastmod>$dateYmd</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>")
-}
-if (Test-Path (Join-Path $root 'salary.html')) {
-    $sitemapEntries.Add("  <url><loc>$siteUrl/salary.html</loc><lastmod>$dateYmd</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>")
-}
-if (Test-Path (Join-Path $root 'yearend-tax.html')) {
-    $sitemapEntries.Add("  <url><loc>$siteUrl/yearend-tax.html</loc><lastmod>$dateYmd</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>")
-}
-if (Test-Path (Join-Path $root 'realestate.html')) {
-    $sitemapEntries.Add("  <url><loc>$siteUrl/realestate.html</loc><lastmod>$dateYmd</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>")
-}
-if (Test-Path (Join-Path $root 'dividend.html')) {
-    $sitemapEntries.Add("  <url><loc>$siteUrl/dividend.html</loc><lastmod>$dateYmd</lastmod><changefreq>daily</changefreq><priority>0.95</priority></url>")
+$rootCalcs = @(
+    @{ file='daily-interest.html'; freq='weekly' },
+    @{ file='deposit.html'; freq='daily' },
+    @{ file='loan.html'; freq='weekly' },
+    @{ file='exchange.html'; freq='daily' },
+    @{ file='car-insurance.html'; freq='weekly' },
+    @{ file='salary.html'; freq='weekly' },
+    @{ file='yearend-tax.html'; freq='weekly' },
+    @{ file='realestate.html'; freq='weekly' },
+    @{ file='dividend.html'; freq='daily' }
+)
+foreach ($rc in $rootCalcs) {
+    $fp = Join-Path $root $rc.file
+    if (Test-Path $fp) {
+        $stem = [System.IO.Path]::GetFileNameWithoutExtension($rc.file)
+        $cleanUrl = "$siteUrl/$stem"
+        $rawTxt = [System.IO.File]::ReadAllText($fp, [System.Text.Encoding]::UTF8)
+        $updTxt = [regex]::Replace($rawTxt, '<link rel="canonical" href="[^"]+" />', "<link rel=`"canonical`" href=`"$cleanUrl`" />")
+        $updTxt = [regex]::Replace($updTxt, '<meta property="og:url" content="[^"]+" />', "<meta property=`"og:url`" content=`"$cleanUrl`" />")
+        if ($updTxt -ne $rawTxt) { [System.IO.File]::WriteAllText($fp, $updTxt, $utf8NoBom) }
+        $sitemapEntries.Add("  <url><loc>$cleanUrl</loc><lastmod>$dateYmd</lastmod><changefreq>$($rc.freq)</changefreq><priority>0.95</priority></url>")
+    }
 }
 
 foreach ($item in $cfg.amounts) {
@@ -405,7 +405,7 @@ foreach ($item in $cfg.amounts) {
     }
 
     $guideText  = Get-BracketGuide $amt
-    $pageUrl    = "$siteUrl/calc/$slug.html"
+    $pageUrl    = "$siteUrl/calc/$slug"
     $singleName = "$($single.items[0].product.bank) $($single.items[0].product.name)"
     $monthlyStr = FmtWon $best.monthlyNet
     $annualStr  = FmtWon $best.totalNet
@@ -421,7 +421,7 @@ foreach ($item in $cfg.amounts) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>$label 파킹통장 계산기 — 한달 이자 얼마? ($yearStr 세후 실수령·쪼개기·ETF 비교) | 파킹맵</title>
   <meta name="description" content="$label 을 파킹통장에 넣으면 세후 한달 이자는 약 $monthlyStr (연 $annualStr, 실효 연 $effRateStr%)입니다. $dateDot 최신 기준 최적 $($best.items.Count)개 통장 쪼개기 조합, 단일 통장 TOP 10, ISA 파킹형 ETF 비교를 확인하세요." />
-  <link rel="canonical" href="$pageUrl" />
+  <link rel="canonical" href="$pageUrl" />$progRobotsMeta
   <meta property="og:type" content="article" />
   <meta property="og:title" content="$label 파킹통장 한달 이자 $monthlyStr — 최적 쪼개기 &amp; ISA ETF 비교" />
   <meta property="og:description" content="세후 15.4% 반영 기준 $label 최적 배분표와 단일 통장 TOP 10, 파킹형 ETF(ISA 절세) 수익률을 한눈에 비교합니다." />
@@ -683,7 +683,9 @@ $otherLinksHtml
 
     $outPath = Join-Path $calcDir "$slug.html"
     [System.IO.File]::WriteAllText($outPath, $html, $utf8NoBom)
-    $sitemapEntries.Add("  <url><loc>$pageUrl</loc><lastmod>$dateYmd</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>")
+    if ($includeProg) {
+        $sitemapEntries.Add("  <url><loc>$pageUrl</loc><lastmod>$dateYmd</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>")
+    }
 }
 
 # 주요 통화별 SEO 환산표 4종 (/fx/usd.html, jpy.html, eur.html, cny.html) 자동 생성
@@ -730,7 +732,7 @@ if (Test-Path $fxJsonPath) {
             $otherFxLinks += "<a class=`"amount-link-pill$act`" href=`"$($o.slug).html`">$($o.shortName) 환율 환산표</a>`n"
         }
 
-        $fxPageUrl = "$siteUrl/fx/$($ft.slug).html"
+        $fxPageUrl = "$siteUrl/fx/$($ft.slug)"
         $unitStr = "$($cur.unit) $($cur.code)"
         $rateFmt = ([double]$cur.krwPerUnit).ToString('N2')
         $fxHtml = @"
@@ -741,7 +743,7 @@ if (Test-Path $fxJsonPath) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>$($ft.titleKw) — 오늘 $($ft.sampleText) 한국돈 얼마? ($dateDot) | 파킹맵</title>
   <meta name="description" content="$dateDot 기준 $unitStr = ${rateFmt}원! $($ft.shortName)($($cur.code)) ↔ 한국돈(KRW) 금액별 빠른 환산표(100만원 = $($cur.symbol)$oneMilStr $($cur.code))와 트래블카드 100%·은행 90% 우대 환전가를 확인하세요." />
-  <link rel="canonical" href="$fxPageUrl" />
+  <link rel="canonical" href="$fxPageUrl" />$progRobotsMeta
   <meta property="og:type" content="article" />
   <meta property="og:title" content="$($ft.titleKw) ($unitStr = ${rateFmt}원) — 빠른 환산표" />
   <meta property="og:description" content="$($ft.sampleText) 실시간 원화 환산표와 환전 우대율별 실제 결제 금액 비교" />
@@ -893,7 +895,9 @@ $otherFxLinks
 </html>
 "@
         [System.IO.File]::WriteAllText((Join-Path $fxDir "$($ft.slug).html"), $fxHtml, $utf8NoBom)
-        $sitemapEntries.Add("  <url><loc>$fxPageUrl</loc><lastmod>$dateYmd</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>")
+        if ($includeProg) {
+            $sitemapEntries.Add("  <url><loc>$fxPageUrl</loc><lastmod>$dateYmd</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>")
+        }
     }
 }
 
@@ -1016,7 +1020,7 @@ if (Test-Path $statPath) {
             "          <a class=`"$cls`" href=`"$($_.slug).html`">연봉 $($_.short) 실수령액</a>"
         }) -join "`n"
 
-        $payUrl = "$siteUrl/pay/$pSlug.html"
+        $payUrl = "$siteUrl/pay/$pSlug"
         $salDeepLink = "../salary.html?shared=1&amp;tab=salary&amp;sal=$pAnn&amp;nt=200000&amp;dep=1&amp;ch=0&amp;raise=5000000"
         $ccDef = [int64][Math]::Round($pAnn * 0.2)
         $dcDef = [int64][Math]::Round($pAnn * 0.1)
@@ -1042,7 +1046,7 @@ if (Test-Path $statPath) {
   <meta name="description" content="${sYear}년 4대보험 요율(국민연금 $pRateStr%, 건강보험 $hRateStr%) 기준 $pLabel 월 실수령액은 $(FmtWon $baseS.mNet)(비과세 식대 20만·부양가족 1명 기준)입니다. 공제 항목표, 부양가족별 실수령액, 이직 인상 체감액까지 확인하세요." />
   <meta name="keywords" content="$sYear $pLabel 실수령액, 연봉 $pShort 실수령액, 연봉 $pShort 월급, $sYear 연봉 실수령액표, 연봉 $pShort 4대보험 세금" />
   <meta name="naver-site-verification" content="064c47869674754126b3f08c1fe7cc8d9f275c98" />
-  <link rel="canonical" href="$payUrl" />
+  <link rel="canonical" href="$payUrl" />$progRobotsMeta
   <meta property="og:type" content="article" />
   <meta property="og:title" content="$sYear $pLabel 실수령액: 월 $(FmtWon $baseS.mNet) | 파킹맵" />
   <meta property="og:description" content="$sYear 4대보험·소득세 반영 $pLabel 월 실수령액 $(FmtWon $baseS.mNet), 월 공제 $(FmtWon $baseS.totDed)($dedPctStr%) 상세 분석" />
@@ -1222,7 +1226,9 @@ $otherPayLinks
 </html>
 "@
         [System.IO.File]::WriteAllText((Join-Path $payDir "$pSlug.html"), $payHtml, $utf8NoBom)
-        $sitemapEntries.Add("  <url><loc>$payUrl</loc><lastmod>$dateYmd</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>")
+        if ($includeProg) {
+            $sitemapEntries.Add("  <url><loc>$payUrl</loc><lastmod>$dateYmd</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>")
+        }
     }
 }
 
@@ -1233,13 +1239,16 @@ if (Test-Path $guideDir) {
     if (Test-Path $guideIndex) {
         $gHtml = [System.IO.File]::ReadAllText($guideIndex, [System.Text.Encoding]::UTF8)
         $gHtml = [regex]::Replace($gHtml, '<link rel="canonical" href="[^"]+" />', "<link rel=`"canonical`" href=`"$siteUrl/guide/`" />")
+        $gHtml = [regex]::Replace($gHtml, '<meta property="og:url" content="[^"]+" />', "<meta property=`"og:url`" content=`"$siteUrl/guide/`" />")
         [System.IO.File]::WriteAllText($guideIndex, $gHtml, $utf8NoBom)
         $sitemapEntries.Add("  <url><loc>$siteUrl/guide/</loc><lastmod>$dateYmd</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>")
     }
     foreach ($gf in (Get-ChildItem $guideDir -Filter '*.html' | Where-Object { $_.Name -ne 'index.html' } | Sort-Object Name)) {
         $gHtml = [System.IO.File]::ReadAllText($gf.FullName, [System.Text.Encoding]::UTF8)
-        $gUrl = "$siteUrl/guide/$($gf.Name)"
+        $gStem = [System.IO.Path]::GetFileNameWithoutExtension($gf.Name)
+        $gUrl = "$siteUrl/guide/$gStem"
         $gHtml = [regex]::Replace($gHtml, '<link rel="canonical" href="[^"]+" />', "<link rel=`"canonical`" href=`"$gUrl`" />")
+        $gHtml = [regex]::Replace($gHtml, '<meta property="og:url" content="[^"]+" />', "<meta property=`"og:url`" content=`"$gUrl`" />")
         [System.IO.File]::WriteAllText($gf.FullName, $gHtml, $utf8NoBom)
         $sitemapEntries.Add("  <url><loc>$gUrl</loc><lastmod>$dateYmd</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>")
     }
@@ -1249,10 +1258,13 @@ if (Test-Path $guideDir) {
 foreach ($doc in @('about.html', 'privacy.html', 'terms.html')) {
     $docPath = Join-Path $root $doc
     if (Test-Path $docPath) {
+        $docStem = [System.IO.Path]::GetFileNameWithoutExtension($doc)
+        $docUrl = "$siteUrl/$docStem"
         $docHtml = [System.IO.File]::ReadAllText($docPath, [System.Text.Encoding]::UTF8)
-        $docHtml = [regex]::Replace($docHtml, '<link rel="canonical" href="[^"]+" />', "<link rel=`"canonical`" href=`"$siteUrl/$doc`" />")
+        $docHtml = [regex]::Replace($docHtml, '<link rel="canonical" href="[^"]+" />', "<link rel=`"canonical`" href=`"$docUrl`" />")
+        $docHtml = [regex]::Replace($docHtml, '<meta property="og:url" content="[^"]+" />', "<meta property=`"og:url`" content=`"$docUrl`" />")
         [System.IO.File]::WriteAllText($docPath, $docHtml, $utf8NoBom)
-        $sitemapEntries.Add("  <url><loc>$siteUrl/$doc</loc><lastmod>$dateYmd</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>")
+        $sitemapEntries.Add("  <url><loc>$docUrl</loc><lastmod>$dateYmd</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>")
     }
 }
 

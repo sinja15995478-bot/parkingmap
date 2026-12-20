@@ -292,6 +292,8 @@ def main() -> int:
     etf_data = json.loads(ETF_PATH.read_text(encoding="utf-8"))
 
     site_url = cfg["siteUrl"].rstrip("/")
+    include_prog = bool(cfg.get("includeProgrammaticInIndex", False))
+    prog_robots_meta = "" if include_prog else '\n  <meta name="robots" content="noindex, follow" />'
     tax_rate = float(prod_data["meta"]["taxRateStandard"])
     prot_limit = float(prod_data["meta"]["depositProtectionLimit"])
     date_ymd = (prod_data["meta"].get("updatedAt") or "2026-12-09")[:10]
@@ -302,42 +304,30 @@ def main() -> int:
     sitemap_entries = [
         f"  <url><loc>{site_url}/</loc><lastmod>{date_ymd}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>"
     ]
-    if (ROOT / "daily-interest.html").exists():
-        sitemap_entries.append(
-            f"  <url><loc>{site_url}/daily-interest.html</loc><lastmod>{date_ymd}</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>"
-        )
-    if (ROOT / "deposit.html").exists():
-        sitemap_entries.append(
-            f"  <url><loc>{site_url}/deposit.html</loc><lastmod>{date_ymd}</lastmod><changefreq>daily</changefreq><priority>0.95</priority></url>"
-        )
-    if (ROOT / "loan.html").exists():
-        sitemap_entries.append(
-            f"  <url><loc>{site_url}/loan.html</loc><lastmod>{date_ymd}</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>"
-        )
-    if (ROOT / "exchange.html").exists():
-        sitemap_entries.append(
-            f"  <url><loc>{site_url}/exchange.html</loc><lastmod>{date_ymd}</lastmod><changefreq>daily</changefreq><priority>0.95</priority></url>"
-        )
-    if (ROOT / "car-insurance.html").exists():
-        sitemap_entries.append(
-            f"  <url><loc>{site_url}/car-insurance.html</loc><lastmod>{date_ymd}</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>"
-        )
-    if (ROOT / "salary.html").exists():
-        sitemap_entries.append(
-            f"  <url><loc>{site_url}/salary.html</loc><lastmod>{date_ymd}</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>"
-        )
-    if (ROOT / "yearend-tax.html").exists():
-        sitemap_entries.append(
-            f"  <url><loc>{site_url}/yearend-tax.html</loc><lastmod>{date_ymd}</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>"
-        )
-    if (ROOT / "realestate.html").exists():
-        sitemap_entries.append(
-            f"  <url><loc>{site_url}/realestate.html</loc><lastmod>{date_ymd}</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>"
-        )
-    if (ROOT / "dividend.html").exists():
-        sitemap_entries.append(
-            f"  <url><loc>{site_url}/dividend.html</loc><lastmod>{date_ymd}</lastmod><changefreq>daily</changefreq><priority>0.95</priority></url>"
-        )
+    root_calcs = [
+        ("daily-interest.html", "weekly"),
+        ("deposit.html", "daily"),
+        ("loan.html", "weekly"),
+        ("exchange.html", "daily"),
+        ("car-insurance.html", "weekly"),
+        ("salary.html", "weekly"),
+        ("yearend-tax.html", "weekly"),
+        ("realestate.html", "weekly"),
+        ("dividend.html", "daily"),
+    ]
+    for fname, freq in root_calcs:
+        fpath = ROOT / fname
+        if fpath.exists():
+            slug_root = fpath.stem
+            clean_url = f"{site_url}/{slug_root}"
+            txt = fpath.read_text(encoding="utf-8")
+            upd = re.sub(r'<link rel="canonical" href="[^"]+" />', f'<link rel="canonical" href="{clean_url}" />', txt)
+            upd = re.sub(r'<meta property="og:url" content="[^"]+" />', f'<meta property="og:url" content="{clean_url}" />', upd)
+            if upd != txt:
+                fpath.write_text(upd, encoding="utf-8")
+            sitemap_entries.append(
+                f"  <url><loc>{clean_url}</loc><lastmod>{date_ymd}</lastmod><changefreq>{freq}</changefreq><priority>0.95</priority></url>"
+            )
 
     for item in cfg["amounts"]:
         amt = int(item["amount"])
@@ -404,7 +394,7 @@ def main() -> int:
             for o in cfg["amounts"]
         )
 
-        page_url = f"{site_url}/calc/{slug}.html"
+        page_url = f"{site_url}/calc/{slug}"
         single_name = f'{single["items"][0]["product"]["bank"]} {single["items"][0]["product"]["name"]}'
         monthly_str = fmt_won(best["monthlyNet"])
         annual_str = fmt_won(best["totalNet"])
@@ -419,7 +409,7 @@ def main() -> int:
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{label} 파킹통장 계산기 — 한달 이자 얼마? ({year_str} 세후 실수령·쪼개기·ETF 비교) | 파킹맵</title>
   <meta name="description" content="{label} 을 파킹통장에 넣으면 세후 한달 이자는 약 {monthly_str} (연 {annual_str}, 실효 연 {eff_str}%)입니다. {date_dot} 최신 기준 최적 {len(best['items'])}개 통장 쪼개기 조합, 단일 통장 TOP 10, ISA 파킹형 ETF 비교를 확인하세요." />
-  <link rel="canonical" href="{page_url}" />
+  <link rel="canonical" href="{page_url}" />{prog_robots_meta}
   <meta property="og:type" content="article" />
   <meta property="og:title" content="{label} 파킹통장 한달 이자 {monthly_str} — 최적 쪼개기 &amp; ISA ETF 비교" />
   <meta property="og:description" content="세후 15.4% 반영 기준 {label} 최적 배분표와 단일 통장 TOP 10, 파킹형 ETF(ISA 절세) 수익률을 한눈에 비교합니다." />
@@ -607,9 +597,10 @@ def main() -> int:
 </html>
 """
         (CALC_DIR / f"{slug}.html").write_text(page_html, encoding="utf-8")
-        sitemap_entries.append(
-            f"  <url><loc>{page_url}</loc><lastmod>{date_ymd}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>"
-        )
+        if include_prog:
+            sitemap_entries.append(
+                f"  <url><loc>{page_url}</loc><lastmod>{date_ymd}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>"
+            )
 
     fx_path = ROOT / "data" / "fx.json"
     fx_dir = ROOT / "fx"
@@ -636,7 +627,7 @@ def main() -> int:
             one_mil_str = f"{round(one_mil):,}" if cur["unit"] >= 100 else f"{one_mil:,.2f}"
             unit_str = f'{cur["unit"]} {cur["code"]}'
             rate_fmt = f'{float(cur["krwPerUnit"]):,.2f}'
-            fx_url = f"{site_url}/fx/{slug}.html"
+            fx_url = f"{site_url}/fx/{slug}"
 
             f_rows = "\n".join(
                 f'            <tr><td class="num" style="font-weight:700;">{cur["symbol"]}{fv:,} {cur["code"]}</td>'
@@ -660,7 +651,7 @@ def main() -> int:
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title_kw} — 오늘 {sample_txt} 한국돈 얼마? ({date_dot}) | 파킹맵</title>
   <meta name="description" content="{date_dot} 기준 {unit_str} = {rate_fmt}원! {short_name}({cur['code']}) ↔ 한국돈(KRW) 금액별 빠른 환산표(100만원 = {cur['symbol']}{one_mil_str} {cur['code']})와 트래블카드 100%·은행 90% 우대 환전가를 확인하세요." />
-  <link rel="canonical" href="{fx_url}" />
+  <link rel="canonical" href="{fx_url}" />{prog_robots_meta}
   <meta property="og:type" content="article" />
   <meta property="og:title" content="{title_kw} ({unit_str} = {rate_fmt}원) — 빠른 환산표" />
   <meta property="og:description" content="{sample_txt} 실시간 원화 환산표와 환전 우대율별 실제 결제 금액 비교" />
@@ -790,9 +781,10 @@ def main() -> int:
 </html>
 """
             (fx_dir / f"{slug}.html").write_text(fx_html, encoding="utf-8")
-            sitemap_entries.append(
-                f"  <url><loc>{fx_url}</loc><lastmod>{date_ymd}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>"
-            )
+            if include_prog:
+                sitemap_entries.append(
+                    f"  <url><loc>{fx_url}</loc><lastmod>{date_ymd}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>"
+                )
 
     # 연봉별 실수령액 SEO 페이지 7종 (/pay/*.html) — statutory-rates.json 최신 시행일 요율 연동
     stat_path = ROOT / "data" / "statutory-rates.json"
@@ -942,7 +934,7 @@ def main() -> int:
                 for s, _a, _l, sh, _t in pay_specs
             )
 
-            pay_url = f"{site_url}/pay/{p_slug}.html"
+            pay_url = f"{site_url}/pay/{p_slug}"
             sal_deep_link = f"../salary.html?shared=1&amp;tab=salary&amp;sal={p_ann}&amp;nt=200000&amp;dep=1&amp;ch=0&amp;raise=5000000"
             ye_deep_link = f"../yearend-tax.html?shared=1&amp;sal={p_ann}&amp;dep=1&amp;ch=0&amp;cc={round(p_ann*0.2)}&amp;dc={round(p_ann*0.1)}&amp;mk=1500000&amp;ps=3000000&amp;irp=1000000&amp;rent=0&amp;hs=0&amp;hl=1&amp;ht=1"
 
@@ -955,7 +947,7 @@ def main() -> int:
   <meta name="description" content="{s_year}년 4대보험 요율(국민연금 {p_rate*100:.2f}%, 건강보험 {h_rate*100:.3f}%) 기준 {p_label} 월 실수령액은 {fmt_won(base_s['mNet'])}(비과세 식대 20만·부양가족 1명 기준)입니다. 공제 항목표, 부양가족별 실수령액, 이직 인상 체감액까지 확인하세요." />
   <meta name="keywords" content="{s_year} {p_label} 실수령액, 연봉 {p_short} 실수령액, 연봉 {p_short} 월급, {s_year} 연봉 실수령액표, 연봉 {p_short} 4대보험 세금" />
   <meta name="naver-site-verification" content="064c47869674754126b3f08c1fe7cc8d9f275c98" />
-  <link rel="canonical" href="{pay_url}" />
+  <link rel="canonical" href="{pay_url}" />{prog_robots_meta}
   <meta property="og:type" content="article" />
   <meta property="og:title" content="{s_year} {p_label} 실수령액: 월 {fmt_won(base_s['mNet'])} | 파킹맵" />
   <meta property="og:description" content="{s_year} 4대보험·소득세 반영 {p_label} 월 실수령액 {fmt_won(base_s['mNet'])}, 월 공제 {fmt_won(base_s['totDed'])}({base_s['dedPct']:.1f}%) 상세 분석" />
@@ -1135,9 +1127,10 @@ def main() -> int:
 </html>
 """
             (pay_dir / f"{p_slug}.html").write_text(pay_html, encoding="utf-8")
-            sitemap_entries.append(
-                f"  <url><loc>{pay_url}</loc><lastmod>{date_ymd}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>"
-            )
+            if include_prog:
+                sitemap_entries.append(
+                    f"  <url><loc>{pay_url}</loc><lastmod>{date_ymd}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>"
+                )
 
     guide_dir = ROOT / "guide"
     if guide_dir.exists():
@@ -1145,6 +1138,7 @@ def main() -> int:
         if g_idx.exists():
             txt = g_idx.read_text(encoding="utf-8")
             txt = re.sub(r'<link rel="canonical" href="[^"]+" />', f'<link rel="canonical" href="{site_url}/guide/" />', txt)
+            txt = re.sub(r'<meta property="og:url" content="[^"]+" />', f'<meta property="og:url" content="{site_url}/guide/" />', txt)
             g_idx.write_text(txt, encoding="utf-8")
             sitemap_entries.append(
                 f"  <url><loc>{site_url}/guide/</loc><lastmod>{date_ymd}</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>"
@@ -1152,9 +1146,10 @@ def main() -> int:
         for gf in sorted(guide_dir.glob("*.html")):
             if gf.name == "index.html":
                 continue
-            g_url = f"{site_url}/guide/{gf.name}"
+            g_url = f"{site_url}/guide/{gf.stem}"
             txt = gf.read_text(encoding="utf-8")
             txt = re.sub(r'<link rel="canonical" href="[^"]+" />', f'<link rel="canonical" href="{g_url}" />', txt)
+            txt = re.sub(r'<meta property="og:url" content="[^"]+" />', f'<meta property="og:url" content="{g_url}" />', txt)
             gf.write_text(txt, encoding="utf-8")
             sitemap_entries.append(
                 f"  <url><loc>{g_url}</loc><lastmod>{date_ymd}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>"
@@ -1163,11 +1158,13 @@ def main() -> int:
     for doc in ("about.html", "privacy.html", "terms.html"):
         doc_path = ROOT / doc
         if doc_path.exists():
+            doc_url = f"{site_url}/{doc_path.stem}"
             txt = doc_path.read_text(encoding="utf-8")
-            txt = re.sub(r'<link rel="canonical" href="[^"]+" />', f'<link rel="canonical" href="{site_url}/{doc}" />', txt)
+            txt = re.sub(r'<link rel="canonical" href="[^"]+" />', f'<link rel="canonical" href="{doc_url}" />', txt)
+            txt = re.sub(r'<meta property="og:url" content="[^"]+" />', f'<meta property="og:url" content="{doc_url}" />', txt)
             doc_path.write_text(txt, encoding="utf-8")
             sitemap_entries.append(
-                f"  <url><loc>{site_url}/{doc}</loc><lastmod>{date_ymd}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>"
+                f"  <url><loc>{doc_url}</loc><lastmod>{date_ymd}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>"
             )
 
     # 매년 1월 1일 자동 연도 갱신 (검색엔진용 정적 HTML: 저작권 연도 + 에버그린 계산기 제목/배지)
