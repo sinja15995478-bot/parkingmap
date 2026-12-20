@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "2026.12.11",
-    "updatedAt": "2026-12-20T08:52:16+09:00",
+    "updatedAt": "2026-12-20T17:06:22+09:00",
     "source": "naver-finance-etf-live",
     "disclaimer": "국내 상장 인기 월배당 ETF의 실시간 시세(현재가·NAV·순자산)와 참고 연 분배율 기준 모의 계산입니다. 주식·ETF는 실적배당형 상품으로 원금 손실이 발생할 수 있으며 예금자보호 대상이 아닙니다. 분배금률은 시장 상황에 따라 변동될 수 있으며 본 정보는 투자 권유가 아닙니다."
   },
@@ -19,7 +19,7 @@
       "threeMonthReturnPct": -2.11,
       "note": "미국 배당성장주 100종목 분산 투자, 매월 분배금 지급",
       "naverUrl": "https://finance.naver.com/item/main.naver?code=458730",
-      "lastScannedAt": "2026-12-20T08:52:16+09:00"
+      "lastScannedAt": "2026-12-20T17:06:22+09:00"
     },
     {
       "ticker": "446720",
@@ -34,7 +34,7 @@
       "threeMonthReturnPct": -2.15,
       "note": "국내 최초 월배당 미국배당다우존스 ETF",
       "naverUrl": "https://finance.naver.com/item/main.naver?code=446720",
-      "lastScannedAt": "2026-12-20T08:52:16+09:00"
+      "lastScannedAt": "2026-12-20T17:06:22+09:00"
     },
     {
       "ticker": "402970",
@@ -49,7 +49,7 @@
       "threeMonthReturnPct": -2.36,
       "note": "장기 배당성장 추구 미국배당다우존스 추종",
       "naverUrl": "https://finance.naver.com/item/main.naver?code=402970",
-      "lastScannedAt": "2026-12-20T08:52:16+09:00"
+      "lastScannedAt": "2026-12-20T17:06:22+09:00"
     },
     {
       "ticker": "489250",
@@ -64,7 +64,7 @@
       "threeMonthReturnPct": -2.08,
       "note": "매월 중순 분배금 지급으로 월초 상품과 조합 가능",
       "naverUrl": "https://finance.naver.com/item/main.naver?code=489250",
-      "lastScannedAt": "2026-12-20T08:52:16+09:00"
+      "lastScannedAt": "2026-12-20T17:06:22+09:00"
     },
     {
       "ticker": "161510",
@@ -79,7 +79,7 @@
       "threeMonthReturnPct": -14.99,
       "note": "국내 대표 고배당주 30종목, 월배당 지급",
       "naverUrl": "https://finance.naver.com/item/main.naver?code=161510",
-      "lastScannedAt": "2026-12-20T08:52:16+09:00"
+      "lastScannedAt": "2026-12-20T17:06:22+09:00"
     },
     {
       "ticker": "441640",
@@ -94,7 +94,7 @@
       "threeMonthReturnPct": -9.27,
       "note": "탄력적 커버드콜 전략으로 주가 참여와 높은 분배율 균형 추구",
       "naverUrl": "https://finance.naver.com/item/main.naver?code=441640",
-      "lastScannedAt": "2026-12-20T08:52:16+09:00"
+      "lastScannedAt": "2026-12-20T17:06:22+09:00"
     },
     {
       "ticker": "458760",
@@ -109,7 +109,7 @@
       "threeMonthReturnPct": -1.78,
       "note": "연 10% 수준 목표 프리미엄 분배금 추구 (상승장 일부 제한)",
       "naverUrl": "https://finance.naver.com/item/main.naver?code=458760",
-      "lastScannedAt": "2026-12-20T08:52:16+09:00"
+      "lastScannedAt": "2026-12-20T17:06:22+09:00"
     },
     {
       "ticker": "498400",
@@ -124,7 +124,7 @@
       "threeMonthReturnPct": -26.52,
       "note": "국내 장내옵션 프리미엄 비과세 특성, 변동성·원금하락 유의",
       "naverUrl": "https://finance.naver.com/item/main.naver?code=498400",
-      "lastScannedAt": "2026-12-20T08:52:16+09:00"
+      "lastScannedAt": "2026-12-20T17:06:22+09:00"
     },
     {
       "ticker": "498410",
@@ -139,7 +139,7 @@
       "threeMonthReturnPct": -17.6,
       "note": "국내 금융 고배당주 + 위클리 옵션 프리미엄 조합",
       "naverUrl": "https://finance.naver.com/item/main.naver?code=498410",
-      "lastScannedAt": "2026-12-20T08:52:16+09:00"
+      "lastScannedAt": "2026-12-20T17:06:22+09:00"
     },
     {
       "ticker": "329200",
@@ -154,7 +154,7 @@
       "threeMonthReturnPct": -7.7,
       "note": "맥쿼리인프라 및 국내 상장 리츠 분산 월배당",
       "naverUrl": "https://finance.naver.com/item/main.naver?code=329200",
-      "lastScannedAt": "2026-12-20T08:52:16+09:00"
+      "lastScannedAt": "2026-12-20T17:06:22+09:00"
     },
     {
       "ticker": "490600",
@@ -169,7 +169,7 @@
       "threeMonthReturnPct": -3.31,
       "note": "매일 고정 비중 콜옵션 매도로 고분배율 추구",
       "naverUrl": "https://finance.naver.com/item/main.naver?code=490600",
-      "lastScannedAt": "2026-12-20T08:52:16+09:00"
+      "lastScannedAt": "2026-12-20T17:06:22+09:00"
     },
     {
       "ticker": "251600",
@@ -184,7 +184,7 @@
       "threeMonthReturnPct": -6.62,
       "note": "퇴직연금(DC/IRP) 안전자산 30% 한도 내 편입 가능",
       "naverUrl": "https://finance.naver.com/item/main.naver?code=251600",
-      "lastScannedAt": "2026-12-20T08:52:16+09:00"
+      "lastScannedAt": "2026-12-20T17:06:22+09:00"
     }
   ],
   "usEtfs": [
@@ -201,7 +201,7 @@
       "note": "미국 10년 연속 배당성장 우량주 100종목 (한국판: TIGER/SOL 미국배당다우존스)",
       "yahooUrl": "https://finance.yahoo.com/quote/SCHD",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-20T08:52:16+09:00"
+      "lastScannedAt": "2026-12-20T17:06:22+09:00"
     },
     {
       "ticker": "JEPI",
@@ -216,7 +216,7 @@
       "note": "S&P500 저변동성 주식 + ELN 커버드콜 매월 배당",
       "yahooUrl": "https://finance.yahoo.com/quote/JEPI",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-20T08:52:16+09:00"
+      "lastScannedAt": "2026-12-20T17:06:22+09:00"
     },
     {
       "ticker": "JEPQ",
@@ -231,7 +231,7 @@
       "note": "나스닥100 빅테크 + 커버드콜 초고배당 (변동성·원금하락 유의)",
       "yahooUrl": "https://finance.yahoo.com/quote/JEPQ",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-20T08:52:16+09:00"
+      "lastScannedAt": "2026-12-20T17:06:22+09:00"
     },
     {
       "ticker": "O",
@@ -246,7 +246,7 @@
       "note": "650개월 이상 연속 월배당 지급 미국 대표 상업용 리츠",
       "yahooUrl": "https://finance.yahoo.com/quote/O",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-20T08:52:16+09:00"
+      "lastScannedAt": "2026-12-20T17:06:22+09:00"
     },
     {
       "ticker": "DIVO",
@@ -261,7 +261,7 @@
       "note": "우량 배당주 선별 + 탄력적 개별종목 콜옵션 매도",
       "yahooUrl": "https://finance.yahoo.com/quote/DIVO",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-20T08:52:16+09:00"
+      "lastScannedAt": "2026-12-20T17:06:22+09:00"
     },
     {
       "ticker": "MAIN",
@@ -276,7 +276,7 @@
       "note": "미국 중견기업 투자 BDC, 정기 월배당 + 특별배당 지급",
       "yahooUrl": "https://finance.yahoo.com/quote/MAIN",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-20T08:52:16+09:00"
+      "lastScannedAt": "2026-12-20T17:06:22+09:00"
     },
     {
       "ticker": "VYM",
@@ -291,7 +291,7 @@
       "note": "미국 500여 개 대형 고배당주 초저보수(0.06%) 분산 투자",
       "yahooUrl": "https://finance.yahoo.com/quote/VYM",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-20T08:52:16+09:00"
+      "lastScannedAt": "2026-12-20T17:06:22+09:00"
     },
     {
       "ticker": "SPYD",
@@ -306,7 +306,7 @@
       "note": "S&P500 내 배당수익률 상위 80종목 동일가중 투자",
       "yahooUrl": "https://finance.yahoo.com/quote/SPYD",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-20T08:52:16+09:00"
+      "lastScannedAt": "2026-12-20T17:06:22+09:00"
     },
     {
       "ticker": "SPYI",
@@ -321,7 +321,7 @@
       "note": "S&P500 지수 옵션 전략으로 높은 월 분배율 추구",
       "yahooUrl": "https://finance.yahoo.com/quote/SPYI",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-20T08:52:16+09:00"
+      "lastScannedAt": "2026-12-20T17:06:22+09:00"
     },
     {
       "ticker": "TLTW",
@@ -336,7 +336,7 @@
       "note": "미국 20년+ 장기국채(TLT) 커버드콜 월배당 (금리 변동 주의)",
       "yahooUrl": "https://finance.yahoo.com/quote/TLTW",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-20T08:52:16+09:00"
+      "lastScannedAt": "2026-12-20T17:06:22+09:00"
     }
   ]
 }
