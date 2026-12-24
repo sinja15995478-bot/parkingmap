@@ -218,7 +218,19 @@ def scan_naver_etfs(etf_data: Dict[str, Any], sources: Dict[str, Any], apply_cha
     cfg = sources.get("naverEtfApi", {})
     if not cfg.get("enabled"):
         return 0
-    payload = json.loads(http_get_text(cfg["endpoint"], timeout=12))
+    payload = None
+    for attempt in range(2):
+        try:
+            payload = json.loads(http_get_text(cfg["endpoint"], timeout=15))
+            break
+        except Exception as exc:  # noqa: BLE001
+            if attempt == 0:
+                time.sleep(3)
+            else:
+                print(f"[WARN] 네이버 ETF API 조회 실패(기존 데이터 유지): {exc}", file=sys.stderr)
+                return 0
+    if not isinstance(payload, dict):
+        return 0
     existing_by_code = {e["ticker"]: e for e in etf_data.get("etfs", [])}
     issuer_map = {
         "KODEX": "삼성자산운용", "TIGER": "미래에셋자산운용", "RISE": "KB자산운용",
@@ -233,44 +245,55 @@ def scan_naver_etfs(etf_data: Dict[str, Any], sources: Dict[str, Any], apply_cha
     discovered: List[Dict[str, Any]] = []
     updated = 0
     for row in payload.get("result", {}).get("etfItemList", []):
-        code = row.get("itemcode", "")
-        nm = str(row.get("itemname", ""))
-        aum = int(row.get("marketSum") or 0)
-        r3m = float(row.get("threeMonthEarnRate") or 0)
-        is_match = bool(inc_re.search(nm)) and not bool(exc_re.search(nm)) and aum >= 500 and 0.2 < r3m < 2.0
-        if not is_match and code not in existing_by_code:
+        try:
+            code = row.get("itemcode", "")
+            nm = str(row.get("itemname", ""))
+            aum = int(row.get("marketSum") or 0)
+            r3m = float(row.get("threeMonthEarnRate") or 0)
+            now_val_raw = row.get("nowVal")
+            nav_raw = row.get("nav")
+            if now_val_raw is None or nav_raw is None:
+                if code in existing_by_code:
+                    discovered.append(existing_by_code[code])
+                continue
+            now_val = int(now_val_raw)
+            nav_val = float(nav_raw)
+            is_match = bool(inc_re.search(nm)) and not bool(exc_re.search(nm)) and aum >= 500 and 0.2 < r3m < 2.0
+            if not is_match and code not in existing_by_code:
+                continue
+            ann = round(((1.0 + r3m / 100.0) ** 4 - 1.0) * 100.0, 2)
+            if code in existing_by_code:
+                etf = existing_by_code[code]
+                if apply_changes:
+                    etf["name"] = nm
+                    etf["nowVal"] = now_val
+                    etf["nav"] = nav_val
+                    etf["aumEok"] = aum
+                    etf["threeMonthReturnPct"] = round(r3m, 4)
+                    etf["annualizedYieldPct"] = ann
+                    etf["scanMode"] = "live"
+                    etf["lastScannedAt"] = now_iso
+                discovered.append(etf)
+            else:
+                prefix = nm.split()[0] if nm.split() else ""
+                issuer = issuer_map.get(prefix, prefix)
+                etype, elabel, dter, rnote = "mmf", "머니마켓", 0.05, "초단기 국공채·CP·전단채 분산 운용 파킹형 ETF"
+                if "KOFR" in nm:
+                    etype, elabel, dter, rnote = "kofr", "KOFR", 0.03, "한국 무위험지표금리(KOFR) 익일물 매일 복리 추종"
+                elif "CD금리" in nm or "CD1년" in nm:
+                    etype, elabel, dter, rnote = "cd", "CD금리", 0.03, "양도성예금증서(CD) 금리 매일 복리 추종"
+                elif "초단기" in nm or "통안채" in nm:
+                    etype, elabel, dter, rnote = "short_bond", "초단기채", 0.05, "단기 통안채·초단기 우량채권 중심 파킹형 ETF"
+                discovered.append({
+                    "ticker": code, "name": nm, "issuer": issuer, "type": etype, "typeLabel": elabel,
+                    "ter": dter, "nowVal": now_val, "nav": nav_val, "aumEok": aum,
+                    "threeMonthReturnPct": round(r3m, 4), "annualizedYieldPct": ann, "riskNote": rnote,
+                    "officialUrl": f"https://finance.naver.com/item/main.naver?code={code}",
+                    "scanMode": "live", "lastScannedAt": now_iso,
+                })
+            updated += 1
+        except Exception:  # noqa: BLE001
             continue
-        ann = round(((1.0 + r3m / 100.0) ** 4 - 1.0) * 100.0, 2)
-        if code in existing_by_code:
-            etf = existing_by_code[code]
-            if apply_changes:
-                etf["name"] = nm
-                etf["nowVal"] = int(row["nowVal"])
-                etf["nav"] = float(row["nav"])
-                etf["aumEok"] = aum
-                etf["threeMonthReturnPct"] = round(r3m, 4)
-                etf["annualizedYieldPct"] = ann
-                etf["scanMode"] = "live"
-                etf["lastScannedAt"] = now_iso
-            discovered.append(etf)
-        else:
-            prefix = nm.split()[0] if nm.split() else ""
-            issuer = issuer_map.get(prefix, prefix)
-            etype, elabel, dter, rnote = "mmf", "머니마켓", 0.05, "초단기 국공채·CP·전단채 분산 운용 파킹형 ETF"
-            if "KOFR" in nm:
-                etype, elabel, dter, rnote = "kofr", "KOFR", 0.03, "한국 무위험지표금리(KOFR) 익일물 매일 복리 추종"
-            elif "CD금리" in nm or "CD1년" in nm:
-                etype, elabel, dter, rnote = "cd", "CD금리", 0.03, "양도성예금증서(CD) 금리 매일 복리 추종"
-            elif "초단기" in nm or "통안채" in nm:
-                etype, elabel, dter, rnote = "short_bond", "초단기채", 0.05, "단기 통안채·초단기 우량채권 중심 파킹형 ETF"
-            discovered.append({
-                "ticker": code, "name": nm, "issuer": issuer, "type": etype, "typeLabel": elabel,
-                "ter": dter, "nowVal": int(row["nowVal"]), "nav": float(row["nav"]), "aumEok": aum,
-                "threeMonthReturnPct": round(r3m, 4), "annualizedYieldPct": ann, "riskNote": rnote,
-                "officialUrl": f"https://finance.naver.com/item/main.naver?code={code}",
-                "scanMode": "live", "lastScannedAt": now_iso,
-            })
-        updated += 1
 
     if apply_changes and discovered:
         discovered.sort(key=lambda x: x.get("aumEok", 0), reverse=True)
@@ -282,7 +305,7 @@ def scan_naver_etfs(etf_data: Dict[str, Any], sources: Dict[str, Any], apply_cha
         div_updated = 0
         for detf in div_data["etfs"]:
             row = row_by_code.get(detf.get("ticker", ""))
-            if row:
+            if row and row.get("nowVal") is not None and row.get("nav") is not None:
                 if apply_changes:
                     detf["name"] = str(row.get("itemname", detf["name"]))
                     detf["nowVal"] = int(row["nowVal"])

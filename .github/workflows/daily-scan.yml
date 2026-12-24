@@ -34,10 +34,11 @@ jobs:
         run: |
           git config user.name "parkingmap-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/products.json data/etfs.json data/deposits.json data/fx.json data/dividends.json data/products-bundle.js scanner/last-scan-report.json calc/ fx/ guide/ sitemap.xml robots.txt index.html about.html privacy.html terms.html deposit.html loan.html exchange.html car-insurance.html salary.html realestate.html dividend.html
+          git add data/products.json data/etfs.json data/deposits.json data/fx.json data/dividends.json data/products-bundle.js scanner/last-scan-report.json calc/ fx/ pay/ guide/ sitemap.xml robots.txt index.html daily-interest.html about.html privacy.html terms.html deposit.html loan.html exchange.html car-insurance.html salary.html yearend-tax.html realestate.html dividend.html
           if git diff --cached --quiet; then
             echo "No rate changes detected."
           else
             git commit -m "chore(rates): daily automated parking rate scan"
+            git pull --rebase origin main || true
             git push
           fi
