@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-25T09:00:08+09:00",
+    "updatedAt": "2026-12-25T17:24:20+09:00",
     "source": "naver-finance-etf-api",
     "note": "네이버 금융 실시간 ETF API의 3개월 기준가(NAV) 수익률을 연 복리 환산한 참고 수치입니다. ETF 기준가 수익률에는 운용 총보수(TER)가 이미 차감 반영되어 있으며, 실제 수익은 시장 금리 변동에 따라 달라집니다.",
     "isaTaxFreeNormal": 2000000,
@@ -23,7 +23,7 @@
       "riskNote": "초단기 국공채·CP·전단채 분산 운용 (국내 최대 머니마켓 ETF)",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=488770",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "459580",
@@ -40,7 +40,7 @@
       "riskNote": "CD 91일물 금리를 매일 복리 반영 · 초대형 유동성 (주당 단가 약 107만 원)",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=459580",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "0043B0",
@@ -57,7 +57,7 @@
       "riskNote": "저보수 액티브 초단기채·CP 포트폴리오로 CD/KOFR 대비 초과수익 추구",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=0043B0",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "423160",
@@ -74,7 +74,7 @@
       "riskNote": "한국 무위험지표금리(국채·통안증권 익일물 RP) 추종 · 초저변동성",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=423160",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "357870",
@@ -91,7 +91,7 @@
       "riskNote": "CD 91일물 추종 · 1주 약 5.8만 원으로 소액 분할 매수에 유리",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=357870",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "455890",
@@ -108,7 +108,7 @@
       "riskNote": "국내 1세대 머니마켓 액티브 ETF, 유동성 우수",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=455890",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "481050",
@@ -125,7 +125,7 @@
       "riskNote": "양도성예금증서(CD) 금리 매일 복리 추종",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=481050",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "449170",
@@ -142,7 +142,7 @@
       "riskNote": "KOFR 익일물 금리 매일 복리 반영 · 총보수 연 0.03%",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=449170",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "477080",
@@ -159,7 +159,7 @@
       "riskNote": "CD 91일물 금리 추종 · 1주 약 10.8만 원",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=477080",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "157450",
@@ -176,7 +176,7 @@
       "riskNote": "단기 통안채·초단기 우량채권 중심 파킹형 ETF",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=157450",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "487340",
@@ -193,7 +193,7 @@
       "riskNote": "단기채·CP 적극 편입으로 높은 단기 수익률 추구",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=487340",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "475630",
@@ -210,7 +210,7 @@
       "riskNote": "양도성예금증서(CD) 금리 매일 복리 추종",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=475630",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "477050",
@@ -227,7 +227,7 @@
       "riskNote": "초단기 국공채·CP·전단채 분산 운용 파킹형 ETF",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=477050",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "469830",
@@ -244,7 +244,7 @@
       "riskNote": "단기 통안채·초단기 우량채권 중심 파킹형 ETF",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=469830",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "479520",
@@ -261,7 +261,7 @@
       "riskNote": "한국 무위험지표금리(KOFR) 익일물 매일 복리 추종",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=479520",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "479080",
@@ -278,7 +278,7 @@
       "riskNote": "초단기 국공채·CP·전단채 분산 운용 파킹형 ETF",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=479080",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "0232A0",
@@ -295,7 +295,7 @@
       "riskNote": "초단기 국공채·CP·전단채 분산 운용 파킹형 ETF",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=0232A0",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "499660",
@@ -312,7 +312,7 @@
       "riskNote": "양도성예금증서(CD) 금리 매일 복리 추종",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=499660",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "497880",
@@ -329,7 +329,7 @@
       "riskNote": "양도성예금증서(CD) 금리 매일 복리 추종",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=497880",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "190620",
@@ -346,7 +346,7 @@
       "riskNote": "단기 통안채·초단기 우량채권 중심 파킹형 ETF",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=190620",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "476450",
@@ -363,7 +363,7 @@
       "riskNote": "초단기 국공채·CP·전단채 분산 운용 파킹형 ETF",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=476450",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "196230",
@@ -380,7 +380,7 @@
       "riskNote": "단기 통안채·초단기 우량채권 중심 파킹형 ETF",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=196230",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "458210",
@@ -397,7 +397,7 @@
       "riskNote": "양도성예금증서(CD) 금리 매일 복리 추종",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=458210",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "486830",
@@ -414,7 +414,7 @@
       "riskNote": "초단기 국공채·CP·전단채 분산 운용 파킹형 ETF",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=486830",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "0221V0",
@@ -431,7 +431,7 @@
       "riskNote": "단기 통안채·초단기 우량채권 중심 파킹형 ETF",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=0221V0",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "491230",
@@ -448,7 +448,7 @@
       "riskNote": "초단기 국공채·CP·전단채 분산 운용 파킹형 ETF",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=491230",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "484890",
@@ -465,7 +465,7 @@
       "riskNote": "초단기 국공채·CP·전단채 분산 운용 파킹형 ETF",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=484890",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "491610",
@@ -482,7 +482,7 @@
       "riskNote": "양도성예금증서(CD) 금리 매일 복리 추종",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=491610",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "458030",
@@ -499,7 +499,7 @@
       "riskNote": "초단기 국공채·CP·전단채 분산 운용 파킹형 ETF",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=458030",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "0113P0",
@@ -516,7 +516,7 @@
       "riskNote": "초단기 국공채·CP·전단채 분산 운용 파킹형 ETF",
       "officialUrl": "https://finance.naver.com/item/main.naver?code=0113P0",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     }
   ],
   "usEtfs": [
@@ -534,7 +534,7 @@
       "riskNote": "미국 초단기 국채 달러 파킹 대표 1위, 환율 변동(환차손익) 영향",
       "officialUrl": "https://finance.yahoo.com/quote/SGOV",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "BIL",
@@ -550,7 +550,7 @@
       "riskNote": "초대형 유동성 미국 단기 국채 ETF, 환율 변동 영향",
       "officialUrl": "https://finance.yahoo.com/quote/BIL",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "SHV",
@@ -566,7 +566,7 @@
       "riskNote": "만기 1년 이하 미 재무부 채권 분산 투자",
       "officialUrl": "https://finance.yahoo.com/quote/SHV",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "USFR",
@@ -582,7 +582,7 @@
       "riskNote": "미국 2년물 변동금리 국채(FRN) 투자로 금리 민감도 최소화",
       "officialUrl": "https://finance.yahoo.com/quote/USFR",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "TBIL",
@@ -598,7 +598,7 @@
       "riskNote": "최신 발행 3개월 만기 미 국채 단일 롤오버",
       "officialUrl": "https://finance.yahoo.com/quote/TBIL",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     },
     {
       "ticker": "TFLO",
@@ -614,7 +614,7 @@
       "riskNote": "BlackRock 운용 미국 변동금리 국채 월배당 ETF",
       "officialUrl": "https://finance.yahoo.com/quote/TFLO",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-25T09:00:08+09:00"
+      "lastScannedAt": "2026-12-25T17:24:20+09:00"
     }
   ]
 }
