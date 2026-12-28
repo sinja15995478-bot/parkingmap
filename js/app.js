@@ -276,7 +276,7 @@
         <div class="vs-card highlight">
           <div class="vs-card-eyebrow">
             <span>🇺🇸 미국 달러 파킹 1위 (${escapeHtml(topUs.ticker)})</span>
-            <span class="badge badge-live">실시간 TTM ${topUs.ttmYieldPct.toFixed(2)}%</span>
+            <span class="badge badge-live">자동 수집 TTM ${topUs.ttmYieldPct.toFixed(2)}%</span>
           </div>
           <div class="vs-card-name">배당 세후 연 $${topUsCalc.annualDivUsdNet.toFixed(1)} · 손익분기 환율 ${breakEvenFx.toLocaleString('ko-KR')}원</div>
           <div class="vs-card-annual num" style="color:${topUsCalc.totalNetProfitKrw >= 0 ? 'var(--brand)' : 'var(--accent-red)'};">
@@ -298,7 +298,7 @@
           <td>
             <div style="font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <span>${escapeHtml(u.koName)}</span>
-              <span class="badge badge-live">실시간</span>
+              <span class="badge badge-live">자동 수집</span>
             </div>
             <div style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(u.name)} · ${escapeHtml(u.riskNote)}</div>
           </td>
@@ -330,7 +330,7 @@
     const p = promos[0];
     dom.livePromoTicker.style.display = 'flex';
     dom.livePromoTicker.innerHTML = `
-      <span class="promo-tag">실시간 특판 감지</span>
+      <span class="promo-tag">특판 정보 ${escapeHtml((p.scannedAt || '').slice(0, 10))}</span>
       <strong>${escapeHtml(p.title)}</strong>
       <span class="num" style="color:var(--brand);font-weight:800;">${escapeHtml(p.rateText)}</span>
       <span style="color:var(--text-secondary);font-size:0.8rem;">${escapeHtml(p.description || '')}</span>
@@ -377,7 +377,7 @@
       <div class="vs-card">
         <div class="vs-card-eyebrow">
           <span>📈 파킹형 ETF 1위 · 일반계좌</span>
-          <span class="badge badge-live">실시간</span>
+          <span class="badge badge-live">자동 수집</span>
         </div>
         <div class="vs-card-name">${escapeHtml(topEtf.name)} (연 ${topEtf.annualizedYieldPct.toFixed(2)}%)</div>
         <div class="vs-card-annual num">연 ${E.formatWon(etfGen.annualNet)}</div>
@@ -413,7 +413,7 @@
     });
 
     if (state.etfMeta && state.etfMeta.updatedAt) {
-      dom.etfTableSubtitle.textContent = `네이버 금융 실시간 API 스캔 (${state.etfMeta.updatedAt.slice(0, 16).replace('T', ' ')}) · ${accountLabel} 기준 · 총보수(TER)는 기준가 수익률에 이미 반영되어 있습니다.`;
+      dom.etfTableSubtitle.textContent = `네이버 금융 API 스캔 (${state.etfMeta.updatedAt.slice(0, 16).replace('T', ' ')}) · ${accountLabel} 기준 · 총보수(TER)는 기준가 수익률에 이미 반영되어 있습니다.`;
     }
 
     const isMobileEtf = window.innerWidth <= 768;
@@ -450,7 +450,7 @@
             <td>
               <div style="font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                 <span>${escapeHtml(e.name)}</span>
-                <span class="badge badge-live">실시간</span>
+                <span class="badge badge-live">자동 수집</span>
               </div>
               <div style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(e.ticker)} · ${escapeHtml(e.issuer)} · ${escapeHtml(e.riskNote)}</div>
             </td>
@@ -511,7 +511,7 @@
     if (res.unallocated > 0) {
       banners.push({
         type: 'danger',
-        text: `예금자보호 1억 원 분산 또는 통장 한도 제한으로 ${E.formatKoreanAmount(res.unallocated)}이 미배정되었습니다. '최대 쪼갤 통장 수'를 늘리거나 한도 옵션을 조정해 보세요.`
+        text: `예금자보호 1억 원 분산 또는 통장 한도 제한으로 ${E.formatKoreanAmount(res.unallocated)}이 미배정되었습니다. 배정 가능한 원금을 우선하고, 같은 금액이면 세후 이자가 큰 조합을 선택합니다. '최대 쪼갤 통장 수'를 늘리거나 한도 옵션을 조정해 보세요.`
       });
     }
     if (res.comprehensiveTaxWarning) {
@@ -525,7 +525,7 @@
       const names = overLimitInsts.map((i) => i.bank).join(', ');
       banners.push({
         type: 'warn',
-        text: `${names}의 원금+예상 이자 합산액이 예금자보호 한도(${E.formatKoreanAmount(protectionLimit)})를 소폭 초과합니다. 안전을 위해 원금을 9,700만 원 이하로 조절하는 것을 권장합니다.`
+        text: `${names}의 원금+예상 이자 합산액이 예금자보호 한도(${E.formatKoreanAmount(protectionLimit)})를 초과합니다. 원금을 줄이거나 다른 금융사로 분산해 보세요.`
       });
     }
     if (res.cmaIncluded) {
@@ -581,7 +581,7 @@
                   <div class="alloc-name">
                     <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${color};"></span>
                     <span>${escapeHtml(p.bank)} ${escapeHtml(p.name)}</span>
-                    ${p.scanMode === 'live' ? '<span class="badge badge-live">실시간</span>' : ''}
+                    ${p.lastScannedAt ? '<span class="badge badge-live">수집 ' + escapeHtml(p.lastScannedAt.slice(0, 10)) + '</span>' : '공시 확인 필요'}
                     ${p.depositProtected ? '<span class="badge badge-protected">예금자보호</span>' : '<span class="badge badge-cma">CMA</span>'}
                     ${p.dailyCompound ? '<span class="badge badge-daily">일복리</span>' : ''}
                   </div>
@@ -622,7 +622,7 @@
           ? '예금자보호 미적용 (증권사 운용)'
           : inst.exceedsLimit
             ? `원리금 합산 ${E.formatKoreanAmount(inst.totalWithInterest)} (1억 초과 주의)`
-            : `원리금 합산 ${E.formatKoreanAmount(inst.totalWithInterest)} / 1억 안전`;
+            : `원리금 합산 ${E.formatKoreanAmount(inst.totalWithInterest)} / 예상 한도 이내`;
 
         return `
           <div class="prot-item">
@@ -795,7 +795,7 @@
             <td>
               <div style="display:flex;gap:4px;flex-wrap:wrap;">
                 <span class="badge ${p.depositProtected ? 'badge-protected' : 'badge-cma'}">${escapeHtml(p.categoryLabel)}</span>
-                ${p.scanMode === 'live' ? '<span class="badge badge-live">실시간</span>' : ''}
+                ${p.lastScannedAt ? '<span class="badge badge-live">수집 ' + escapeHtml(p.lastScannedAt.slice(0, 10)) + '</span>' : '공시 확인 필요'}
                 ${p.noConditionBase ? '<span class="badge badge-nocond">조건없음</span>' : ''}
                 ${p.dailyCompound ? '<span class="badge badge-daily">일복리</span>' : ''}
               </div>
@@ -1216,9 +1216,9 @@
       }
 
       const updatedDate = (productsData.meta.updatedAt || '').slice(0, 10).replace(/-/g, '.');
-      dom.freshnessText.textContent = `${updatedDate} 스캔 · 통장 ${state.products.length} · ETF ${state.etfs.length}`;
+      dom.freshnessText.textContent = `${updatedDate} 일부 상품 수집 · 통장 ${state.products.length} · ETF ${state.etfs.length}`;
       dom.metaProductCount.textContent = `통장 ${state.products.length} · ETF ${state.etfs.length}`;
-      dom.footerUpdatedAt.textContent = `데이터 기준일: ${productsData.meta.updatedAt || productsData.meta.version}`;
+      dom.footerUpdatedAt.textContent = `은행 자동 수집 최근 성공 시각(상품별 상이): ${productsData.meta.updatedAt || productsData.meta.version}`;
       if (dom.tabBankCount) dom.tabBankCount.textContent = String(state.products.length);
       if (dom.tabEtfCount) dom.tabEtfCount.textContent = String(state.etfs.length);
       const etfAllBtn = document.getElementById('etfAllCountBtn');

@@ -101,7 +101,22 @@ def allocate_subset(subset: Tuple[Dict[str, Any], ...], total_amt: float, tax_ra
             cur = alloc[p["id"]]
             acct_cap = max(0.0, float(p["maxDepositLimit"]) - cur) if p.get("maxDepositLimit") is not None else math.inf
             inst_cap = max(0.0, prot_limit - inst_used[p["institutionId"]]) if p.get("depositProtected") else math.inf
-            cap_left = min(acct_cap, inst_cap)
+            cap_left = min(rem, acct_cap, inst_cap)
+            if p.get("depositProtected"):
+                # Charge only incremental interest when filling a second tier.
+                prior = calc_account_yield(p, cur, tax_rate)["annualGross"]
+                budget = inst_cap + prior
+                def fits(extra):
+                    return extra + calc_account_yield(p, cur + extra, tax_rate)["annualGross"] <= budget
+                if not fits(cap_left):
+                    lo, hi = 0, int(cap_left)
+                    while lo < hi:
+                        mid = (lo + hi + 1) // 2
+                        if fits(mid):
+                            lo = mid
+                        else:
+                            hi = mid - 1
+                    cap_left = lo
             if cap_left <= 0.5:
                 continue
             tiers = p["maxTiers"]
@@ -126,7 +141,11 @@ def allocate_subset(subset: Tuple[Dict[str, Any], ...], total_amt: float, tax_ra
         if best_p is None:
             break
         alloc[best_p["id"]] += best_amt
-        inst_used[best_p["institutionId"]] += best_amt
+        if best_p.get("depositProtected"):
+            end = alloc[best_p["id"]]
+            delta = (calc_account_yield(best_p, end, tax_rate)["annualGross"]
+                     - calc_account_yield(best_p, end - best_amt, tax_rate)["annualGross"])
+            inst_used[best_p["institutionId"]] += best_amt + delta
         rem -= best_amt
 
     items = []
@@ -279,7 +298,7 @@ def bracket_guide(amt: int) -> str:
     if amt <= 50_000_000:
         return "5,000만 원은 2025년 9월 예금자보호 한도 상향(1억 원) 덕분에 단일 은행·저축은행에 전액 넣어도 안전하게 보호되는 구간입니다. 웰컴 직장인사랑(5,000만 원 한도)이나 애큐온·다올·OK파킹플렉스 분산 조합, 그리고 연 세후 수익을 극대화할 수 있는 ISA 파킹형 ETF를 함께 비교해 선택하세요."
     if amt <= 100_000_000:
-        return "1억 원은 2025년 9월 1일부터 상향된 예금자보호 한도(금융사별 원리금 1억 원)의 딱 경계선입니다. 한 금융사에 정확히 1억 원을 넣으면 발생하는 이자만큼 보호 한도를 소폭 초과할 수 있으므로, 안전을 최우선으로 둔다면 2~4개 금융사로 분산하거나 원금을 9,700만 원 이하로 조절하는 것이 정석입니다. 또한 ISA 일반형(200만 비과세 + 초과 9.9%) 또는 서민형(400만 비과세) 활용 시 세금 절감액이 연 40만~60만 원에 달합니다."
+        return "원금 1억 원을 한 금융사에 넣으면 예상 이자만큼 한도를 넘어갈 수 있습니다. 이 계산은 1년 예상 세전 이자를 포함합니다. 기존 예금과 실제 보호 대상 이자는 별도로 확인하세요."
     if amt <= 200_000_000:
         return "2억 원 이상 목돈은 반드시 2개 이상의 은행·저축은행으로 1억 원씩 분산해 예금자보호를 지키는 것이 핵심입니다. 한도 제한이 없는 초대형 IB 발행어음형 CMA나 케이뱅크 플러스박스(5천만 원 초과 연 2.50%·한도 무제한), 그리고 파킹형 ETF(머니마켓액티브·CD금리)를 병행해 유동성과 세후 수익률을 동시에 관리하세요."
     return "3억 원 이상 고액 자금은 금융사별 예금자보호 1억 원 분산은 물론, 연간 세전 금융소득(이자+배당)이 2,000만 원에 근접하는지(금융소득종합과세 기준)도 함께 점검해야 합니다. 1금융권 고액 한도 상품(SC제일 Hi통장·케이뱅크 플러스박스), 발행어음형 CMA, 중개형 ISA 파킹형 ETF를 목적별로 분산 배치하는 전략을 권장합니다."
@@ -302,7 +321,7 @@ def main() -> int:
 
     top_etf = max(etf_data["etfs"], key=lambda e: float(e["annualizedYieldPct"]))
     sitemap_entries = [
-        f"  <url><loc>{site_url}/</loc><lastmod>{date_ymd}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>"
+        f"  <url><loc>{site_url}/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>"
     ]
     root_calcs = [
         ("daily-interest.html", "weekly"),
@@ -326,7 +345,7 @@ def main() -> int:
             if upd != txt:
                 fpath.write_text(upd, encoding="utf-8")
             sitemap_entries.append(
-                f"  <url><loc>{clean_url}</loc><lastmod>{date_ymd}</lastmod><changefreq>{freq}</changefreq><priority>0.95</priority></url>"
+                f"  <url><loc>{clean_url}</loc><changefreq>{freq}</changefreq><priority>0.95</priority></url>"
             )
 
     for item in cfg["amounts"]:
@@ -366,7 +385,7 @@ def main() -> int:
             p = al["product"]
             pct = round((al["amount"] / best["totalAllocated"]) * 100, 1) if best["totalAllocated"] > 0 else 0
             prot_badge = '<span class="badge badge-protected">예금자보호</span>' if p.get("depositProtected") else '<span class="badge badge-cma">CMA</span>'
-            live_badge = ' <span class="badge badge-live">실시간</span>' if p.get("scanMode") == "live" else ""
+            live_badge = ' <span class="badge badge-live">자동 수집</span>' if p.get("scanMode") == "live" else ""
             split_rows.append(
                 f'            <tr><td><span class="rank-num top3 num">{idx}</span></td>'
                 f'<td><strong>{esc(p["bank"])} {esc(p["name"])}</strong> {prot_badge}{live_badge}<div class="rate-base">{esc(p["payoutLabel"])}</div></td>'
@@ -599,7 +618,7 @@ def main() -> int:
         (CALC_DIR / f"{slug}.html").write_text(page_html, encoding="utf-8")
         if include_prog:
             sitemap_entries.append(
-                f"  <url><loc>{page_url}</loc><lastmod>{date_ymd}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>"
+                f"  <url><loc>{page_url}</loc><changefreq>daily</changefreq><priority>0.9</priority></url>"
             )
 
     fx_path = ROOT / "data" / "fx.json"
@@ -607,6 +626,7 @@ def main() -> int:
     if fx_path.exists():
         fx_dir.mkdir(parents=True, exist_ok=True)
         fx_data = json.loads(fx_path.read_text(encoding="utf-8"))
+        fx_date = fx_data["meta"]["updatedAt"][:10].replace("-", ".")
         by_code = {c["code"]: c for c in fx_data.get("currencies", [])}
         seo_fx = [
             ("USD", "usd", "달러", "달러 환율 계산기", "1달러·8달러·100달러·100만원", [1, 5, 8, 10, 20, 50, 100, 500, 1000, 5000, 10000]),
@@ -649,12 +669,12 @@ def main() -> int:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{title_kw} — 오늘 {sample_txt} 한국돈 얼마? ({date_dot}) | 파킹맵</title>
-  <meta name="description" content="{date_dot} 기준 {unit_str} = {rate_fmt}원! {short_name}({cur['code']}) ↔ 한국돈(KRW) 금액별 빠른 환산표(100만원 = {cur['symbol']}{one_mil_str} {cur['code']})와 트래블카드 100%·은행 90% 우대 환전가를 확인하세요." />
+  <title>{title_kw} — 오늘 {sample_txt} 한국돈 얼마? ({fx_date}) | 파킹맵</title>
+  <meta name="description" content="{fx_date} 기준 {unit_str} = {rate_fmt}원! {short_name}({cur['code']}) ↔ 한국돈(KRW) 금액별 빠른 환산표(100만원 = {cur['symbol']}{one_mil_str} {cur['code']})와 트래블카드 100%·은행 90% 우대 환전가를 확인하세요." />
   <link rel="canonical" href="{fx_url}" />{prog_robots_meta}
   <meta property="og:type" content="article" />
   <meta property="og:title" content="{title_kw} ({unit_str} = {rate_fmt}원) — 빠른 환산표" />
-  <meta property="og:description" content="{sample_txt} 실시간 원화 환산표와 환전 우대율별 실제 결제 금액 비교" />
+  <meta property="og:description" content="{sample_txt} 원화 환산표와 환전 우대율별 실제 결제 금액 비교" />
   <meta property="og:url" content="{fx_url}" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="icon" href="../favicon.ico" sizes="48x48" />
@@ -679,7 +699,7 @@ def main() -> int:
         "name": "오늘 {unit_str} 은 한국돈으로 얼마인가요?",
         "acceptedAnswer": {{
           "@type": "Answer",
-          "text": "{date_dot} 기준 {unit_str} 매매기준율은 약 {rate_fmt}원이며, 은행 90% 우대 환전 시 약 {buy_90:,.2f}원, 일반 현찰 살 때 약 {buy_cash:,.2f}원입니다."
+          "text": "{fx_date} 기준 {unit_str} 매매기준율은 약 {rate_fmt}원이며, 은행 90% 우대 환전 시 약 {buy_90:,.2f}원, 일반 현찰 살 때 약 {buy_cash:,.2f}원입니다."
         }}
       }},
       {{
@@ -687,7 +707,7 @@ def main() -> int:
         "name": "한국돈 100만 원은 {short_name}({cur['code']})로 얼마인가요?",
         "acceptedAnswer": {{
           "@type": "Answer",
-          "text": "{date_dot} 매매기준율({rate_fmt}원) 기준 한국돈 100만 원은 약 {cur['symbol']}{one_mil_str} {cur['code']} 입니다."
+          "text": "{fx_date} 매매기준율({rate_fmt}원) 기준 한국돈 100만 원은 약 {cur['symbol']}{one_mil_str} {cur['code']} 입니다."
         }}
       }}
     ]
@@ -733,7 +753,7 @@ def main() -> int:
     </nav>
 
     <section class="card seo-hero-card">
-      <div class="hero-eyebrow">{date_dot} 자동 스캔 · 실시간 매매기준율 &amp; 환전 우대율</div>
+      <div class="hero-eyebrow">{fx_date} 자동 스캔 · 수집 시점 기준 환율 &amp; 환전 우대율</div>
       <h1 class="seo-h1">{cur['flag']} {title_kw} — {unit_str} = {rate_fmt}원</h1>
       <p class="seo-summary">오늘 매매기준율 기준 <strong>{unit_str} = {rate_fmt}원</strong>이며, 한국돈 <strong>100만 원은 약 {cur['symbol']}{one_mil_str} {cur['code']}</strong>입니다.</p>
       <div class="seo-kpi-grid">
@@ -770,7 +790,7 @@ def main() -> int:
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-disclaimer"><strong>안내:</strong> 본 환산표는 {date_dot} 기준 국제 시장 환율을 바탕으로 계산된 참고용 정보입니다. 실제 은행·카드사 결제 금액은 고시 회차 및 우대율에 따라 달라질 수 있습니다.</div>
+      <div class="footer-disclaimer"><strong>안내:</strong> 본 환산표는 {fx_date} 기준 국제 시장 환율을 바탕으로 계산된 참고용 정보입니다. 실제 은행·카드사 결제 금액은 고시 회차 및 우대율에 따라 달라질 수 있습니다.</div>
       <div class="footer-bottom">
         <span>© {year_str} ParkingMap · 파킹통장·예적금·대출·환율 계산기</span>
         <div class="footer-links"><a href="../">홈</a><a href="../exchange.html">환율 계산기</a><a href="../about.html">소개·계산기준</a><a href="../privacy.html">개인정보처리방침</a><a href="../terms.html">이용약관</a></div>
@@ -783,7 +803,7 @@ def main() -> int:
             (fx_dir / f"{slug}.html").write_text(fx_html, encoding="utf-8")
             if include_prog:
                 sitemap_entries.append(
-                    f"  <url><loc>{fx_url}</loc><lastmod>{date_ymd}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>"
+                    f"  <url><loc>{fx_url}</loc><changefreq>daily</changefreq><priority>0.9</priority></url>"
                 )
 
     # 연봉별 실수령액 SEO 페이지 7종 (/pay/*.html) — statutory-rates.json 최신 시행일 요율 연동
@@ -1129,7 +1149,7 @@ def main() -> int:
             (pay_dir / f"{p_slug}.html").write_text(pay_html, encoding="utf-8")
             if include_prog:
                 sitemap_entries.append(
-                    f"  <url><loc>{pay_url}</loc><lastmod>{date_ymd}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>"
+                    f"  <url><loc>{pay_url}</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>"
                 )
 
     guide_dir = ROOT / "guide"
@@ -1141,7 +1161,7 @@ def main() -> int:
             txt = re.sub(r'<meta property="og:url" content="[^"]+" />', f'<meta property="og:url" content="{site_url}/guide/" />', txt)
             g_idx.write_text(txt, encoding="utf-8")
             sitemap_entries.append(
-                f"  <url><loc>{site_url}/guide/</loc><lastmod>{date_ymd}</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>"
+                f"  <url><loc>{site_url}/guide/</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>"
             )
         for gf in sorted(guide_dir.glob("*.html")):
             if gf.name == "index.html":
@@ -1152,7 +1172,7 @@ def main() -> int:
             txt = re.sub(r'<meta property="og:url" content="[^"]+" />', f'<meta property="og:url" content="{g_url}" />', txt)
             gf.write_text(txt, encoding="utf-8")
             sitemap_entries.append(
-                f"  <url><loc>{g_url}</loc><lastmod>{date_ymd}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>"
+                f"  <url><loc>{g_url}</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>"
             )
 
     for doc in ("about.html", "privacy.html", "terms.html"):
@@ -1164,7 +1184,7 @@ def main() -> int:
             txt = re.sub(r'<meta property="og:url" content="[^"]+" />', f'<meta property="og:url" content="{doc_url}" />', txt)
             doc_path.write_text(txt, encoding="utf-8")
             sitemap_entries.append(
-                f"  <url><loc>{doc_url}</loc><lastmod>{date_ymd}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>"
+                f"  <url><loc>{doc_url}</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>"
             )
 
     # 매년 1월 1일 자동 연도 갱신 (검색엔진용 정적 HTML: 저작권 연도 + 에버그린 계산기 제목/배지)

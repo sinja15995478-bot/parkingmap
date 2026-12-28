@@ -525,7 +525,9 @@ if ($errors.Count -gt 0) {
 
 if (-not $DryRun) {
     if ($FetchLive) {
-        $data.meta.updatedAt = $nowKst
+        if ($data.products | Where-Object { $_.PSObject.Properties['lastScannedAt'] -and $_.lastScannedAt -eq $nowKst }) {
+            $data.meta.updatedAt = $nowKst
+        }
         if ($livePromos.Count -gt 0) {
             Ensure-Prop $data.meta 'livePromos' $livePromos
         }

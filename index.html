@@ -153,7 +153,7 @@
         </a>
       </div>
 
-      <!-- 실시간 감지 특판 스트립 -->
+      <!-- 자동 수집 감지 특판 스트립 -->
       <div class="promo-ticker" id="livePromoTicker" style="display:none;"></div>
     </section>
 
@@ -238,7 +238,7 @@
                 <label class="toggle-row">
                   <span>
                     <strong>예금자보호 1억 원 분산 준수</strong>
-                    <small>동일 은행·저축은행당 최대 1억 원까지만 배정</small>
+                    <small>금융사별 원금과 1년 예상 세전 이자를 합산합니다. 기존 예금은 제외합니다.</small>
                   </span>
                   <span class="switch">
                     <input type="checkbox" id="toggleProtection" checked />
@@ -494,7 +494,7 @@
               <button type="button" class="seg-btn active" data-etf-market="kr">🇰🇷 국내 원화 파킹 ETF</button>
               <button type="button" class="seg-btn" data-etf-market="us">🇺🇸 미국 달러 파킹 (SGOV·BIL)</button>
             </div>
-            <span style="font-size:0.8rem;color:var(--text-muted);" id="etfFxHint">실시간 환율 연동</span>
+            <span style="font-size:0.8rem;color:var(--text-muted);" id="etfFxHint">자동 수집 환율 연동</span>
           </div>
 
           <div class="etf-amount-inline">
@@ -537,12 +537,12 @@
         <!-- 3자 정면 대결 카드 -->
         <div class="etf-vs-grid" id="etfVsGrid"></div>
 
-        <!-- 파킹형 ETF 실시간 비교표 -->
+        <!-- 파킹형 ETF 비교표 -->
         <div class="card directory-card">
           <div class="card-head">
             <div>
-              <h2 class="card-title">국내 주요 파킹형 ETF 실시간 비교표</h2>
-              <div class="card-subtitle" id="etfTableSubtitle">네이버 금융 실시간 API 기준 · 최근 3개월 기준가(NAV) 수익률을 연 복리 환산했습니다 (운용 총보수 반영됨).</div>
+              <h2 class="card-title">국내 주요 파킹형 ETF 비교표</h2>
+              <div class="card-subtitle" id="etfTableSubtitle">네이버 금융 API 기준 · 최근 3개월 기준가(NAV) 수익률을 연 복리 환산했습니다 (운용 총보수 반영됨).</div>
             </div>
           </div>
 
@@ -593,8 +593,8 @@
           <div class="card directory-card">
             <div class="card-head">
               <div>
-                <h2 class="card-title">미국 달러 파킹(초단기 국채) ETF 6종 실시간 비교표</h2>
-                <div class="card-subtitle" id="etfUsSubtitle">Yahoo Finance 실시간 달러 시세 · 최근 12개월 실제 배당 합계(TTM) · 미국 원천징수 15% 및 환율 시나리오 반영</div>
+                <h2 class="card-title">미국 달러 파킹(초단기 국채) ETF 6종 비교표</h2>
+                <div class="card-subtitle" id="etfUsSubtitle">Yahoo Finance 자동 수집 달러 시세 · 최근 12개월 실제 배당 합계(TTM) · 미국 원천징수 15% 및 환율 시나리오 반영</div>
               </div>
             </div>
             <div class="table-wrap">
@@ -703,7 +703,7 @@
             <a class="card guide-card" href="guide/deposit-protection-1eok.html">
               <span class="badge badge-protected">안전 분산</span>
               <h3>예금자보호 1억 원 상향 &amp; 목돈 안전 체크리스트</h3>
-              <p>2025년 9월 상향 기준과 왜 원금은 9,600~9,700만 원 이하로 분산해야 안전한지 알려드립니다.</p>
+              <p>2025년 9월 상향 기준과 금리에 따라 예치 가능한 원금이 어떻게 달라지는지 알려드립니다.</p>
               <span class="guide-read-more">가이드 읽기 →</span>
             </a>
             <a class="card guide-card" href="guide/split-account-strategy.html">

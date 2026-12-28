@@ -1,7 +1,7 @@
 /**
  * 파킹맵(ParkingMap) 국내 상장 월배당 ETF 12종 + 미국 직투 배당주·ETF 10종 시뮬레이터
- * - 국내 12종: 네이버 금융 실시간 API 연동
- * - 미국 10종: Yahoo Finance v8 실시간 달러 현재가 + 최근 12개월 실제 배당률(TTM) + 실시간 원/달러 환율 연동
+ * - 국내 12종: 네이버 금융 API 연동
+ * - 미국 10종: Yahoo Finance v8 자동 수집 달러 현재가 + 최근 12개월 실제 배당률(TTM) + 자동 수집 원/달러 환율 연동
  */
 (function () {
   'use strict';
@@ -232,8 +232,8 @@
     }
 
     setTxt('divCatalogHeading', isUs
-      ? `미국 직투 인기 배당주 · ETF ${list.length}종 실시간 시세`
-      : `국내 상장 인기 월배당 ETF ${list.length}종 실시간 시세`);
+      ? `미국 직투 인기 배당주 · ETF ${list.length}종 자동 수집 시세`
+      : `국내 상장 인기 월배당 ETF ${list.length}종 자동 수집 시세`);
     setTxt('divCatalogDesc', isUs
       ? `행(종목)을 클릭하면 위 계산기에 즉시 반영됩니다. 달러 현재가와 최근 12개월 실제 배당률(TTM)이 Yahoo Finance API로 매일 2회 자동 갱신됩니다.`
       : `행(종목)을 클릭하면 위 계산기에 즉시 반영됩니다. 현재가·순자산·3개월 수익률은 파킹형 ETF 스캔 시 매일 2회 함께 갱신됩니다.`);

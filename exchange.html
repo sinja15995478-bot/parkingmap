@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>환율 계산기 · 달러 엔화 유로 실시간 원화 환전 계산기 | 파킹맵(ParkingMap)</title>
-  <meta name="description" content="실시간 환율 계산기로 미국 달러(USD), 일본 엔화(JPY), 유로(EUR), 위안화(CNY) 등 18개국 통화를 원화(KRW)로 양방향 즉시 변환하세요. 8달러·100달러·100만원 빠른 환산표와 트래블카드 100%·90% 환율 우대 수수료 비교까지 제공합니다." />
+  <title>환율 계산기 · 달러 엔화 유로 원화 환전 계산기 | 파킹맵(ParkingMap)</title>
+  <meta name="description" content="환율 계산기로 미국 달러(USD), 일본 엔화(JPY), 유로(EUR), 위안화(CNY) 등 18개국 통화를 원화(KRW)로 양방향 즉시 변환하세요. 8달러·100달러·100만원 빠른 환산표와 트래블카드 100%·90% 환율 우대 수수료 비교까지 제공합니다." />
   <meta name="keywords" content="환율 계산기, 환율계산기, 달러 환율 계산기, 엔화 환율 계산기, 유로 환율 계산기, 달러 원화 변환, 100만원 달러, 환전 수수료 계산기, 트래블월렛 환율 우대" />
   <link rel="canonical" href="https://parkmamoney.com/exchange" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="실시간 환율 계산기 · 달러·엔화·유로 원화 변환 &amp; 환전 우대율 비교 | 파킹맵" />
+  <meta property="og:title" content="환율 계산기 · 달러·엔화·유로 원화 변환 &amp; 환전 우대율 비교 | 파킹맵" />
   <meta property="og:description" content="외화↔원화 양방향 즉시 계산, 자주 찾는 금액 환산표, 트래블카드 100% 우대 vs 공항 환전 수수료 비교까지 한 번에 확인하세요." />
   <meta property="og:url" content="https://parkmamoney.com/exchange" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -33,7 +33,7 @@
     "alternateName": ["환율계산기", "달러 환율 계산기", "엔화 환율 계산기", "원화 환전 계산기"],
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "Web",
-    "description": "미국 달러(USD), 일본 엔(JPY), 유로(EUR), 중국 위안(CNY) 등 주요 12개국 통화와 원화(KRW) 간 실시간 양방향 환율 및 환전 우대율 수수료 계산기",
+    "description": "미국 달러(USD), 일본 엔(JPY), 유로(EUR), 중국 위안(CNY) 등 주요 12개국 통화와 원화(KRW) 간 양방향 환율 및 환전 우대율 수수료 계산기",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
   }
   </script>
@@ -97,7 +97,7 @@
           <span class="freshness-dot"></span>
           <span id="fxFreshnessText">환율 로딩 중...</span>
         </span>
-        <button type="button" class="btn-outline" id="fxLiveRefreshBtn">실시간 갱신</button>
+        <button type="button" class="btn-outline" id="fxLiveRefreshBtn">환율 다시 조회</button>
       </div>
     </div>
   </header>
@@ -106,7 +106,7 @@
     <section class="hero-section">
       <div class="hero-head">
         <div>
-          <div class="hero-eyebrow">실시간 달러 · 엔화 · 유로 · 18개국 통화 양방향 변환</div>
+          <div class="hero-eyebrow">달러 · 엔화 · 유로 · 18개국 통화 양방향 변환</div>
           <h1 class="hero-title">환율 계산기 — 외화 ↔ 한국돈,<br />환전 수수료까지 한 번에 계산하세요</h1>
           <p class="hero-subtitle">외화나 원화 어느 쪽을 입력해도 즉시 변환되며, <strong>트래블카드 100% 무료 환전 vs 은행 90% 우대 vs 공항 현찰</strong>의 실제 금액 차이를 비교해 드립니다.</p>
         </div>
@@ -241,17 +241,17 @@
           </div>
         </div>
 
-        <!-- 주요 18개국 실시간 환율표 -->
+        <!-- 주요 18개국 자동 수집 환율표 -->
         <details class="m-fold" open style="margin-top:14px;">
           <summary class="m-fold-summary">
-            <span>🌍 주요 18개국 실시간 환율표 보기</span>
+            <span>🌍 주요 18개국 자동 수집 환율표 보기</span>
             <span class="m-fold-arrow"></span>
           </summary>
           <div class="m-fold-body">
             <div class="card directory-card">
               <div class="card-head">
                 <div>
-                  <h2 class="card-title">주요 18개국 실시간 환율표</h2>
+                  <h2 class="card-title">주요 18개국 자동 수집 환율표</h2>
                   <div class="card-subtitle">행을 클릭하면 위 계산기가 해당 통화로 바로 전환됩니다.</div>
                 </div>
               </div>
@@ -330,7 +330,7 @@
         </details>
         <details class="faq-item">
           <summary>여기에 표시되는 환율은 실제 은행 고시환율과 똑같나요?</summary>
-          <p>본 환율 계산기는 국제 외환시장 기준 환율(매매기준율 근사치)을 매일 2회 자동 갱신하며 '실시간 갱신' 버튼으로 즉시 조회할 수 있습니다. 은행별 고시 회차에 따라 1~3원 내외 미세한 차이가 있을 수 있으므로 실제 환전 전 이용하시는 은행 앱의 최종 고시환율을 확인하세요.</p>
+          <p>본 환율 계산기는 국제 외환시장 기준 환율(매매기준율 근사치)을 매일 2회 자동 갱신하며 '환율 다시 조회' 버튼으로 즉시 조회할 수 있습니다. 은행별 고시 회차에 따라 1~3원 내외 미세한 차이가 있을 수 있으므로 실제 환전 전 이용하시는 은행 앱의 최종 고시환율을 확인하세요.</p>
         </details>
       </div>
     </section>

@@ -418,7 +418,7 @@
       },
       summarize: function () {
         return {
-          title: '실시간 환율 계산 결과',
+          title: '환율 계산 결과',
           chips: [txt('fxForeignLabel'), txt('fxUnitRateHint')],
           headline: txt('fxResultMain') || (numVal('fxForeignInput') + ' ' + txt('fxForeignCode')),
           subline: txt('fxResultHeadline'),

@@ -1,5 +1,5 @@
 /**
- * 파킹맵(ParkingMap) 실시간 양방향 환율 계산기 & 환전 우대율 수수료 비교
+ * 파킹맵(ParkingMap) 양방향 환율 계산기 & 환전 우대율 수수료 비교
  */
 (function () {
   'use strict';
@@ -231,13 +231,13 @@
           const r = Number(er.rates[c.code]);
           if (r > 0) c.krwPerUnit = Math.round((krwPerUsd / r) * c.unit * 100) / 100;
         });
-        dom.fxFreshnessText.textContent = `실시간 환율 반영됨 (${state.currencies.length}통화)`;
+        dom.fxFreshnessText.textContent = `조회한 환율 반영됨 (${state.currencies.length}통화)`;
         buildStaticSelectors();
         renderAll();
-        if (!silent) showToast('최신 실시간 환율을 불러왔습니다!');
+        if (!silent) showToast('환율을 불러왔습니다!');
       }
     } catch (_err) {
-      if (!silent) showToast('실시간 갱신 실패 — 최근 자동 스캔 환율을 사용 중입니다.');
+      if (!silent) showToast('환율 다시 조회 실패 — 최근 자동 스캔 환율을 사용 중입니다.');
     }
   }
 

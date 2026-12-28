@@ -180,7 +180,7 @@
                 <div>
                   <div style="font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                     <span>${escapeHtml(p.name)}</span>
-                    ${p.scanMode === 'live' ? '<span class="badge badge-live">실시간</span>' : ''}
+                    ${p.scanMode === 'live' ? '<span class="badge badge-live">자동 수집</span>' : ''}
                   </div>
                   <div style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(p.bank)} · ${escapeHtml((p.conditions || [])[0] || '')}</div>
                 </div>
@@ -264,7 +264,7 @@
                 <div>
                   <div style="font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                     <span>${escapeHtml(p.name)}</span>
-                    ${p.scanMode === 'live' ? '<span class="badge badge-live">실시간</span>' : ''}
+                    ${p.scanMode === 'live' ? '<span class="badge badge-live">자동 수집</span>' : ''}
                     ${p.noCondition ? '<span class="badge badge-nocond">조건없음</span>' : ''}
                   </div>
                   <div style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(p.bank)} · ${escapeHtml((p.conditions || [])[0] || '')}</div>

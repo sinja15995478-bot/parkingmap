@@ -554,7 +554,8 @@ def main() -> int:
         return 1
 
     if not args.dry_run:
-        data["meta"]["updatedAt"] = now_iso
+        if any(p.get("lastScannedAt") == now_iso for p in data["products"]):
+            data["meta"]["updatedAt"] = now_iso
         PRODUCTS_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         if etf_data:
             ETFS_PATH.write_text(json.dumps(etf_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

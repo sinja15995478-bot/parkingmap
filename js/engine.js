@@ -153,12 +153,32 @@
 
     let remaining = totalAmount;
 
+    // Cache by product and remaining institution budget within this simulation.
+    function exposure(p, amount) {
+      return amount + calculateAccountYield(p, amount, options).annualGross;
+    }
+
     function getRemainingCap(p) {
       const current = allocMap.get(p.id);
       const acctCap = p.maxDepositLimit != null ? Math.max(0, p.maxDepositLimit - current) : Infinity;
       let instCap = Infinity;
       if (respectProtectionCap && p.depositProtected) {
-        instCap = Math.max(0, protectionLimit - instUsed.get(p.institutionId));
+        const budget = protectionLimit - instUsed.get(p.institutionId) + exposure(p, current);
+        const key = p.id + ':' + budget;
+        let limit = options.principalCaps.get(key);
+        if (limit === undefined) {
+          let low = 0;
+          let high = Math.floor(Math.min(totalAmount, budget, p.maxDepositLimit ?? Infinity));
+          if (exposure(p, high) <= budget) low = high;
+          while (low < high) {
+            const mid = Math.ceil((low + high) / 2);
+            if (exposure(p, mid) <= budget) low = mid;
+            else high = mid - 1;
+          }
+          limit = low;
+          options.principalCaps.set(key, limit);
+        }
+        instCap = Math.max(0, limit - current);
       }
       return Math.min(acctCap, instCap);
     }
@@ -168,7 +188,11 @@
       const actual = Math.min(amt, remaining, getRemainingCap(p));
       if (actual <= 0) return 0;
       allocMap.set(p.id, allocMap.get(p.id) + actual);
-      instUsed.set(p.institutionId, instUsed.get(p.institutionId) + actual);
+      if (respectProtectionCap && p.depositProtected) {
+        const next = allocMap.get(p.id);
+        instUsed.set(p.institutionId, instUsed.get(p.institutionId) +
+          exposure(p, next) - exposure(p, next - actual));
+      }
       remaining -= actual;
       return actual;
     }
@@ -321,6 +345,7 @@
       userOptions || {}
     );
 
+    options.principalCaps = new Map();
     const safeTotal = Math.max(0, Math.floor(totalAmount || 0));
 
     // 1. 필터링
@@ -552,9 +577,9 @@
       const totalWithInterest = inst.totalPrincipal + inst.totalAnnualGross;
       return Object.assign({}, inst, {
         totalWithInterest,
-        ratioPct: Math.min(100, (inst.totalPrincipal / options.protectionLimit) * 100),
+        ratioPct: Math.min(100, (totalWithInterest / options.protectionLimit) * 100),
         exceedsLimit: inst.depositProtected && totalWithInterest > options.protectionLimit,
-        nearLimit: inst.depositProtected && inst.totalPrincipal >= options.protectionLimit * 0.95
+        nearLimit: inst.depositProtected && totalWithInterest >= options.protectionLimit * 0.95
       });
     });
 

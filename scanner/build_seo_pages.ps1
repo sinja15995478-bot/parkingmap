@@ -115,6 +115,19 @@ function Allocate-Subset($subset, [double]$totalAmt) {
             $acctCap = if ($null -ne $p.maxDepositLimit) { [math]::Max(0.0, [double]$p.maxDepositLimit - $cur) } else { [double]::PositiveInfinity }
             $instCap = if ($p.depositProtected) { [math]::Max(0.0, $protLimit - $instUsed[$p.institutionId]) } else { [double]::PositiveInfinity }
             $capLeft = [math]::Min($acctCap, $instCap)
+            if ($p.depositProtected) {
+                $capLeft = [math]::Min($capLeft, $totalAmt)
+                $budget = $instCap + (Calc-AccountYield $p $cur).annualGross
+                $lo = 0.0
+                $hi = $capLeft
+                if ($hi + (Calc-AccountYield $p ($cur + $hi)).annualGross -le $budget) { $lo = $hi }
+                while ($lo -lt $hi) {
+                    $mid = [math]::Ceiling(($lo + $hi) / 2)
+                    if ($mid + (Calc-AccountYield $p ($cur + $mid)).annualGross -le $budget) { $lo = $mid }
+                    else { $hi = $mid - 1 }
+                }
+                $capLeft = $lo
+            }
             if ($capLeft -le 0.5) { continue }
 
             $tiers = $p.maxTiers
@@ -141,7 +154,11 @@ function Allocate-Subset($subset, [double]$totalAmt) {
         }
         if ($null -eq $bestP) { break }
         $alloc[$bestP.id] += $bestAmt
-        $instUsed[$bestP.institutionId] += $bestAmt
+        if ($bestP.depositProtected) {
+            $endAmount = $alloc[$bestP.id]
+            $delta = (Calc-AccountYield $bestP $endAmount).annualGross - (Calc-AccountYield $bestP ($endAmount - $bestAmt)).annualGross
+            $instUsed[$bestP.institutionId] += $bestAmt + $delta
+        }
         $rem -= $bestAmt
     }
 
@@ -290,7 +307,7 @@ function Get-BracketGuide([long]$amt) {
     } elseif ($amt -le 50000000) {
         return "5,000만 원은 2025년 9월 예금자보호 한도 상향(1억 원) 덕분에 단일 은행·저축은행에 전액 넣어도 안전하게 보호되는 구간입니다. 웰컴 직장인사랑(5,000만 원 한도)이나 애큐온·다올·OK파킹플렉스 분산 조합, 그리고 연 세후 수익을 극대화할 수 있는 ISA 파킹형 ETF를 함께 비교해 선택하세요."
     } elseif ($amt -le 100000000) {
-        return "1억 원은 2025년 9월 1일부터 상향된 예금자보호 한도(금융사별 원리금 1억 원)의 딱 경계선입니다. 한 금융사에 정확히 1억 원을 넣으면 발생하는 이자만큼 보호 한도를 소폭 초과할 수 있으므로, 안전을 최우선으로 둔다면 2~4개 금융사로 분산하거나 원금을 9,700만 원 이하로 조절하는 것이 정석입니다. 또한 ISA 일반형(200만 비과세 + 초과 9.9%) 또는 서민형(400만 비과세) 활용 시 세금 절감액이 연 40만~60만 원에 달합니다."
+        return "원금 1억 원을 한 금융사에 넣으면 예상 이자만큼 한도를 넘어갈 수 있습니다. 이 계산은 1년 예상 세전 이자를 포함합니다. 기존 예금과 실제 보호 대상 이자는 별도로 확인하세요."
     } elseif ($amt -le 200000000) {
         return "2억 원 이상 목돈은 반드시 2개 이상의 은행·저축은행으로 1억 원씩 분산해 예금자보호를 지키는 것이 핵심입니다. 한도 제한이 없는 초대형 IB 발행어음형 CMA나 케이뱅크 플러스박스(5천만 원 초과 연 2.50%·한도 무제한), 그리고 파킹형 ETF(머니마켓액티브·CD금리)를 병행해 유동성과 세후 수익률을 동시에 관리하세요."
     } else {
@@ -304,7 +321,7 @@ $progRobotsMeta = if ($includeProg) { '' } else { "`n  <meta name=`"robots`" con
 
 $topEtf = $etfData.etfs | Sort-Object -Property annualizedYieldPct -Descending | Select-Object -First 1
 $sitemapEntries = New-Object System.Collections.Generic.List[string]
-$sitemapEntries.Add("  <url><loc>$siteUrl/</loc><lastmod>$dateYmd</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>")
+$sitemapEntries.Add("  <url><loc>$siteUrl/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>")
 $rootCalcs = @(
     @{ file='daily-interest.html'; freq='weekly' },
     @{ file='deposit.html'; freq='daily' },
@@ -325,7 +342,7 @@ foreach ($rc in $rootCalcs) {
         $updTxt = [regex]::Replace($rawTxt, '<link rel="canonical" href="[^"]+" />', "<link rel=`"canonical`" href=`"$cleanUrl`" />")
         $updTxt = [regex]::Replace($updTxt, '<meta property="og:url" content="[^"]+" />', "<meta property=`"og:url`" content=`"$cleanUrl`" />")
         if ($updTxt -ne $rawTxt) { [System.IO.File]::WriteAllText($fp, $updTxt, $utf8NoBom) }
-        $sitemapEntries.Add("  <url><loc>$cleanUrl</loc><lastmod>$dateYmd</lastmod><changefreq>$($rc.freq)</changefreq><priority>0.95</priority></url>")
+        $sitemapEntries.Add("  <url><loc>$cleanUrl</loc><changefreq>$($rc.freq)</changefreq><priority>0.95</priority></url>")
     }
 }
 
@@ -363,7 +380,7 @@ foreach ($item in $cfg.amounts) {
         $p = $al.product
         $pct = if ($best.totalAllocated -gt 0) { [math]::Round(($al.amount / $best.totalAllocated) * 100, 1) } else { 0 }
         $protBadge = if ($p.depositProtected) { '<span class="badge badge-protected">예금자보호</span>' } else { '<span class="badge badge-cma">CMA</span>' }
-        $liveBadge = if ($p.scanMode -eq 'live') { ' <span class="badge badge-live">실시간</span>' } else { '' }
+        $liveBadge = if ($p.scanMode -eq 'live') { ' <span class="badge badge-live">자동 수집</span>' } else { '' }
         $splitRowsHtml += @"
             <tr>
               <td><span class="rank-num top3 num">$rank</span></td>
@@ -684,7 +701,7 @@ $otherLinksHtml
     $outPath = Join-Path $calcDir "$slug.html"
     [System.IO.File]::WriteAllText($outPath, $html, $utf8NoBom)
     if ($includeProg) {
-        $sitemapEntries.Add("  <url><loc>$pageUrl</loc><lastmod>$dateYmd</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>")
+        $sitemapEntries.Add("  <url><loc>$pageUrl</loc><changefreq>daily</changefreq><priority>0.9</priority></url>")
     }
 }
 
@@ -694,6 +711,7 @@ $fxDir = Join-Path $root 'fx'
 if (Test-Path $fxJsonPath) {
     if (-not (Test-Path $fxDir)) { New-Item -ItemType Directory -Path $fxDir | Out-Null }
     $fxData = ([System.IO.File]::ReadAllText($fxJsonPath, [System.Text.Encoding]::UTF8)) | ConvertFrom-Json
+    $fxDate = ([string]$fxData.meta.updatedAt).Substring(0, 10).Replace("-", ".")
     $seoFxTargets = @(
         @{ code='USD'; slug='usd'; shortName='달러'; titleKw='달러 환율 계산기'; sampleText='1달러·8달러·100달러·100만원'; fList=@(1,5,8,10,20,50,100,500,1000,5000,10000) },
         @{ code='JPY'; slug='jpy'; shortName='엔화'; titleKw='엔화 환율 계산기'; sampleText='100엔·1,000엔·1만엔·100만원'; fList=@(100,500,1000,3000,5000,10000,30000,50000,100000,300000) },
@@ -741,12 +759,12 @@ if (Test-Path $fxJsonPath) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>$($ft.titleKw) — 오늘 $($ft.sampleText) 한국돈 얼마? ($dateDot) | 파킹맵</title>
-  <meta name="description" content="$dateDot 기준 $unitStr = ${rateFmt}원! $($ft.shortName)($($cur.code)) ↔ 한국돈(KRW) 금액별 빠른 환산표(100만원 = $($cur.symbol)$oneMilStr $($cur.code))와 트래블카드 100%·은행 90% 우대 환전가를 확인하세요." />
+  <title>$($ft.titleKw) — 오늘 $($ft.sampleText) 한국돈 얼마? ($fxDate) | 파킹맵</title>
+  <meta name="description" content="$fxDate 기준 $unitStr = ${rateFmt}원! $($ft.shortName)($($cur.code)) ↔ 한국돈(KRW) 금액별 빠른 환산표(100만원 = $($cur.symbol)$oneMilStr $($cur.code))와 트래블카드 100%·은행 90% 우대 환전가를 확인하세요." />
   <link rel="canonical" href="$fxPageUrl" />$progRobotsMeta
   <meta property="og:type" content="article" />
   <meta property="og:title" content="$($ft.titleKw) ($unitStr = ${rateFmt}원) — 빠른 환산표" />
-  <meta property="og:description" content="$($ft.sampleText) 실시간 원화 환산표와 환전 우대율별 실제 결제 금액 비교" />
+  <meta property="og:description" content="$($ft.sampleText) 원화 환산표와 환전 우대율별 실제 결제 금액 비교" />
   <meta property="og:url" content="$fxPageUrl" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="icon" href="../favicon.ico" sizes="48x48" />
@@ -771,7 +789,7 @@ if (Test-Path $fxJsonPath) {
         "name": "오늘 $unitStr 은 한국돈으로 얼마인가요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "$dateDot 기준 $unitStr 매매기준율은 약 ${rateFmt}원이며, 은행 90% 우대 환전 시 약 $($buy90.ToString('N2'))원, 일반 현찰 살 때 약 $($buyCash.ToString('N2'))원입니다."
+          "text": "$fxDate 기준 $unitStr 매매기준율은 약 ${rateFmt}원이며, 은행 90% 우대 환전 시 약 $($buy90.ToString('N2'))원, 일반 현찰 살 때 약 $($buyCash.ToString('N2'))원입니다."
         }
       },
       {
@@ -779,7 +797,7 @@ if (Test-Path $fxJsonPath) {
         "name": "한국돈 100만 원은 $($ft.shortName)($($cur.code))로 얼마인가요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "$dateDot 매매기준율(${rateFmt}원) 기준 한국돈 100만 원은 약 $($cur.symbol)$oneMilStr $($cur.code) 입니다."
+          "text": "$fxDate 매매기준율(${rateFmt}원) 기준 한국돈 100만 원은 약 $($cur.symbol)$oneMilStr $($cur.code) 입니다."
         }
       }
     ]
@@ -825,7 +843,7 @@ if (Test-Path $fxJsonPath) {
     </nav>
 
     <section class="card seo-hero-card">
-      <div class="hero-eyebrow">$dateDot 자동 스캔 · 실시간 매매기준율 &amp; 환전 우대율</div>
+      <div class="hero-eyebrow">$fxDate 자동 스캔 · 수집 시점 기준 환율 &amp; 환전 우대율</div>
       <h1 class="seo-h1">$($cur.flag) $($ft.titleKw) — $unitStr = ${rateFmt}원</h1>
       <p class="seo-summary">
         오늘 매매기준율 기준 <strong>$unitStr = ${rateFmt}원</strong>이며, 한국돈 <strong>100만 원은 약 $($cur.symbol)$oneMilStr $($cur.code)</strong>입니다.
@@ -878,7 +896,7 @@ $otherFxLinks
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-disclaimer"><strong>안내:</strong> 본 환산표는 $dateDot 기준 국제 시장 환율을 바탕으로 계산된 참고용 정보입니다. 실제 은행·카드사 결제 금액은 고시 회차 및 우대율에 따라 달라질 수 있습니다.</div>
+      <div class="footer-disclaimer"><strong>안내:</strong> 본 환산표는 $fxDate 기준 국제 시장 환율을 바탕으로 계산된 참고용 정보입니다. 실제 은행·카드사 결제 금액은 고시 회차 및 우대율에 따라 달라질 수 있습니다.</div>
       <div class="footer-bottom">
         <span>© $yearStr ParkingMap · 파킹통장·예적금·대출·환율 계산기</span>
         <div class="footer-links">
@@ -896,7 +914,7 @@ $otherFxLinks
 "@
         [System.IO.File]::WriteAllText((Join-Path $fxDir "$($ft.slug).html"), $fxHtml, $utf8NoBom)
         if ($includeProg) {
-            $sitemapEntries.Add("  <url><loc>$fxPageUrl</loc><lastmod>$dateYmd</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>")
+            $sitemapEntries.Add("  <url><loc>$fxPageUrl</loc><changefreq>daily</changefreq><priority>0.9</priority></url>")
         }
     }
 }
@@ -1227,7 +1245,7 @@ $otherPayLinks
 "@
         [System.IO.File]::WriteAllText((Join-Path $payDir "$pSlug.html"), $payHtml, $utf8NoBom)
         if ($includeProg) {
-            $sitemapEntries.Add("  <url><loc>$payUrl</loc><lastmod>$dateYmd</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>")
+            $sitemapEntries.Add("  <url><loc>$payUrl</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>")
         }
     }
 }
@@ -1241,7 +1259,7 @@ if (Test-Path $guideDir) {
         $gHtml = [regex]::Replace($gHtml, '<link rel="canonical" href="[^"]+" />', "<link rel=`"canonical`" href=`"$siteUrl/guide/`" />")
         $gHtml = [regex]::Replace($gHtml, '<meta property="og:url" content="[^"]+" />', "<meta property=`"og:url`" content=`"$siteUrl/guide/`" />")
         [System.IO.File]::WriteAllText($guideIndex, $gHtml, $utf8NoBom)
-        $sitemapEntries.Add("  <url><loc>$siteUrl/guide/</loc><lastmod>$dateYmd</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>")
+        $sitemapEntries.Add("  <url><loc>$siteUrl/guide/</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>")
     }
     foreach ($gf in (Get-ChildItem $guideDir -Filter '*.html' | Where-Object { $_.Name -ne 'index.html' } | Sort-Object Name)) {
         $gHtml = [System.IO.File]::ReadAllText($gf.FullName, [System.Text.Encoding]::UTF8)
@@ -1250,7 +1268,7 @@ if (Test-Path $guideDir) {
         $gHtml = [regex]::Replace($gHtml, '<link rel="canonical" href="[^"]+" />', "<link rel=`"canonical`" href=`"$gUrl`" />")
         $gHtml = [regex]::Replace($gHtml, '<meta property="og:url" content="[^"]+" />', "<meta property=`"og:url`" content=`"$gUrl`" />")
         [System.IO.File]::WriteAllText($gf.FullName, $gHtml, $utf8NoBom)
-        $sitemapEntries.Add("  <url><loc>$gUrl</loc><lastmod>$dateYmd</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>")
+        $sitemapEntries.Add("  <url><loc>$gUrl</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>")
     }
 }
 
@@ -1264,7 +1282,7 @@ foreach ($doc in @('about.html', 'privacy.html', 'terms.html')) {
         $docHtml = [regex]::Replace($docHtml, '<link rel="canonical" href="[^"]+" />', "<link rel=`"canonical`" href=`"$docUrl`" />")
         $docHtml = [regex]::Replace($docHtml, '<meta property="og:url" content="[^"]+" />', "<meta property=`"og:url`" content=`"$docUrl`" />")
         [System.IO.File]::WriteAllText($docPath, $docHtml, $utf8NoBom)
-        $sitemapEntries.Add("  <url><loc>$docUrl</loc><lastmod>$dateYmd</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>")
+        $sitemapEntries.Add("  <url><loc>$docUrl</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>")
     }
 }
 
