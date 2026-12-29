@@ -1,5 +1,5 @@
 {
-  "scannedAt": "2026-12-28T17:39:09+09:00",
+  "scannedAt": "2026-12-29T09:05:21+09:00",
   "productCount": 35,
   "etfCount": 30,
   "etfLiveCount": 30,
@@ -12,9 +12,9 @@
       "productId": "kakaobank-safebox",
       "name": "카카오뱅크 세이프박스",
       "adapter": "kakaobank_safebox",
-      "status": "live_synced",
+      "status": "fetch_error",
       "changed": false,
-      "detail": "연 1.8%"
+      "detail": "<urlopen error timed out>"
     },
     {
       "productId": "kbank-plusbox",
@@ -38,11 +38,11 @@
       "title": "광주은행 매일이자Wa파킹통장",
       "rateText": "연 2.50 ~ 7.00%",
       "description": "세전,이벤트우대금리포함,30만원이하최고금리",
-      "scannedAt": "2026-12-28T17:39:09+09:00"
+      "scannedAt": "2026-12-29T09:05:21+09:00"
     }
   ],
   "applied": true,
   "usEtfLiveCount": 16,
-  "depositLiveCount": 5,
+  "depositLiveCount": 1,
   "fxLiveCount": 18
 }
