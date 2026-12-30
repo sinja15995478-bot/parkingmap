@@ -194,14 +194,14 @@
       "fullName": "Schwab US Dividend Equity ETF",
       "category": "미국 배당성장 · 분기배당",
       "payoutFreq": "분기배당",
-      "priceUsd": 34.93,
+      "priceUsd": 34.97,
       "ttmDivUsd": 1.057,
-      "ttmYieldPct": 3.03,
+      "ttmYieldPct": 3.02,
       "estDividendGrowthPct": 8,
       "note": "미국 10년 연속 배당성장 우량주 100종목 (한국판: TIGER/SOL 미국배당다우존스)",
       "yahooUrl": "https://finance.yahoo.com/quote/SCHD",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "ticker": "JEPI",
@@ -216,7 +216,7 @@
       "note": "S&P500 저변동성 주식 + ELN 커버드콜 매월 배당",
       "yahooUrl": "https://finance.yahoo.com/quote/JEPI",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "ticker": "JEPQ",
@@ -224,14 +224,14 @@
       "fullName": "JPMorgan Nasdaq Equity Premium Income ETF",
       "category": "나스닥 커버드콜 · 월배당",
       "payoutFreq": "월배당",
-      "priceUsd": 55.58,
+      "priceUsd": 55.42,
       "ttmDivUsd": 7.037,
-      "ttmYieldPct": 12.66,
+      "ttmYieldPct": 12.7,
       "estDividendGrowthPct": 1,
       "note": "나스닥100 빅테크 + 커버드콜 초고배당 (변동성·원금하락 유의)",
       "yahooUrl": "https://finance.yahoo.com/quote/JEPQ",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "ticker": "O",
@@ -239,14 +239,14 @@
       "fullName": "Realty Income Corporation",
       "category": "미국 상업용 리츠 · 월배당",
       "payoutFreq": "월배당",
-      "priceUsd": 60.1,
+      "priceUsd": 59.71,
       "ttmDivUsd": 2.984,
-      "ttmYieldPct": 4.97,
+      "ttmYieldPct": 5.0,
       "estDividendGrowthPct": 3,
       "note": "650개월 이상 연속 월배당 지급 미국 대표 상업용 리츠",
       "yahooUrl": "https://finance.yahoo.com/quote/O",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "ticker": "DIVO",
@@ -254,14 +254,14 @@
       "fullName": "Amplify CWP Enhanced Dividend Income ETF",
       "category": "액티브 커버드콜 · 월배당",
       "payoutFreq": "월배당",
-      "priceUsd": 45.45,
+      "priceUsd": 45.34,
       "ttmDivUsd": 2.04,
-      "ttmYieldPct": 4.49,
+      "ttmYieldPct": 4.5,
       "estDividendGrowthPct": 4,
       "note": "우량 배당주 선별 + 탄력적 개별종목 콜옵션 매도",
       "yahooUrl": "https://finance.yahoo.com/quote/DIVO",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "ticker": "MAIN",
@@ -269,14 +269,14 @@
       "fullName": "Main Street Capital Corporation",
       "category": "미국 BDC · 월배당",
       "payoutFreq": "월배당",
-      "priceUsd": 60.38,
+      "priceUsd": 60.12,
       "ttmDivUsd": 3.555,
-      "ttmYieldPct": 5.89,
+      "ttmYieldPct": 5.91,
       "estDividendGrowthPct": 4,
       "note": "미국 중견기업 투자 BDC, 정기 월배당 + 특별배당 지급",
       "yahooUrl": "https://finance.yahoo.com/quote/MAIN",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "ticker": "VYM",
@@ -284,14 +284,14 @@
       "fullName": "Vanguard High Dividend Yield ETF",
       "category": "미국 대형 고배당 · 분기배당",
       "payoutFreq": "분기배당",
-      "priceUsd": 161.5,
+      "priceUsd": 161.46,
       "ttmDivUsd": 2.729,
       "ttmYieldPct": 1.69,
       "estDividendGrowthPct": 6,
       "note": "미국 500여 개 대형 고배당주 초저보수(0.06%) 분산 투자",
       "yahooUrl": "https://finance.yahoo.com/quote/VYM",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "ticker": "SPYD",
@@ -299,14 +299,14 @@
       "fullName": "SPDR Portfolio S&P 500 High Dividend ETF",
       "category": "S&P500 고배당 · 분기배당",
       "payoutFreq": "분기배당",
-      "priceUsd": 47.98,
+      "priceUsd": 47.92,
       "ttmDivUsd": 2.166,
-      "ttmYieldPct": 4.51,
+      "ttmYieldPct": 4.52,
       "estDividendGrowthPct": 3,
       "note": "S&P500 내 배당수익률 상위 80종목 동일가중 투자",
       "yahooUrl": "https://finance.yahoo.com/quote/SPYD",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "ticker": "SPYI",
@@ -314,14 +314,14 @@
       "fullName": "NEOS S&P 500 High Income ETF",
       "category": "고배당 커버드콜 · 월배당",
       "payoutFreq": "월배당",
-      "priceUsd": 51.06,
+      "priceUsd": 50.9,
       "ttmDivUsd": 5.785,
-      "ttmYieldPct": 11.33,
+      "ttmYieldPct": 11.37,
       "estDividendGrowthPct": 0,
       "note": "S&P500 지수 옵션 전략으로 높은 월 분배율 추구",
       "yahooUrl": "https://finance.yahoo.com/quote/SPYI",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "ticker": "TLTW",
@@ -329,14 +329,14 @@
       "fullName": "iShares 20+ Year Treasury Bond BuyWrite ETF",
       "category": "미국 장기채 커버드콜 · 월배당",
       "payoutFreq": "월배당",
-      "priceUsd": 20.6,
+      "priceUsd": 20.58,
       "ttmDivUsd": 2.078,
-      "ttmYieldPct": 10.09,
+      "ttmYieldPct": 10.1,
       "estDividendGrowthPct": 0,
       "note": "미국 20년+ 장기국채(TLT) 커버드콜 월배당 (금리 변동 주의)",
       "yahooUrl": "https://finance.yahoo.com/quote/TLTW",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     }
   ]
 }

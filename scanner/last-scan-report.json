@@ -1,8 +1,8 @@
 {
-  "scannedAt": "2026-12-29T17:26:03+09:00",
+  "scannedAt": "2026-12-30T09:00:41+09:00",
   "productCount": 35,
   "etfCount": 30,
-  "etfLiveCount": 30,
+  "etfLiveCount": 0,
   "fssBenchmark": {
     "rate": null,
     "message": "FINLIFE_API_KEY 미설정 (벤치마크 스킵)"
@@ -38,7 +38,7 @@
       "title": "광주은행 매일이자Wa파킹통장",
       "rateText": "연 2.50 ~ 7.00%",
       "description": "세전,이벤트우대금리포함,30만원이하최고금리",
-      "scannedAt": "2026-12-29T17:26:03+09:00"
+      "scannedAt": "2026-12-30T09:00:41+09:00"
     }
   ],
   "applied": true,

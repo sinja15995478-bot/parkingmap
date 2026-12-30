@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-29T17:26:03+09:00",
+    "updatedAt": "2026-12-30T09:00:41+09:00",
     "source": "naver-finance-etf-api",
     "note": "네이버 금융 실시간 ETF API의 3개월 기준가(NAV) 수익률을 연 복리 환산한 참고 수치입니다. ETF 기준가 수익률에는 운용 총보수(TER)가 이미 차감 반영되어 있으며, 실제 수익은 시장 금리 변동에 따라 달라집니다.",
     "isaTaxFreeNormal": 2000000,
@@ -527,14 +527,14 @@
       "issuer": "BlackRock (iShares)",
       "typeLabel": "초단기 국채 (0~3M)",
       "ter": 0.09,
-      "priceUsd": 100.37,
+      "priceUsd": 100.39,
       "ttmDivUsd": 3.669,
-      "ttmYieldPct": 3.66,
+      "ttmYieldPct": 3.65,
       "payout": "매월 배당",
       "riskNote": "미국 초단기 국채 달러 파킹 대표 1위, 환율 변동(환차손익) 영향",
       "officialUrl": "https://finance.yahoo.com/quote/SGOV",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "ticker": "BIL",
@@ -543,14 +543,14 @@
       "issuer": "State Street (SPDR)",
       "typeLabel": "초단기 국채 (1~3M)",
       "ter": 0.14,
-      "priceUsd": 91.34,
+      "priceUsd": 91.35,
       "ttmDivUsd": 3.328,
       "ttmYieldPct": 3.64,
       "payout": "매월 배당",
       "riskNote": "초대형 유동성 미국 단기 국채 ETF, 환율 변동 영향",
       "officialUrl": "https://finance.yahoo.com/quote/BIL",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "ticker": "SHV",
@@ -559,14 +559,14 @@
       "issuer": "BlackRock (iShares)",
       "typeLabel": "단기 국채 (~1Y)",
       "ter": 0.15,
-      "priceUsd": 109.97,
+      "priceUsd": 109.98,
       "ttmDivUsd": 4.034,
       "ttmYieldPct": 3.67,
       "payout": "매월 배당",
       "riskNote": "만기 1년 이하 미 재무부 채권 분산 투자",
       "officialUrl": "https://finance.yahoo.com/quote/SHV",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "ticker": "USFR",
@@ -582,7 +582,7 @@
       "riskNote": "미국 2년물 변동금리 국채(FRN) 투자로 금리 민감도 최소화",
       "officialUrl": "https://finance.yahoo.com/quote/USFR",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "ticker": "TBIL",
@@ -591,14 +591,14 @@
       "issuer": "F/m Investments",
       "typeLabel": "3개월 국채",
       "ter": 0.15,
-      "priceUsd": 49.99,
+      "priceUsd": 49.82,
       "ttmDivUsd": 1.688,
-      "ttmYieldPct": 3.38,
+      "ttmYieldPct": 3.39,
       "payout": "매월 배당",
       "riskNote": "최신 발행 3개월 만기 미 국채 단일 롤오버",
       "officialUrl": "https://finance.yahoo.com/quote/TBIL",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "ticker": "TFLO",
@@ -607,14 +607,14 @@
       "issuer": "BlackRock (iShares)",
       "typeLabel": "변동금리 국채",
       "ter": 0.15,
-      "priceUsd": 50.48,
+      "priceUsd": 50.49,
       "ttmDivUsd": 1.922,
       "ttmYieldPct": 3.81,
       "payout": "매월 배당",
       "riskNote": "BlackRock 운용 미국 변동금리 국채 월배당 ETF",
       "officialUrl": "https://finance.yahoo.com/quote/TFLO",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     }
   ]
 }

@@ -3,7 +3,7 @@
 window.__PARKING_DATA__ = {
   "meta": {
     "version": "2026.12.09",
-    "updatedAt": "2026-12-29T17:26:03+09:00",
+    "updatedAt": "2026-12-30T09:00:41+09:00",
     "source": "curated-and-scanned",
     "depositProtectionLimit": 100000000,
     "depositProtectionNote": "2025년 9월 1일부터 은행·저축은행·상호금융 예금자보호한도가 1인당 금융사별 원리금 합산 1억 원으로 상향 적용되었습니다.",
@@ -16,7 +16,7 @@ window.__PARKING_DATA__ = {
         "title": "광주은행 매일이자Wa파킹통장",
         "rateText": "연 2.50 ~ 7.00%",
         "description": "세전,이벤트우대금리포함,30만원이하최고금리",
-        "scannedAt": "2026-12-29T17:26:03+09:00"
+        "scannedAt": "2026-12-30T09:00:41+09:00"
       }
     ]
   },
@@ -488,7 +488,7 @@ window.__PARKING_DATA__ = {
       "officialUrl": "https://www.kbanknow.com",
       "badgeColor": "#0F1E6E",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "id": "kakaobank-safebox",
@@ -530,7 +530,7 @@ window.__PARKING_DATA__ = {
       "officialUrl": "https://www.kakaobank.com",
       "badgeColor": "#E5C300",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "id": "tossbank-account",
@@ -1691,7 +1691,7 @@ window.__PARKING_DATA__ = {
 };
 window.__PARKING_ETFS__ = {
   "meta": {
-    "updatedAt": "2026-12-29T17:26:03+09:00",
+    "updatedAt": "2026-12-30T09:00:41+09:00",
     "source": "naver-finance-etf-api",
     "note": "네이버 금융 실시간 ETF API의 3개월 기준가(NAV) 수익률을 연 복리 환산한 참고 수치입니다. ETF 기준가 수익률에는 운용 총보수(TER)가 이미 차감 반영되어 있으며, 실제 수익은 시장 금리 변동에 따라 달라집니다.",
     "isaTaxFreeNormal": 2000000,
@@ -2218,14 +2218,14 @@ window.__PARKING_ETFS__ = {
       "issuer": "BlackRock (iShares)",
       "typeLabel": "초단기 국채 (0~3M)",
       "ter": 0.09,
-      "priceUsd": 100.37,
+      "priceUsd": 100.39,
       "ttmDivUsd": 3.669,
-      "ttmYieldPct": 3.66,
+      "ttmYieldPct": 3.65,
       "payout": "매월 배당",
       "riskNote": "미국 초단기 국채 달러 파킹 대표 1위, 환율 변동(환차손익) 영향",
       "officialUrl": "https://finance.yahoo.com/quote/SGOV",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "ticker": "BIL",
@@ -2234,14 +2234,14 @@ window.__PARKING_ETFS__ = {
       "issuer": "State Street (SPDR)",
       "typeLabel": "초단기 국채 (1~3M)",
       "ter": 0.14,
-      "priceUsd": 91.34,
+      "priceUsd": 91.35,
       "ttmDivUsd": 3.328,
       "ttmYieldPct": 3.64,
       "payout": "매월 배당",
       "riskNote": "초대형 유동성 미국 단기 국채 ETF, 환율 변동 영향",
       "officialUrl": "https://finance.yahoo.com/quote/BIL",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "ticker": "SHV",
@@ -2250,14 +2250,14 @@ window.__PARKING_ETFS__ = {
       "issuer": "BlackRock (iShares)",
       "typeLabel": "단기 국채 (~1Y)",
       "ter": 0.15,
-      "priceUsd": 109.97,
+      "priceUsd": 109.98,
       "ttmDivUsd": 4.034,
       "ttmYieldPct": 3.67,
       "payout": "매월 배당",
       "riskNote": "만기 1년 이하 미 재무부 채권 분산 투자",
       "officialUrl": "https://finance.yahoo.com/quote/SHV",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "ticker": "USFR",
@@ -2273,7 +2273,7 @@ window.__PARKING_ETFS__ = {
       "riskNote": "미국 2년물 변동금리 국채(FRN) 투자로 금리 민감도 최소화",
       "officialUrl": "https://finance.yahoo.com/quote/USFR",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "ticker": "TBIL",
@@ -2282,14 +2282,14 @@ window.__PARKING_ETFS__ = {
       "issuer": "F/m Investments",
       "typeLabel": "3개월 국채",
       "ter": 0.15,
-      "priceUsd": 49.99,
+      "priceUsd": 49.82,
       "ttmDivUsd": 1.688,
-      "ttmYieldPct": 3.38,
+      "ttmYieldPct": 3.39,
       "payout": "매월 배당",
       "riskNote": "최신 발행 3개월 만기 미 국채 단일 롤오버",
       "officialUrl": "https://finance.yahoo.com/quote/TBIL",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "ticker": "TFLO",
@@ -2298,20 +2298,20 @@ window.__PARKING_ETFS__ = {
       "issuer": "BlackRock (iShares)",
       "typeLabel": "변동금리 국채",
       "ter": 0.15,
-      "priceUsd": 50.48,
+      "priceUsd": 50.49,
       "ttmDivUsd": 1.922,
       "ttmYieldPct": 3.81,
       "payout": "매월 배당",
       "riskNote": "BlackRock 운용 미국 변동금리 국채 월배당 ETF",
       "officialUrl": "https://finance.yahoo.com/quote/TFLO",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     }
   ]
 };
 window.__PARKING_DEPOSITS__ = {
   "meta": {
-    "updatedAt": "2026-12-29T17:26:03+09:00",
+    "updatedAt": "2026-12-30T09:00:41+09:00",
     "source": "curated-and-live-scanned",
     "note": "주요 1금융권·인터넷은행·저축은행 정기예금 12종 및 적금 10종의 기간별(6/12/24/36개월) 세전 금리 데이터입니다. 카카오뱅크·케이뱅크 공개 상품은 매일 실시간 스캔되며, FINLIFE_API_KEY 설정 시 금융감독원 공식 API와도 연동됩니다."
   },
@@ -2349,7 +2349,7 @@ window.__PARKING_DEPOSITS__ = {
       "officialUrl": "https://www.kakaobank.com/products/deposit",
       "badgeColor": "#E5C300",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "id": "kbank-codek-deposit",
@@ -2760,7 +2760,7 @@ window.__PARKING_DEPOSITS__ = {
       "officialUrl": "https://www.kbanknow.com/ib20/mnu/FPMDPT050000",
       "badgeColor": "#0F1E6E",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "id": "kakaobank-26weeks",
@@ -2795,7 +2795,7 @@ window.__PARKING_DEPOSITS__ = {
       "officialUrl": "https://www.kakaobank.com/products/26weeks",
       "badgeColor": "#E5C300",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "id": "tossbank-free-saving",
@@ -3102,7 +3102,7 @@ window.__PARKING_DEPOSITS__ = {
       "officialUrl": "https://www.kakaobank.com/products/savings",
       "badgeColor": "#E5C300",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "id": "kakaobank-m1savings",
@@ -3137,13 +3137,13 @@ window.__PARKING_DEPOSITS__ = {
       "officialUrl": "https://www.kakaobank.com/products/m1savings",
       "badgeColor": "#E5C300",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     }
   ]
 };
 window.__PARKING_FX__ = {
   "meta": {
-    "updatedAt": "2026-12-29T17:26:03+09:00",
+    "updatedAt": "2026-12-30T09:00:41+09:00",
     "source": "open.er-api.com",
     "note": "국제 시장 기준 환율(매매기준율 근사치)을 매일 2회(08:30·16:30 KST) 자동 스캔하며, 계산기에서 실시간 새로고침을 지원합니다. 실제 은행·카드사 결제 환율은 고시 회차 및 우대율에 따라 소폭 차이가 날 수 있습니다.",
     "sourceUpdatedUtc": "Tue, 29 Dec 2026 00:02:31 +0000"
@@ -3513,14 +3513,14 @@ window.__PARKING_DIVIDENDS__ = {
       "fullName": "Schwab US Dividend Equity ETF",
       "category": "미국 배당성장 · 분기배당",
       "payoutFreq": "분기배당",
-      "priceUsd": 34.93,
+      "priceUsd": 34.97,
       "ttmDivUsd": 1.057,
-      "ttmYieldPct": 3.03,
+      "ttmYieldPct": 3.02,
       "estDividendGrowthPct": 8,
       "note": "미국 10년 연속 배당성장 우량주 100종목 (한국판: TIGER/SOL 미국배당다우존스)",
       "yahooUrl": "https://finance.yahoo.com/quote/SCHD",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "ticker": "JEPI",
@@ -3535,7 +3535,7 @@ window.__PARKING_DIVIDENDS__ = {
       "note": "S&P500 저변동성 주식 + ELN 커버드콜 매월 배당",
       "yahooUrl": "https://finance.yahoo.com/quote/JEPI",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "ticker": "JEPQ",
@@ -3543,14 +3543,14 @@ window.__PARKING_DIVIDENDS__ = {
       "fullName": "JPMorgan Nasdaq Equity Premium Income ETF",
       "category": "나스닥 커버드콜 · 월배당",
       "payoutFreq": "월배당",
-      "priceUsd": 55.58,
+      "priceUsd": 55.42,
       "ttmDivUsd": 7.037,
-      "ttmYieldPct": 12.66,
+      "ttmYieldPct": 12.7,
       "estDividendGrowthPct": 1,
       "note": "나스닥100 빅테크 + 커버드콜 초고배당 (변동성·원금하락 유의)",
       "yahooUrl": "https://finance.yahoo.com/quote/JEPQ",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "ticker": "O",
@@ -3558,14 +3558,14 @@ window.__PARKING_DIVIDENDS__ = {
       "fullName": "Realty Income Corporation",
       "category": "미국 상업용 리츠 · 월배당",
       "payoutFreq": "월배당",
-      "priceUsd": 60.1,
+      "priceUsd": 59.71,
       "ttmDivUsd": 2.984,
-      "ttmYieldPct": 4.97,
+      "ttmYieldPct": 5.0,
       "estDividendGrowthPct": 3,
       "note": "650개월 이상 연속 월배당 지급 미국 대표 상업용 리츠",
       "yahooUrl": "https://finance.yahoo.com/quote/O",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "ticker": "DIVO",
@@ -3573,14 +3573,14 @@ window.__PARKING_DIVIDENDS__ = {
       "fullName": "Amplify CWP Enhanced Dividend Income ETF",
       "category": "액티브 커버드콜 · 월배당",
       "payoutFreq": "월배당",
-      "priceUsd": 45.45,
+      "priceUsd": 45.34,
       "ttmDivUsd": 2.04,
-      "ttmYieldPct": 4.49,
+      "ttmYieldPct": 4.5,
       "estDividendGrowthPct": 4,
       "note": "우량 배당주 선별 + 탄력적 개별종목 콜옵션 매도",
       "yahooUrl": "https://finance.yahoo.com/quote/DIVO",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "ticker": "MAIN",
@@ -3588,14 +3588,14 @@ window.__PARKING_DIVIDENDS__ = {
       "fullName": "Main Street Capital Corporation",
       "category": "미국 BDC · 월배당",
       "payoutFreq": "월배당",
-      "priceUsd": 60.38,
+      "priceUsd": 60.12,
       "ttmDivUsd": 3.555,
-      "ttmYieldPct": 5.89,
+      "ttmYieldPct": 5.91,
       "estDividendGrowthPct": 4,
       "note": "미국 중견기업 투자 BDC, 정기 월배당 + 특별배당 지급",
       "yahooUrl": "https://finance.yahoo.com/quote/MAIN",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "ticker": "VYM",
@@ -3603,14 +3603,14 @@ window.__PARKING_DIVIDENDS__ = {
       "fullName": "Vanguard High Dividend Yield ETF",
       "category": "미국 대형 고배당 · 분기배당",
       "payoutFreq": "분기배당",
-      "priceUsd": 161.5,
+      "priceUsd": 161.46,
       "ttmDivUsd": 2.729,
       "ttmYieldPct": 1.69,
       "estDividendGrowthPct": 6,
       "note": "미국 500여 개 대형 고배당주 초저보수(0.06%) 분산 투자",
       "yahooUrl": "https://finance.yahoo.com/quote/VYM",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "ticker": "SPYD",
@@ -3618,14 +3618,14 @@ window.__PARKING_DIVIDENDS__ = {
       "fullName": "SPDR Portfolio S&P 500 High Dividend ETF",
       "category": "S&P500 고배당 · 분기배당",
       "payoutFreq": "분기배당",
-      "priceUsd": 47.98,
+      "priceUsd": 47.92,
       "ttmDivUsd": 2.166,
-      "ttmYieldPct": 4.51,
+      "ttmYieldPct": 4.52,
       "estDividendGrowthPct": 3,
       "note": "S&P500 내 배당수익률 상위 80종목 동일가중 투자",
       "yahooUrl": "https://finance.yahoo.com/quote/SPYD",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "ticker": "SPYI",
@@ -3633,14 +3633,14 @@ window.__PARKING_DIVIDENDS__ = {
       "fullName": "NEOS S&P 500 High Income ETF",
       "category": "고배당 커버드콜 · 월배당",
       "payoutFreq": "월배당",
-      "priceUsd": 51.06,
+      "priceUsd": 50.9,
       "ttmDivUsd": 5.785,
-      "ttmYieldPct": 11.33,
+      "ttmYieldPct": 11.37,
       "estDividendGrowthPct": 0,
       "note": "S&P500 지수 옵션 전략으로 높은 월 분배율 추구",
       "yahooUrl": "https://finance.yahoo.com/quote/SPYI",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     },
     {
       "ticker": "TLTW",
@@ -3648,14 +3648,14 @@ window.__PARKING_DIVIDENDS__ = {
       "fullName": "iShares 20+ Year Treasury Bond BuyWrite ETF",
       "category": "미국 장기채 커버드콜 · 월배당",
       "payoutFreq": "월배당",
-      "priceUsd": 20.6,
+      "priceUsd": 20.58,
       "ttmDivUsd": 2.078,
-      "ttmYieldPct": 10.09,
+      "ttmYieldPct": 10.1,
       "estDividendGrowthPct": 0,
       "note": "미국 20년+ 장기국채(TLT) 커버드콜 월배당 (금리 변동 주의)",
       "yahooUrl": "https://finance.yahoo.com/quote/TLTW",
       "scanMode": "live",
-      "lastScannedAt": "2026-12-29T17:26:03+09:00"
+      "lastScannedAt": "2026-12-30T09:00:41+09:00"
     }
   ]
 };
