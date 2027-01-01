@@ -1,0 +1,127 @@
+{
+  "scannedAt": "2027-01-01T10:58:38+09:00",
+  "engine": "playwright_chromium",
+  "insurerCount": 8,
+  "driftCount": 2,
+  "results": [
+    {
+      "id": "samsung",
+      "shortName": "삼성화재",
+      "url": "https://direct.samsungfire.com",
+      "status": "image_or_spa_only",
+      "signals": {
+        "mileageMaxPct": null,
+        "childMaxPct": null,
+        "ubiMaxPct": null,
+        "blackboxMaxPct": null
+      },
+      "drifts": [],
+      "note": "텍스트 특약표 미검출(이미지/팝업 구조)",
+      "elapsedMs": 14329
+    },
+    {
+      "id": "hyundai",
+      "shortName": "현대해상",
+      "url": "https://direct.hi.co.kr",
+      "status": "drift_detected",
+      "signals": {
+        "mileageMaxPct": null,
+        "childMaxPct": 5.0,
+        "ubiMaxPct": null,
+        "blackboxMaxPct": null
+      },
+      "drifts": [
+        "자녀 최대 17.0% vs 감지 5.0%"
+      ],
+      "note": "자녀 최대 17.0% vs 감지 5.0%",
+      "elapsedMs": 9173
+    },
+    {
+      "id": "db",
+      "shortName": "DB손해보험",
+      "url": "https://www.directdb.co.kr",
+      "status": "image_or_spa_only",
+      "signals": {
+        "mileageMaxPct": null,
+        "childMaxPct": null,
+        "ubiMaxPct": null,
+        "blackboxMaxPct": null
+      },
+      "drifts": [],
+      "note": "텍스트 특약표 미검출(이미지/팝업 구조)",
+      "elapsedMs": 6677
+    },
+    {
+      "id": "kb",
+      "shortName": "KB손해보험",
+      "url": "https://direct.kbinsure.co.kr",
+      "status": "error_ignored",
+      "signals": {},
+      "drifts": [],
+      "note": "오류 무시: Page.goto: Timeout 18000ms exceeded.\nCall log:\n  - navigating to \"https://direct.kbinsure.co.kr/\", waiting until \"domcontentloaded\"\n",
+      "elapsedMs": 18003
+    },
+    {
+      "id": "meritz",
+      "shortName": "메리츠화재",
+      "url": "https://store.meritzfire.com",
+      "status": "image_or_spa_only",
+      "signals": {
+        "mileageMaxPct": null,
+        "childMaxPct": null,
+        "ubiMaxPct": null,
+        "blackboxMaxPct": null
+      },
+      "drifts": [],
+      "note": "텍스트 특약표 미검출(이미지/팝업 구조)",
+      "elapsedMs": 2143
+    },
+    {
+      "id": "hanwha",
+      "shortName": "한화/캐롯",
+      "url": "https://www.hanwhadirect.com",
+      "status": "drift_detected",
+      "signals": {
+        "mileageMaxPct": 42.1,
+        "childMaxPct": 14.7,
+        "ubiMaxPct": 20.0,
+        "blackboxMaxPct": null
+      },
+      "drifts": [
+        "자녀 최대 21.0% vs 감지 14.7%"
+      ],
+      "note": "자녀 최대 21.0% vs 감지 14.7%",
+      "elapsedMs": 10939
+    },
+    {
+      "id": "axa",
+      "shortName": "AXA다이렉트",
+      "url": "https://www.axa.co.kr",
+      "status": "image_or_spa_only",
+      "signals": {
+        "mileageMaxPct": null,
+        "childMaxPct": null,
+        "ubiMaxPct": null,
+        "blackboxMaxPct": null
+      },
+      "drifts": [],
+      "note": "텍스트 특약표 미검출(이미지/팝업 구조)",
+      "elapsedMs": 4696
+    },
+    {
+      "id": "lotte",
+      "shortName": "롯데손해보험",
+      "url": "https://www.letclick.co.kr",
+      "status": "image_or_spa_only",
+      "signals": {
+        "mileageMaxPct": null,
+        "childMaxPct": null,
+        "ubiMaxPct": null,
+        "blackboxMaxPct": null
+      },
+      "drifts": [],
+      "note": "텍스트 특약표 미검출(이미지/팝업 구조)",
+      "elapsedMs": 3250
+    }
+  ]
+}
